@@ -1,0 +1,44 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_01859efc2f75",
+ "title": "cooke_triplet / versions / 20261104_214644_optimized / model.zmx",
+ "system_class": "imaging_objective",
+ "optical_conditions": {
+  "efl_mm": 49.99999949999998,
+  "working_fno": 4.980809467996374,
+  "n_elements": 3,
+  "n_surfaces": 8,
+  "total_track_mm": 59.389162,
+  "wavelengths_nm": [
+   480.0,
+   550.0,
+   650.0
+  ],
+  "field_heights": [
+   0.0,
+   14.0,
+   20.0
+  ],
+  "spot_worst_rms_um": 15.5255,
+  "max_distortion_pct": 0.1364
+ },
+ "prescription_ref": "local-research/optical_design_copilot/data/projects/cooke_triplet/versions/20261104_214644_optimized/model.zmx",
+ "source_uri": "local-research/optical_design_copilot/data/projects/cooke_triplet/versions/20261104_214644_optimized/model.zmx",
+ "rights": "内部课程数据 · 仅用于本项目",
+ "validation": "真实采集 metrics.json（metrics.json）· 哈希记录于资产清单",
+ "verification": "traced",
+ "model_hash": "01859efc2f750fec4ec66982b7674637cc9790ba2d6bfc7603eeae39452b9272",
+ "source_ref": "",
+ "scope_note": "K1 种子：资产清单自动生成；traced = 同目录存在真实 metrics.json+osd.json",
+ "notes": "",
+ "evidence_refs": [
+  "local-research/optical_design_copilot/data/projects/cooke_triplet/versions/20261104_214644_optimized/metrics.json",
+  "local-research/optical_design_copilot/data/projects/cooke_triplet/versions/20261104_214644_optimized/osd.json"
+ ],
+ "created_at": "2026-11-07T19:38:37+08:00",
+ "evidence_hashes": {
+  "local-research/optical_design_copilot/data/projects/cooke_triplet/versions/20261104_214644_optimized/metrics.json": "d8fdbc81e968d589ecffb8dd52eecb6dd348eccc916e1f4d1273d51c9be3ccec",
+  "local-research/optical_design_copilot/data/projects/cooke_triplet/versions/20261104_214644_optimized/osd.json": "4023ca82635172e1b1a4482e4e0080b6bbd735523499c541ef4ccf2ac80a8d89"
+ }
+}

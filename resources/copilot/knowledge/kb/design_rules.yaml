@@ -1,0 +1,707 @@
+# -*- coding: utf-8 -*-
+# """Quantitative design rules for the knowledge base.
+#
+# Every rule is *machine-checkable*: ``check`` names a function registered in
+# ``knowledge.checks.CHECKS``.  ``threshold`` holds the number the finding is
+# compared against; ``params`` holds the static tables the check needs.
+#
+# Source discipline (project hard requirement)
+# --------------------------------------------
+# ``source.kind`` is one of:
+#   standard   -- a national / military standard clause, table number quoted
+#   handbook   -- a handbook or textbook table / section, quoted
+#   textbook   -- a classical qualitative result, no page number claimed
+#   paper      -- a specific condition taken from a patent or paper
+#   practice   -- shop-floor convention, NOT a standard
+#   inference  -- this project's engineering judgement, NO external source
+#
+# Rules marked ``inference`` deliberately carry ``confidence: low``.  They are
+# still useful (they encode how a competent designer thinks) but the UI must
+# never present them as cited fact.
+#
+# Threshold provenance
+# --------------------
+# Where the numbers come from the local handbook, the table number is quoted.
+# The scanned handbook is *光学设计手册（光学设计大作业用）*, 北京理工大学 1989;
+# its chapter 2 §4 (表 2—22) and chapter 5 (显微镜系统) are the two sources used
+# most.  Where a number is a shop rule of thumb it is tagged ``practice`` and the
+# local file ``microscope_100x/materials/manufacturability_limits.md`` is cited
+# as the *record* of that practice (that file itself labels its numbers
+# ``[PRACTICE]``).
+# """
+
+schema_version: "1.0"
+kind: design_rules
+
+rules:
+
+  # =========================================================================
+  # A. 可制造性 —— 厚度
+  # =========================================================================
+
+  - id: MAN-CT-001
+    title: "元件中心厚度下限（按直径分档）"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "CT >= ct_min(D)，D 为元件通光口径"
+    check: center_thickness
+    params:
+      # 光学设计手册 表 2—22「透镜边缘及中心最小厚度」的负透镜中心厚度列
+      table: [[3, 6, 0.6], [6, 10, 0.8], [10, 18, 1.0], [18, 30, 1.5],
+              [30, 50, 2.2], [50, 80, 3.5], [80, 120, 5.0], [120, 150, 8.0]]
+      absolute_floor: 0.30
+      skip_plates: true
+    threshold: {value: 0.30, unit: mm, comparator: ">="}
+    severity: major
+    rationale: >
+      玻璃元件太薄时无法在蜡盘上装夹、抛光时会随夹持力变形、定心时边缘崩边。
+      手册按直径分档给出下限，因为刚度（∝ t³）与装夹面积都随口径增长。
+      绝对下限 0.30 mm 以下任何口径都不建议采用。
+    source:
+      kind: handbook
+      ref: "光学设计手册（光学设计大作业用）第二章 第三节 4，表 2—22"
+      detail: "负透镜中心最小厚度 d，按透镜直径 D 分档"
+      confidence: high
+
+  - id: MAN-ET-001
+    title: "元件边缘厚度下限（由真实矢高计算）"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "ET = CT + sag(R2,sd2) - sag(R1,sd1) >= et_min(D)"
+    check: edge_thickness
+    params:
+      # 表 2—22「正透镜边缘最小厚度」列
+      table: [[3, 6, 0.4], [6, 10, 0.6], [10, 18, 0.8], [18, 30, 1.2],
+              [30, 50, 1.8], [50, 80, 2.4], [80, 120, 3.0], [120, 150, 4.0]]
+      absolute_floor: 0.20
+      skip_plates: true
+    threshold: {value: 0.20, unit: mm, comparator: ">="}
+    severity: critical
+    rationale: >
+      边缘厚度必须由处方球面的真实矢高在真实通光口径上算出，不能用中心厚度代替。
+      负值意味着标注半口径已经超出该面型的几何极限（口径跑出球面），
+      该元件在加工图上根本不存在；接近 0.2 mm 时边缘成为刀刃，定心夹持即崩边。
+    source:
+      kind: handbook
+      ref: "光学设计手册（光学设计大作业用）第二章 第三节 4，表 2—22"
+      detail: "正透镜边缘最小厚度 t，按透镜直径 D 分档；ET 由矢高公式计算"
+      confidence: high
+
+  - id: MAN-ET-002
+    title: "边缘厚度为负（口径跑出球面）"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "ET > 0"
+    check: edge_thickness_negative
+    params: {skip_plates: true}
+    threshold: {value: 0.0, unit: mm, comparator: ">"}
+    severity: critical
+    rationale: >
+      ET ≤ 0 说明该元件的标注半口径超过了前后面球面能支撑的几何范围：
+      要么半口径标错，要么中心厚度不足。这不是"余量偏小"，而是处方本身
+      在加工图上无法成立，必须在出图前修正。
+    source:
+      kind: handbook
+      ref: "光学设计手册（光学设计大作业用）第二章 第三节 4，表 2—22（矢高与边缘厚度关系）"
+      detail: "ET = CT + sag2 - sag1；ET<0 即几何不成立"
+      confidence: high
+
+  - id: MAN-AS-001
+    title: "元件径厚比 D/CT 上限"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "D / CT <= 12（胶合件 <= 10）"
+    check: aspect_ratio
+    params: {max_D_over_CT: 12.0, max_D_over_CT_cemented: 10.0, prefer_D_over_CT: 8.0}
+    threshold: {value: 12.0, unit: 1, comparator: "<="}
+    severity: minor
+    rationale: >
+      薄而大的元件在抛光压力下会挠曲，透射波前会跟随装夹而不是跟随抛光面；
+      胶合件要经历胶合与定心两道工序，且中心厚度无法通过重新磨边挽回，故更严。
+    source:
+      kind: practice
+      ref: "microscope_100x/materials/manufacturability_limits.md §4（标注为 [PRACTICE]）"
+      detail: "D/CT 优选 ≤8，硬限 ≤12；胶合件 ≤10"
+      confidence: medium
+
+  # =========================================================================
+  # B. 可制造性 —— 面型几何
+  # =========================================================================
+
+  - id: MAN-SAG-001
+    title: "口径不得跑出球面（|R| >= sd）"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "|R| >= sd  （否则矢高无实数解）"
+    check: surface_off_sphere
+    params: {}
+    threshold: {value: 1.0, unit: 1, comparator: ">="}
+    severity: critical
+    rationale: >
+      sag(R,h) 在 |h| > |R| 时无实数解：该半口径处球面已经不存在。
+      这是处方层面的硬错误，任何优化器都不会自动发现，必须在审查阶段拦下。
+    source:
+      kind: textbook
+      ref: "三级像差理论（经典教材结论）：球面矢高公式 sag = R − sqrt(R²−h²) 的定义域 |h| ≤ |R|"
+      detail: "|h| ≤ |R| 是球面矢高存在的前提"
+      confidence: high
+
+  - id: MAN-RD-001
+    title: "曲率半径与口径之比 |R|/D 下限（研磨抛光可行性）"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "|R| / D >= 1.20（优选 >= 1.60）"
+    check: radius_over_diameter
+    params: {hard_min: 1.20, prefer: 1.60}
+    threshold: {value: 1.20, unit: 1, comparator: ">="}
+    severity: minor
+    rationale: >
+      球面用环形研磨模抛光，|R|/D < 1.20 时模具工作面对该口径已近似半球，
+      常规抛光不可行，必须改用模压、单点金刚石车削或半球抛光——这是成本与
+      交期的决策，不是数值上的小偏差。高 NA 物镜前组通常会突破此限，
+      此时应作为"工艺路线说明"记录而不是判为不合格。
+    source:
+      kind: practice
+      ref: "microscope_100x/materials/manufacturability_limits.md §3（标注为 [PRACTICE]）"
+      detail: "|R|/D 优选 ≥1.60，边缘 1.20–1.60，<1.20 常规抛光不可行"
+      confidence: medium
+
+  - id: MAN-RANGE-001
+    title: "曲率半径取值范围"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "0.30 mm <= |R| <= 5000 mm"
+    check: radius_range
+    params: {min_radius: 0.30, max_radius: 5000.0, tool_min_radius: 0.60}
+    threshold: {value: 5000.0, unit: mm, comparator: "<="}
+    severity: minor
+    rationale: >
+      半径大于 5 m 在 φ6 mm 的零件上既无法测量也无法加工，工程上应直接写 INF；
+      半径小于 0.60 mm 需要定制杯形工具，小于 0.30 mm 只能靠金刚石车削或模压。
+    source:
+      kind: practice
+      ref: "microscope_100x/materials/manufacturability_limits.md §3「Radius range」"
+      detail: "|R| ≤ 5000 mm；标准杯形工具 |R| ≥ 0.60 mm；生成法 ≥ 0.30 mm"
+      confidence: medium
+
+  - id: MAN-SLOPE-001
+    title: "通光口径处面倾角"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "asin(sd/|R|) <= 55°"
+    check: face_slope
+    params: {comfort_deg: 45.0, hard_deg: 55.0}
+    threshold: {value: 55.0, unit: deg, comparator: "<="}
+    severity: minor
+    rationale: >
+      面倾角超过 45° 后抛光模边缘压强分布严重不均，超过 55° 常规抛光无法保证面形。
+      该量与 sag/|R|、|R|/D 是同一族的三种表述，检查其一即可。
+    source:
+      kind: practice
+      ref: "microscope_100x/materials/manufacturability_limits.md §3"
+      detail: "面倾角 ≤45° 舒适，45–55° 边缘，>55° 常规抛光不可行"
+      confidence: medium
+
+  # =========================================================================
+  # C. 可制造性 —— 间隔与胶合
+  # =========================================================================
+
+  - id: MAN-GAP-001
+    title: "空气间隔最小值"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "air gap >= 0.05 mm（陡凸面旁 >= 0.15 mm）"
+    check: air_gap
+    params: {absolute_min: 0.03, min: 0.05, steep_min: 0.15, steep_slope_deg: 40.0}
+    threshold: {value: 0.05, unit: mm, comparator: ">="}
+    severity: major
+    rationale: >
+      间隔过小则胶层/隔圈无处安放，装配时元件会互相顶死；负间隔在几何上不可能。
+      陡凸面（倾角 >40°）旁的间隔还要留出隔圈倒角与清洁通道。
+    source:
+      kind: practice
+      ref: "microscope_100x/materials/manufacturability_limits.md §9 检查项 11"
+      detail: "空气间隔 ≥0.05 mm，陡凸面旁 ≥0.15 mm，<0.03 mm 判不合格"
+      confidence: medium
+
+  - id: MAN-CEM-001
+    title: "胶合件中心厚度与配对口径一致性"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "胶合件 CT >= 0.80 mm 且 |sd1 - sd2| <= 0.30 mm"
+    check: cemented_pair
+    params: {min_ct: 0.80, max_sd_mismatch: 0.30}
+    threshold: {value: 0.80, unit: mm, comparator: ">="}
+    severity: minor
+    rationale: >
+      胶合面两侧口径差超过 0.30 mm 时，胶层弯月面变厚，定心基准变得含糊；
+      胶合件中心厚度过薄则在第二次定心时无法夹持。
+    source:
+      kind: practice
+      ref: "microscope_100x/materials/manufacturability_limits.md §4 胶合件附加条款"
+      detail: "胶合件 CT ≥0.80 mm、ET ≥0.25 mm、配对直径差 ≤0.30 mm"
+      confidence: medium
+
+  - id: MAN-CTE-001
+    title: "胶合面热膨胀失配"
+    category: manufacturability
+    applies_to: [any]
+    predicate: "|CTE1 - CTE2| <= 1.5e-6 /K（>3.0 必须设计评审）"
+    check: cemented_cte
+    params:
+      warn: 1.0e-6
+      max_ok: 1.5e-6
+      review: 3.0e-6
+      # 目录 CTE（1e-6/K），来自本地 AGF 目录与公开数据交叉核对
+      cte_table:
+        S-FPL53: 14.50
+        H-FK95N: 14.40
+        H-FK61: 13.10
+        H-ZPK7: 13.40
+        K-GFK70: 13.20
+        K-LAFK58: 6.90
+        N-KZFS11: 6.56
+        S-NBH53: 6.90
+        H-LAF50B: 5.80
+        D-LAF50: 5.80
+        BPH50: 6.90
+        FCD1B: 13.10
+        N-BK7: 7.10
+        SK16: 6.30
+        F2: 8.20
+    threshold: {value: 1.5e-6, unit: 1/K, comparator: "<="}
+    severity: major
+    rationale: >
+      胶层强度与长期可靠性取决于界面两侧的线膨胀系数差，而不是折射率差。
+      氟磷酸盐与镧系/火石玻璃的 CTE 相差近一倍，而复消色差设计恰恰要把它们胶在一起：
+      这是"光学上必须、结构上要专门验证"的界面，必须写进图纸的工艺说明。
+    source:
+      kind: practice
+      ref: "microscope_100x/materials/manufacturability_limits.md §8（CTE 数值标注为 [CAT]）"
+      detail: "ΔCTE ≤1.0 稳健；1.0–1.5 可接受；1.5–3.0 需柔性胶+温度循环；>3.0 设计评审"
+      confidence: medium
+
+  # =========================================================================
+  # D. 规格与建模正确性
+  # =========================================================================
+
+  - id: SPEC-FIELD-001
+    title: "视场定义不得重复"
+    category: spec
+    applies_to: [any]
+    predicate: "所有视场的 (x, y) 坐标互不相同"
+    check: duplicate_fields
+    params: {}
+    threshold: {value: 0.0, unit: 1, comparator: "=="}
+    severity: major
+    rationale: >
+      两个视场坐标完全相同时，Zemax 会对同一个物点重复采样：点列图、MTF、
+      场曲曲线里出现两条完全重合的曲线，视场权重被重复计入评价函数，
+      而真正的中间视场（例如 0.5 归一化视场）根本没有被评价。
+      这是模型设置错误，不是光学设计问题，但会直接污染所有分析结论。
+    source:
+      kind: inference
+      ref: "工程经验推断（本项目）：视场列表是评价函数的采样点，重复采样即权重失真"
+      detail: "由 osd.system.fields 的坐标去重直接判定"
+      confidence: low
+
+  - id: SPEC-WAVE-001
+    title: "波长设置与主波长"
+    category: spec
+    applies_to: [any]
+    predicate: "至少 3 个波长，且恰有一个 primary"
+    check: wavelength_setup
+    params: {min_wavelengths: 3}
+    threshold: {value: 3.0, unit: 1, comparator: ">="}
+    severity: minor
+    rationale: >
+      少于 3 个波长无法约束二级光谱；没有主波长时 Zemax 的参考波长取第一个，
+      近轴量、焦距与像面位置都会随之漂移，导致不同版本之间的一阶量不可比。
+    source:
+      kind: textbook
+      ref: "三级像差理论（经典教材结论）：消色差系统至少需要 F、d、C 三条谱线；主波长决定参考折射率"
+      detail: "定性结论，未指页码"
+      confidence: medium
+
+  - id: SPEC-GLASS-001
+    title: "玻璃材料必须可解析（不得出现占位/损坏牌号）"
+    category: spec
+    applies_to: [any]
+    predicate: "每个 material 必须能解析为目录玻璃或带 nd/vd 的材料；含 _/NOT 的占位名判失败"
+    check: glass_resolution
+    params: {}
+    threshold: {value: 0.0, unit: 1, comparator: "=="}
+    severity: major
+    rationale: >
+      材料牌号是折射率、色散与热膨胀的入口。若 LDE 里残留 NOT_A_REAL_GLASS、
+      带下划线的占位名或无法解析的字符串，所有基于 nd/vd 的审查与跨引擎评价
+      都会失真；这不是“未知”，而是模型数据损坏。未知但格式正常的目录外玻璃
+      单独标为无法评估，不冒充通过。
+    source:
+      kind: inference
+      ref: "工程经验推断（本项目）：材料名必须可被本地目录解析，否则模型身份不成立"
+      detail: "本地 GLASS_CATALOG + OSD glass.nd/vd；占位/损坏名判失败"
+      confidence: low
+
+  - id: SPEC-STOP-001
+    title: "光阑半口径与相邻光学面的一致性"
+    category: spec
+    applies_to: [any]
+    predicate: "stop_sd / median(相邻光学面 sd) <= 5"
+    check: stop_aperture
+    params: {max_ratio: 5.0, warn_ratio: 2.0}
+    threshold: {value: 5.0, unit: 1, comparator: "<="}
+    severity: major
+    rationale: >
+      光阑的职责是限制光束锥。若光阑面的半口径比相邻光学面大一个数量级，
+      它实际上没有拦光，系统孔径由别处（例如 NA 设定或某个浮动口径）决定；
+      此时"光阑位置"这个设计变量是假的，远心度、像差随光阑移动的规律全部失效。
+      常见成因：把机械/管镜接口口径误填在光阑面上。
+    source:
+      kind: inference
+      ref: "工程经验推断（本项目）：光阑必须是最小口径面，否则不构成孔径光阑"
+      detail: "比较 stop 面 sd 与相邻光学面 sd 的中位数"
+      confidence: low
+
+  - id: SPEC-CONV-001
+    title: "显微物镜倍率与管镜焦距约定一致"
+    category: convention
+    applies_to: [microscope_objective]
+    predicate: "|f_tube / EFL_obj - |PMAG|| / |PMAG| <= 5%"
+    check: microscope_magnification
+    params: {tolerance_pct: 5.0}
+    threshold: {value: 5.0, unit: "%", comparator: "<="}
+    severity: major
+    rationale: >
+      无限远校正物镜的倍率定义是 M = f_管镜 / f_物镜（GB 2609—81 第五章 §4.2.1）。
+      若模型里的近轴放大率 PMAG 与这个约定不符，说明物面位置/管镜焦距/焦距三者
+      至少有一个与标称不符：标 100× 的物镜装到 200 mm 管镜上实际倍率会偏离标称值，
+      而厂标（ZB Y 329—85）要求倍率偏差不超过 ±5%。
+    source:
+      kind: standard
+      ref: "光学设计手册（光学设计大作业用）第五章 第一节 §4.2.1；表 5—6 偏差数值规定"
+      detail: "M_obj∞ = f_TLR / f_obj∞；倍率偏差 ±5%"
+      confidence: high
+
+  - id: SPEC-CONV-002
+    title: "盖玻片厚度与折射率符合国家标准"
+    category: convention
+    applies_to: [microscope_objective]
+    predicate: "盖玻片厚度 0.17 mm（G 型 0/-0.04，P 型 0/-0.02），ne = 1.525 ± 0.0015"
+    check: cover_glass
+    params: {nominal_thickness: 0.17, tol_g: 0.04, tol_p: 0.02, ne: 1.525, ne_tol: 0.0015}
+    threshold: {value: 0.17, unit: mm, comparator: "=="}
+    severity: minor
+    rationale: >
+      盖玻片是采购件而不是加工件，其厚度与折射率由国标规定。设计若按非标厚度
+      （例如把 0.17 mm 按比例缩放到 0.038 mm）建模，轴向球差与色差会整体失衡，
+      实物装到标准载玻片上必然离焦。
+    source:
+      kind: standard
+      ref: "光学设计手册（光学设计大作业用）第五章 第一节 §8.1.2 表 5—15、§8.1.3"
+      detail: "盖玻片厚度 0.17 mm（G 型 0/−0.04，P 型 0/−0.02）；ne = 1.525±0.0015，ve = 56±2"
+      confidence: high
+
+  # =========================================================================
+  # E. 几何像差预算
+  # =========================================================================
+
+  - id: GEO-AST-001
+    title: "最大像散相对视场的预算"
+    category: geometric
+    applies_to: [any]
+    predicate: "max|T-S| / (f·tan u_max) <= budget"
+    check: astigmatism_budget
+    params:
+      # 预算单位为「像方艾里斑半径 r = 1.22·λ·F/#_image」的倍数。
+      # 不用像高归一化：显微物镜像高由管镜决定（11 mm），而约束成像的是
+      # 物方视场（0.11 mm），用像高归一化会得到无意义的比值。
+      # 不用焦深归一化：Zemax 报告的焦移在像方，而显微物镜的像方 NA' 只有
+      # NA/|PMAG| = 0.009，焦深长达 3.6 mm，会让 10.7 mm 的像散"轻松通过"。
+      # 艾里斑半径与焦移同处像方，是唯一自洽的尺度。
+      budget_airy:
+        microscope_objective: 150.0
+        cooke_triplet: 60.0
+        photographic: 60.0
+        telescope: 40.0
+        generic: 60.0
+    threshold: {value: 60.0, unit: "×Airy", comparator: "<="}
+    severity: major
+    rationale: >
+      像散是 T 与 S 焦面分离，直接表现为 MTF 的 T/S 分裂与点列图椭圆化。
+      以"像散焦移 / 近轴像高"作无量纲预算，可以跨系统比较：显微物镜视场极小，
+      其像散绝对值（mm 量级）看似巨大，但相对像高的比例才是可接受性的判据。
+      本预算为工程推断，不同应用可覆盖。
+    source:
+      kind: inference
+      ref: "工程经验推断（本项目）：以像散/像高比作跨系统可比的预算指标"
+      detail: "预算值按应用类给出，可被 requirements 覆盖"
+      confidence: low
+
+  - id: GEO-FC-001
+    title: "场曲 T/S 焦移分离度"
+    category: geometric
+    applies_to: [any]
+    predicate: "|t_edge - s_edge| / |t_edge| 与 |t_edge|/近轴像高 同时受控"
+    check: field_curvature
+    params:
+      budget_airy:
+        microscope_objective: 150.0
+        cooke_triplet: 60.0
+        photographic: 60.0
+        telescope: 40.0
+        generic: 60.0
+    threshold: {value: 60.0, unit: "×Airy", comparator: "<="}
+    severity: major
+    rationale: >
+      场曲是像面弯曲，表现为 FCD 曲线整体随视场单调偏移；像散是两条曲线分裂。
+      两者必须分开判断：只有 T/S 同时偏移才是场曲，只有分裂才是像散，
+      同时出现则说明 Petzval 和与光阑位置都有问题。
+    source:
+      kind: textbook
+      ref: "三级像差理论（经典教材结论）：场曲（Petzval）与像散是两个独立的三级像差，FCD 图中分别对应整体偏移与曲线分裂"
+      detail: "定性判据，未指页码"
+      confidence: medium
+
+  - id: GEO-DIST-001
+    title: "相对畸变上限"
+    category: geometric
+    applies_to: [any]
+    predicate: "|q| <= 3%"
+    check: distortion
+    params:
+      limit_pct:
+        microscope_objective: 1.0
+        cooke_triplet: 3.0
+        photographic: 3.0
+        telescope: 1.0
+        generic: 3.0
+    threshold: {value: 3.0, unit: "%", comparator: "<="}
+    severity: minor
+    rationale: >
+      相对畸变 q = (y'实 - y'理)/y'理 × 100%。照相镜头国标（表 6—9）规定
+      定焦镜头相对畸变 ≤3%、变焦 ≤5%；显微物镜与望远系统对测量精度敏感，
+      预算更严。畸变不影响清晰度，只影响几何保真度，故定级为 minor。
+    source:
+      kind: handbook
+      ref: "光学设计手册（光学设计大作业用）第六章 第一节 §2.7 表 6—9"
+      detail: "照相镜头相对畸变允许值：定焦 ≤3%，变焦 ≤5%"
+      confidence: high
+
+  # =========================================================================
+  # F. 色差
+  # =========================================================================
+
+  - id: CHR-GLASS-001
+    title: "胶合对阿贝数差"
+    category: chromatic
+    applies_to: [any]
+    predicate: "|vd1 - vd2| >= 15（消色差对）"
+    check: glass_pair_abbe
+    params:
+      min_abbe_diff: 15.0
+      # 目录值（nd, vd），用于在没有 glass.nd/vd 字段时回填
+      catalog:
+        S-FPL53: [1.43875, 94.95]
+        FCD1B: [1.49710, 81.61]
+        K-GFK70: [1.56907, 71.30]
+        K-LAFK58: [1.69560, 59.06]
+        N-KZFS11: [1.63775, 42.41]
+        D-LAF50: [1.77400, 49.59]
+        BPH50: [1.74000, 31.71]
+        N-BK7: [1.51680, 64.17]
+        SK16: [1.62041, 60.32]
+        F2: [1.62004, 36.37]
+    threshold: {value: 15.0, unit: 1, comparator: ">="}
+    severity: minor
+    rationale: >
+      经典消色差条件要求正负透镜的 1/v 贡献相抵：φ1/v1 + φ2/v2 = 0。
+      阿贝数差太小则两个元件的光焦度必须极大才能抵消色差，球差随之失控；
+      工程上胶合对通常取 Δvd ≥ 15。
+    source:
+      kind: textbook
+      ref: "三级像差理论（经典教材结论）：双胶合消色差条件 φ1/v1 + φ2/v2 = 0"
+      detail: "定性结论；Δvd ≥ 15 为工程经验值"
+      confidence: medium
+
+  - id: CHR-SEC-001
+    title: "复消色差所需的相对部分色散异常"
+    category: chromatic
+    applies_to: [any]
+    predicate: "至少一对玻璃满足 |ΔPgF| >= 0.005 且 Δvd >= 20"
+    check: partial_dispersion
+    params:
+      min_pgf_anomaly: 0.005
+      min_abbe_diff: 20.0
+      # PgF 目录值（本地 AGF 目录计算值），ΔPgF 相对正常线 0.648480 - 0.00173467*vd
+      pgf:
+        S-FPL53: 0.53431
+        H-FK95N: 0.53353
+        FCD1B: 0.53746
+        K-GFK70: 0.54430
+        K-LAFK58: 0.54351
+        N-KZFS11: 0.56051
+        D-LAF50: 0.55478
+        BPH50: 0.59020
+        N-BK7: 0.53887
+        SK16: 0.54100
+        F2: 0.58200
+      normal_line: [0.648480, -0.00173467]
+    threshold: {value: 0.005, unit: 1, comparator: ">="}
+    severity: minor
+    rationale: >
+      二级光谱（g 线残余）由玻璃偏离正常线的程度决定，而不是由阿贝数决定。
+      复消色差必须成对使用"高 Abbe + 强正异常"与"低 Abbe + 负异常"的玻璃；
+      只用普通冕牌/火石配对，无论怎么优化都消不掉二级光谱。
+    source:
+      kind: paper
+      ref: "microscope_100x/materials/glass_match_report.md §5（PgF 由本地 AGF 目录计算）"
+      detail: "ΔPgF = PgF − (0.648480 − 0.00173467·vd)；S-FPL53 +0.050、N-KZFS11 −0.014"
+      confidence: medium
+
+  # =========================================================================
+  # G. 性能验收
+  # =========================================================================
+
+  - id: PERF-MTF-001
+    title: "中频 MTF 最差视场"
+    category: performance
+    applies_to: [any]
+    predicate: "min_field MTF_T(f_mid) >= target"
+    check: mtf_mid_worst
+    params:
+      # 目标按应用类给出；f_mid = 0.5 × 分析带宽上限
+      target:
+        microscope_objective: 0.20
+        cooke_triplet: 0.30
+        photographic: 0.30
+        telescope: 0.40
+        generic: 0.25
+    threshold: {value: 0.20, unit: 1, comparator: ">="}
+    severity: major
+    rationale: >
+      中频（约 0.5 截止频率）MTF 是"可用对比度"的最直接指标：低频看得到轮廓，
+      高频看得到细节，中频决定成像是否"实"。以最差视场的子午方向取值，
+      因为子午方向对像散与彗差最敏感。
+      目标值为工程推断，按应用类给出，可由 requirements 覆盖。
+    source:
+      kind: inference
+      ref: "工程经验推断（本项目）：中频 MTF 目标按应用类设定"
+      detail: "显微物镜 0.20、照相/三片式 0.30、望远 0.40"
+      confidence: low
+
+  - id: PERF-MTF-002
+    title: "MTF 高频截止是否过早"
+    category: performance
+    applies_to: [any]
+    predicate: "MTF_T(0.8·f_max) > 0.01"
+    check: mtf_high_freq
+    params: {min_value: 0.01, frac: 0.8}
+    threshold: {value: 0.01, unit: 1, comparator: ">"}
+    severity: minor
+    rationale: >
+      高频端 MTF 掉到 0.01 以下意味着该频率已实质截止，系统的实际分辨率低于
+      分析带宽设定值。若分析带宽本身设得过高（远超衍射截止），这条会误报，
+      因此定级为 minor 并需结合衍射截止频率解读。
+    source:
+      kind: inference
+      ref: "工程经验推断（本项目）：0.01 视为实质截止阈值"
+      confidence: low
+
+  - id: PERF-SPOT-001
+    title: "点列图 RMS 与艾里斑半径之比"
+    category: performance
+    applies_to: [any]
+    predicate: "RMS_spot / r_airy <= 2.0"
+    check: spot_vs_airy
+    params: {max_ratio: 2.0, warn_ratio: 1.0}
+    threshold: {value: 2.0, unit: 1, comparator: "<="}
+    severity: major
+    rationale: >
+      艾里斑半径 r = 1.22·λ·F#（像方），是衍射极限的物理尺度。RMS 光斑超过
+      2 倍艾里斑时，系统已明显受像差而非衍射限制，"接近衍射极限"的说法不成立。
+      该判据只对接近衍射极限的系统有意义；大像差系统应直接看 MTF。
+    source:
+      kind: textbook
+      ref: "三级像差理论（经典教材结论）：艾里斑半径 r = 1.22 λ F/#；Strehl 判据 RMS 波前 ≤ λ/14"
+      detail: "定性判据，未指页码"
+      confidence: medium
+
+  - id: PERF-WFE-001
+    title: "轴上波前 RMS（Marechal 判据）"
+    category: performance
+    applies_to: [any]
+    predicate: "RMS_waves <= 0.071 λ"
+    check: wavefront_rms
+    params: {marechal: 0.071, strehl_099: 0.071}
+    threshold: {value: 0.071, unit: waves, comparator: "<="}
+    severity: minor
+    rationale: >
+      Marechal 判据：RMS 波前 ≤ λ/14（0.071 λ）时 Strehl ≥ 0.8，系统可称为
+      衍射极限。注意该判据只对轴上（或小视场）成立，边缘视场必须单独看。
+    source:
+      kind: textbook
+      ref: "三级像差理论（经典教材结论）：Marechal 判据 RMS ≤ λ/14 ⇒ Strehl ≥ 0.8"
+      detail: "定性结论，未指页码"
+      confidence: high
+
+  - id: PERF-EE-001
+    title: "80% 圈入能量半径相对衍射极限"
+    category: performance
+    applies_to: [any]
+    predicate: "EE80_field / EE80_diffraction <= 2.0"
+    check: encircled_energy
+    params: {max_ratio: 2.0}
+    threshold: {value: 2.0, unit: 1, comparator: "<="}
+    severity: minor
+    rationale: >
+      圈入能量是"能量集中度"的直接度量，与点列图互补：点列图给半径，
+      圈入能量给该半径内落了多少能量。边缘视场 EE80 明显大于衍射极限时，
+      说明能量被像差扩散到更大的光斑上，即使轴上很好也不能算全视场良好。
+    source:
+      kind: textbook
+      ref: "三级像差理论（经典教材结论）：衍射圈入能量曲线；EE80 与艾里斑半径同量级为良好"
+      detail: "定性判据，未指页码"
+      confidence: medium
+
+  # =========================================================================
+  # H. 结构合理性
+  # =========================================================================
+
+  - id: GEO-ASPH-001
+    title: "高 NA 系统是否使用非球面"
+    category: geometric
+    applies_to: [microscope_objective]
+    predicate: "NA >= 0.8 时建议至少一个非球面或说明为何不用"
+    check: asphere_usage
+    params: {na_threshold: 0.8}
+    threshold: {value: 0.8, unit: 1, comparator: ">="}
+    severity: info
+    rationale: >
+      纯球面在 NA≥0.8 时球差与高级像差余量很小，非球面（尤其是前组）能显著
+      放宽公差。但非球面也带来检测与成本问题，纯球面方案并非错误——
+      因此本条只作为 info 提示，要求设计者明确说明取舍。
+    source:
+      kind: inference
+      ref: "工程经验推断（本项目）"
+      detail: "NA≥0.8 的球面方案需在报告中说明取舍"
+      confidence: low
+
+  - id: SPEC-TRACK-001
+    title: "系统总长与工作距的合理性"
+    category: spec
+    applies_to: [microscope_objective]
+    predicate: "WD > 0 且 WD / EFL >= 0.02"
+    check: working_distance
+    params: {min_wd_over_efl: 0.02}
+    threshold: {value: 0.02, unit: 1, comparator: ">="}
+    severity: minor
+    rationale: >
+      显微物镜的工作距是物面（盖玻片表面）到首面顶点的距离。高 NA 干式物镜
+      因前组深弯月而工作距极短，但若短到与盖玻片厚度同量级，装配时首面会
+      直接压在标本上，实际不可用。该比值下限为工程推断。
+    source:
+      kind: inference
+      ref: "工程经验推断（本项目）：WD 与盖玻片厚度同量级时不可用"
+      detail: "WD/EFL ≥ 0.02 为经验下限"
+      confidence: low

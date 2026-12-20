@@ -1,0 +1,22 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_patent_100x_pool",
+ "title": "专利处方池（显微物镜 100× 级）",
+ "system_class": "microscope_objective",
+ "optical_conditions": {
+  "origin": "专利处方池（100×/NA0.9 级）",
+  "note": "EP3557302A1 实施例等；逐条追迹在 K2 完成"
+ },
+ "prescription_ref": "local-research/microscope_100x/research/02_patent_prescriptions.json",
+ "source_uri": "local-research/microscope_100x/research/02_patent_prescriptions.json",
+ "rights": "专利文献引用 · 仅用于课程研究，不散布处方原文",
+ "validation": "课程项目 research/02_patent_prescriptions.md 解析记录",
+ "verification": "parsed",
+ "model_hash": "8474b7e1b5dd7167aed9e110df29186cdbd05e7922262440b152ce957787f2cf",
+ "source_ref": "REPORT-100X",
+ "scope_note": "parsed = 处方数据已从专利文本结构化提取；未全部独立追迹",
+ "notes": "K1 只登记池入口；K2 按条建立 case 并逐条 traced",
+ "evidence_refs": [],
+ "created_at": "2026-11-07T19:38:37+08:00"
+}

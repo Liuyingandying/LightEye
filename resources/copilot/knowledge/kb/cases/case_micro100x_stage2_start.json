@@ -1,0 +1,38 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_micro100x_stage2_start",
+ "title": "microscope_100x / stage2_start（优化起点）",
+ "system_class": "microscope_objective",
+ "optical_conditions": {
+  "na": 0.9,
+  "magnification": -100.0,
+  "wd_mm": 0.261,
+  "efl_mm": 2.0,
+  "element_count": 12,
+  "total_track_mm": 22.65,
+  "wavelengths_nm": [
+   486.1,
+   546.1,
+   587.6,
+   656.3
+  ],
+  "state": "专利种子缩放后、优化前（未校正）"
+ },
+ "prescription_ref": "local-research/microscope_100x/lenses/stage2_start.zmx",
+ "source_uri": "local-research/microscope_100x/lenses/stage2_start.zmx",
+ "rights": "内部课程数据 · 仅用于本项目",
+ "validation": "真实 Zemax 追迹记录 before.json（spot RMS 1819 µm、WFE RMS 5.82λ）",
+ "verification": "traced",
+ "model_hash": "f90db8df9a32c0a04f4666bd8f0d38ea1a3dc96a2b0a21ef64c995edb282e3ef",
+ "source_ref": "REPORT-100X",
+ "scope_note": "未经优化的移植起点；用于对比优化效果，不作为可交付处方",
+ "notes": "",
+ "evidence_refs": [
+  "local-research/microscope_100x/analyses/final/before.json"
+ ],
+ "created_at": "2026-11-07T19:39:54+08:00",
+ "evidence_hashes": {
+  "local-research/microscope_100x/analyses/final/before.json": "83192f6eb1f3137e146373cb983298f2d0242bc9f1a7764f99ada9163bcee049"
+ }
+}

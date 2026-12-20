@@ -1,0 +1,41 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "experience",
+ "experience_id": "exp_ff35_total_length_relax_tactic",
+ "baseline_model_hash": "",
+ "problem": "全画幅 35 mm F/1.4 微单镜头：总长 ≤100 mm 约束与初始优化冲突",
+ "evidence": {
+  "file": "local-research/设计报告3 全画幅的微单镜头设计.docx",
+  "type": "课程设计报告（Code V 实作）",
+  "spec": {
+   "efl_mm": 35,
+   "fno_max": 1.4,
+   "distortion": "-2%~+1%",
+   "bfl_min_mm": 16.5,
+   "image_circle_mm": 43.27,
+   "total_length_max_mm": 100,
+   "mtf": "60 lp/mm 中心至 0.8 视场 ≥ 0.5"
+  }
+ },
+ "change": "优化初期先放宽总长至 180 mm 让像差收敛，再逐步收紧——报告原文：'为方便优化光学总长设大，为 180mm'",
+ "outcome_metrics": {
+  "tactic": "constraint relax-then-tighten",
+  "relaxed_total_length_mm": 180
+ },
+ "tradeoffs": "松弛-收紧策略牺牲优化轮次；避免早期硬约束把评价函数引入不可行域",
+ "conditions": {
+  "system_class": "imaging_objective",
+  "conjugate": "infinite",
+  "fno": 1.4,
+  "design_tool": "Code V（报告实作）"
+ },
+ "failed_reason": "无",
+ "evidence_level": "documented",
+ "case_ref": "",
+ "scope_note": "单次课程实例；与 K1 feasibility 的约束冲突判定互补（先松弛后收紧 vs 先改需求）",
+ "related_files": [],
+ "created_at": "2026-11-07T19:39:54+08:00",
+ "evidence_hashes": {
+  "local-research/设计报告3 全画幅的微单镜头设计.docx": "ea7dcd3b3cf166ef97138791b5f62f8e9ee4a0e9bdadda1fa7c2970260540f16"
+ }
+}

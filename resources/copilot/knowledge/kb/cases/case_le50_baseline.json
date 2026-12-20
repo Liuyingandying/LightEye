@@ -1,0 +1,57 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_le50_baseline",
+ "title": "LightEye LE50 · Cooke Triplet · baseline",
+ "system_class": "imaging_objective",
+ "optical_conditions": {
+  "efl_mm": 49.99999999999998,
+  "working_fno": 4.999999999999998,
+  "n_elements": 3,
+  "n_surfaces": 8,
+  "total_track_mm": 58.621070628350935,
+  "wavelengths_nm": [
+   480,
+   550,
+   650
+  ],
+  "spot_worst_rms_um": 442.19309,
+  "max_distortion_pct": 0.42138,
+  "glasses": [
+   "N-BK7",
+   "F2"
+  ],
+  "half_field_angles_deg": [
+   0,
+   14,
+   20
+  ],
+  "field_heights": [
+   0,
+   18.27393617298382
+  ],
+  "field_height_unit": "mm",
+  "field_height_kind": "image",
+  "conjugate": "infinite"
+ },
+ "prescription_ref": "sample-data/cooke_triplet/versions/20261104_214627_baseline/model.zmx",
+ "source_uri": "sample-data/cooke_triplet/versions/20261104_214627_baseline/model.zmx",
+ "rights": "LightEye contributors, Apache-2.0",
+ "validation": "Optiland 0.6.3 独立数值追迹，模型摘要与 metrics.json 一致",
+ "verification": "traced",
+ "model_hash": "db005428675699d0de89b8df81ab7cca2076f1ca9ac5afeea28fd6c80d667fe6",
+ "source_ref": "",
+ "scope_note": "无限远物体，入瞳直径 10 mm。半视场角为 0°、14°、20°，像高仅列中心与最外场。未进行 Zemax 校核、实物测试或可制造性验收。",
+ "notes": "examples/reproduce_triplet.py",
+ "evidence_refs": [
+  "sample-data/cooke_triplet/versions/20261104_214627_baseline/metrics.json",
+  "sample-data/cooke_triplet/versions/20261104_214627_baseline/osd.json",
+  "sample-data/cooke_triplet/versions/20261104_214627_baseline/analyses.json"
+ ],
+ "created_at": "2026-12-20T22:34:54+08:00",
+ "evidence_hashes": {
+  "sample-data/cooke_triplet/versions/20261104_214627_baseline/metrics.json": "17165917eaba38e18df0d87912c0e5e0e3162d589cb5ae3549045cf1c71ac64c",
+  "sample-data/cooke_triplet/versions/20261104_214627_baseline/osd.json": "79090f9ac14bbdf9b2125cbce38b242c4d84fe7898bbc29d1de5e9b693cd0bd0",
+  "sample-data/cooke_triplet/versions/20261104_214627_baseline/analyses.json": "1af06c45082ecb11dc5306a4c5506463ea142b70f867944511d3f7f90e28d22f"
+ }
+}

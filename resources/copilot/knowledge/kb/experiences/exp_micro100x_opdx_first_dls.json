@@ -1,0 +1,42 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "experience",
+ "experience_id": "exp_micro100x_opdx_first_dls",
+ "baseline_model_hash": "",
+ "problem": "移植起点像差巨大（WFE RMS 5.817λ，轴上 spot RMS 1819.49997 µm）",
+ "evidence": {
+  "files": [
+   "local-research/microscope_100x/reports/report_data.json",
+   "local-research/microscope_100x/analyses/final/before.json"
+  ],
+  "type": "报告+实测 JSON",
+  "field": "optimization_notes"
+ },
+ "change": "第一轮阻尼最小二乘采用密集 OPDX 光瞳采样 + 高斯求积的 RMS 波前评价函数",
+ "outcome_metrics": {
+  "wfe_rms_waves_before": 5.817,
+  "wfe_rms_waves_after_stage1": 0.022,
+  "reduction_factor": "≈260×"
+ },
+ "tradeoffs": "首轮未加厚度/放大率约束；约束在后续阶段加入",
+ "conditions": {
+  "system_class": "microscope_objective",
+  "na": 0.9,
+  "wavelengths_nm": [
+   486.1,
+   546.1,
+   587.6,
+   656.3
+  ]
+ },
+ "failed_reason": "无（阶段一成功）",
+ "evidence_level": "documented",
+ "case_ref": "case_micro100x_stage2_start",
+ "scope_note": "单次实验；OPDX 采样密度与求积点数未单独做敏感性分析",
+ "related_files": [],
+ "created_at": "2026-11-07T19:39:54+08:00",
+ "evidence_hashes": {
+  "local-research/microscope_100x/reports/report_data.json": "66430d3b818f1072c3f8f0af29e0fcdf046b525579dcdf7a0f0de4a4e2499109",
+  "local-research/microscope_100x/analyses/final/before.json": "83192f6eb1f3137e146373cb983298f2d0242bc9f1a7764f99ada9163bcee049"
+ }
+}

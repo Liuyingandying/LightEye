@@ -1,0 +1,35 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "experience",
+ "experience_id": "exp_micro100x_coverglass_no_scale",
+ "baseline_model_hash": "",
+ "problem": "将专利种子按焦距缩放时，若把盖玻片厚度一起缩放（0.17→0.0378 mm），与真实 0.17 mm 盖玻片严重失配，轴向球差与色差将无法平衡",
+ "evidence": {
+  "file": "local-research/microscope_100x/reports/report_data.json",
+  "type": "结构化课程报告数据（真实设计过程记录）",
+  "field": "architecture",
+  "quote": "缩放时不能把盖玻片一起缩小……保留真实 0.17 mm N-BK7 盖玻片（物面位于盖玻片下表面）"
+ },
+ "change": "缩放后保留真实盖玻片厚度（0.17 mm N-BK7），物面置于盖玻片下表面，再重新优化",
+ "outcome_metrics": {
+  "cover_glass_scaled_wrong_mm": 0.0378,
+  "cover_glass_real_mm": 0.17
+ },
+ "tradeoffs": "保留真实盖玻片压缩了可用工作距离（见 exp_micro100x_wd_geometry_limit）",
+ "conditions": {
+  "system_class": "microscope_objective",
+  "na": 0.9,
+  "magnification": -100.0,
+  "conjugate": "finite",
+  "cover_glass_mm": 0.17
+ },
+ "failed_reason": "初始做法（按比例缩放盖玻片）不可行，属设计输入错误而非优化失败",
+ "evidence_level": "documented",
+ "case_ref": "case_micro100x_stage2_start",
+ "scope_note": "适用于有限共轭高 NA 显微物镜的种子迁移；其他类别未验证",
+ "related_files": [],
+ "created_at": "2026-11-07T19:39:54+08:00",
+ "evidence_hashes": {
+  "local-research/microscope_100x/reports/report_data.json": "66430d3b818f1072c3f8f0af29e0fcdf046b525579dcdf7a0f0de4a4e2499109"
+ }
+}

@@ -1,0 +1,329 @@
+# -*- coding: utf-8 -*-
+# """Aberration -> observable signature -> likely cause -> candidate remedy.
+#
+# The ``signatures`` blocks are written against the data this project actually
+# has (osd / analyses / metrics), not against textbook figures.  Each signature
+# names the observable by the key used in ``knowledge.measure`` so the diagnosis
+# engine can look it up mechanically.
+#
+# ``strength`` = how diagnostic the signature is on its own:
+#   strong  -- the signature alone is close to conclusive
+#   medium  -- strong hint, needs a second signature
+#   weak    -- consistent with the aberration but also with others
+# """
+
+schema_version: "1.0"
+kind: aberrations
+
+aberrations:
+
+  - id: spherical
+    name_cn: "球差"
+    name_en: "Spherical aberration"
+    order: 3
+    field_dependence: "h^0（轴上即存在）"
+    aperture_dependence: "rho^3（横向）/ rho^4（波前）"
+    signatures:
+      - observable: ray_fan.axial.absmax
+        description: >
+          轴上视场（h=0）的光扇在 ±1 光瞳处仍然张开很大，且曲线呈奇函数形状
+          （f(+1) = -f(-1)），在光瞳中心过零。
+        strength: strong
+      - observable: ray_fan.axial.inner
+        description: >
+          内光瞳（|rho|≈0.1）处的残余量符号决定欠校正/过校正：
+          与边缘同号 = 欠校正（球差未消完），反号 = 过校正。
+        strength: medium
+      - observable: spot.axial_rms
+        description: >
+          轴上 RMS 光斑明显大于艾里斑，且各波长几乎相同（纯几何球差不随波长变化）。
+        strength: medium
+      - observable: wavefront.rms_waves
+        description: "轴上波前 RMS 显著大于 λ/14，且 PV/RMS 比接近 4–5（球差特征）。"
+        strength: weak
+    causes:
+      - "前组承担过大光焦度：单个强正透镜在球差上的贡献 ∝ h⁴·φ³"
+      - "光焦度分配不均：前组过强、后组只做补偿"
+      - "胶合面两侧折射率差过大，胶合面本身产生大量球差"
+      - "高 NA 下首面入射角过大（NA 0.9 时 64°），折射角变化剧烈"
+    remedies:
+      - "把前组拆成两片同号弯月，分摊光焦度（最有效，代价是元件数）"
+      - "提高首片折射率（n 越大，同一 NA 下折射角越小）"
+      - "把首面做成消球差的 aplanatic/Burch 面（物点在首面曲率中心）"
+      - "在光焦度最大的面上引入非球面（圆锥系数 k 或高阶项）"
+      - "用胶合面（Δn 大）承担部分光焦度，胶合面球差贡献可控"
+    related_rules: [PERF-WFE-001, PERF-SPOT-001, GEO-ASPH-001]
+    source: {kind: textbook, ref: "三级像差理论（经典教材结论）：球差是唯一在轴上存在的单色像差", confidence: high}
+
+  - id: coma
+    name_cn: "彗差"
+    name_en: "Coma"
+    order: 3
+    field_dependence: "h^1"
+    aperture_dependence: "rho^2（横向）"
+    signatures:
+      - observable: ray_fan.offaxis.odd
+        description: >
+          离轴视场的光扇失去奇对称：f(+1) 与 f(-1) 大小不等、符号可能相同，
+          即 odd = (f(+1)-f(-1))/2 与 even = (f(+1)+f(-1))/2 同时不为零，
+          且 odd 随视场线性增长。
+        strength: strong
+      - observable: spot.offaxis.rms_y
+        description: >
+          点列图在子午方向（y）拉长成彗星状，RMS_y 明显大于 RMS_x，
+          且离轴视场的 RMS 与轴上的比值随视场线性增长。
+        strength: medium
+      - observable: mtf.ts_separation
+        description: "MTF 的 T 与 S 同时下降但 T 降得更多（彗差对 T 更敏感）。"
+        strength: weak
+    causes:
+      - "光阑位置不当：光阑远离透镜组时彗差增大（彗差与光阑位置强相关）"
+      - "前组两片弯月的曲率中心不共心（失去 aplanatic 条件）"
+      - "装配偏心/倾斜：单个强面 5 µm 偏心在 NA0.9 下约产生 0.15 λ 彗差"
+      - "胶合件定心不良"
+    remedies:
+      - "移动光阑位置到使彗差为零的位置（彗差随光阑位置线性变化，可解析求解）"
+      - "调整前组两片弯月的曲率半径使球心接近共心（monocentric 前组）"
+      - "在公差分析中把偏心/倾斜列为敏感项，收紧前组定心到 2 µm、倾斜 20″"
+      - "用一片弱负透镜在后组补偿残余彗差"
+    related_rules: [SPEC-STOP-001, GEO-AST-001]
+    source: {kind: textbook, ref: "三级像差理论（经典教材结论）：彗差与光阑位置线性相关，是唯一可由光阑位置单独消除的轴外像差", confidence: high}
+
+  - id: astigmatism
+    name_cn: "像散"
+    name_en: "Astigmatism"
+    order: 3
+    field_dependence: "h^2"
+    aperture_dependence: "rho^2"
+    signatures:
+      - observable: fcd.t_minus_s
+        description: >
+          场曲图中 T 焦移与 S 焦移分离，差值 |T−S| 随视场平方增长，
+          在边缘视场达到最大。这是像散最直接、最不可混淆的指纹。
+        strength: strong
+      - observable: mtf.ts_separation
+        description: >
+          同一空间频率下 |MTF_T − MTF_S| 随视场单调增大；轴上 T 与 S 完全重合
+          （轴上无像散），离轴开始分裂。
+        strength: strong
+      - observable: spot.offaxis.rms_xy
+        description: "离轴点列图呈椭圆，RMS_x 与 RMS_y 明显不等。"
+        strength: medium
+    causes:
+      - "光阑位置远离透镜组，主光线在透镜上的高度大"
+      - "大视场 + 大相对孔径同时存在"
+      - "前组光焦度集中在离光阑远的位置"
+      - "高 NA 系统固有的 Petzval 与像散耦合"
+    remedies:
+      - "把光阑移近透镜组（减小主光线高度，像散 ∝ 主光线高度²）"
+      - "在光阑附近加入正透镜（该处对像散贡献最小，对场曲贡献最大）"
+      - "用分离的正负透镜对（正-负-正）控制 Petzval 和，同时压低像散"
+      - "引入场曲校正片（field flattener）贴近像面"
+    related_rules: [GEO-AST-001, GEO-FC-001]
+    source: {kind: textbook, ref: "三级像差理论（经典教材结论）：像散 ∝ h²，T/S 焦面分离是其定义", confidence: high}
+
+  - id: field_curvature
+    name_cn: "场曲"
+    name_en: "Field curvature (Petzval)"
+    order: 3
+    field_dependence: "h^2"
+    aperture_dependence: "rho^2（与孔径无关）"
+    signatures:
+      - observable: fcd.t_and_s_together
+        description: >
+          FCD 图中 T 与 S 两条曲线**同时**向同一方向偏移（不是分裂），
+          偏移量随 h² 增长。这是场曲与像散的分界判据。
+        strength: strong
+      - observable: ee.ee80_vs_field
+        description: "边缘视场 EE80 半径显著大于衍射极限，而轴上接近衍射极限。"
+        strength: medium
+      - observable: spot.offaxis_vs_axial
+        description: "离轴 RMS 大于轴上，但点列图不呈椭圆（各向同性弥散）。"
+        strength: weak
+    causes:
+      - "Petzval 和为正：正透镜总光焦度过大，负透镜不足"
+      - "玻璃折射率偏低：Petzval 和 ∝ Σφ/n，n 越高场曲越小"
+      - "缺少场曲校正片"
+    remedies:
+      - "增加负光焦度元件（Petzval 和 = Σφ/n，负 φ 直接抵消）"
+      - "用高折射率玻璃做正透镜（同一 φ 下 φ/n 更小）"
+      - "在像面前加平场片（field flattener，弱负透镜）"
+      - "改用厚弯月负透镜放在正组之后（classic Petzval corrector）"
+    related_rules: [GEO-FC-001]
+    source: {kind: textbook, ref: "三级像差理论（经典教材结论）：Petzval 和 Σφ/n 决定场曲；与孔径无关、只与视场平方有关", confidence: high}
+
+  - id: distortion
+    name_cn: "畸变"
+    name_en: "Distortion"
+    order: 3
+    field_dependence: "h^3"
+    aperture_dependence: "无（与孔径无关）"
+    signatures:
+      - observable: fcd.distortion_pct
+        description: >
+          畸变曲线随视场三次方增长，边缘视场绝对值最大；T 与 S 方向畸变相同
+          （畸变不产生 T/S 差异）。
+        strength: strong
+      - observable: spot.ref_y_vs_ideal
+        description: "点列图的参考坐标 y 与理想像高 β·h 不符。"
+        strength: medium
+    causes:
+      - "光阑位置远离透镜组（畸变 ∝ 主光线高度³）"
+      - "前组存在强不对称（例如前组为单弯月）"
+      - "系统存在渐晕"
+    remedies:
+      - "把光阑移近透镜组（最有效）"
+      - "采用对称结构（双高斯、对称三片式）"
+      - "在后组加一片弱透镜做畸变微调"
+    related_rules: [GEO-DIST-001]
+    source: {kind: textbook, ref: "三级像差理论（经典教材结论）：畸变 ∝ h³，只改变像的位置不改变清晰度", confidence: high}
+
+  - id: axial_chromatic
+    name_cn: "轴向色差（位置色差）"
+    name_en: "Axial / longitudinal chromatic aberration"
+    order: 1
+    field_dependence: "h^0"
+    aperture_dependence: "rho^2"
+    signatures:
+      - observable: ray_fan.axial.even
+        description: >
+          轴上光扇的 even 分量 (f(+1)+f(-1))/2 随波长变化且不为零：
+          不同波长的曲线在光瞳边缘分离，但中心仍过零。
+        strength: strong
+      - observable: spot.per_wave_rms
+        description: >
+          同一视场下各波长的 RMS 光斑差异显著（本项目的 spot 数据各波长相同，
+          说明该分析未按波长分开计算——此时不能据此判断，需看 FCD 或光扇）。
+        strength: medium
+      - observable: fcd.axial_shift
+        description: "FCD 曲线在 h=0 处的焦移随波长不同：不同波长的曲线整体上下错开。"
+        strength: strong
+    causes:
+      - "正负透镜的 1/v 贡献未抵消：Σφ/v ≠ 0"
+      - "胶合对阿贝数差不足"
+      - "前组承担的光焦度过大，色差无法在局部抵消"
+    remedies:
+      - "调整胶合对的光焦度分配使 Σφ/v = 0（消色差条件）"
+      - "把低色散正片（FPL53 类）放在主光线高度最大的位置"
+      - "增加一个胶合组专门做色差校正"
+      - "在评价函数中加入 AXCL（轴向色差）操作数并加权"
+    related_rules: [CHR-GLASS-001]
+    source: {kind: textbook, ref: "三级像差理论（经典教材结论）：消色差条件 Σφ/v = 0；轴向色差与视场无关", confidence: high}
+
+  - id: lateral_chromatic
+    name_cn: "垂轴色差（倍率色差）"
+    name_en: "Lateral / transverse chromatic aberration"
+    order: 1
+    field_dependence: "h^1"
+    aperture_dependence: "无"
+    signatures:
+      - observable: spot.ref_y_wavelength_spread
+        description: >
+          同一视场不同波长的点列图参考坐标 y 不同（像高随波长变化），
+          轴上视场无此现象。
+        strength: strong
+      - observable: ray_fan.offaxis.odd_vs_wavelength
+        description: "离轴光扇的 odd 分量随波长变化，且变化量随视场线性增长。"
+        strength: medium
+      - observable: mtf.ts_separation_vs_wavelength
+        description: "不同波长的 MTF 曲线在离轴视场明显错开。"
+        strength: weak
+    causes:
+      - "光阑位置远离透镜组（倍率色差 ∝ 主光线高度 × Σφ/v 的差）"
+      - "前后组色差未配对抵消"
+      - "胶合件偏心"
+    remedies:
+      - "把光阑移近透镜组"
+      - "用对称结构使前后组的倍率色差互相抵消"
+      - "在评价函数中加入 LACL 操作数"
+    related_rules: [CHR-GLASS-001]
+    source: {kind: textbook, ref: "三级像差理论（经典教材结论）：倍率色差 ∝ h，与孔径无关；由光阑位置与色差分布共同决定", confidence: high}
+
+  - id: secondary_spectrum
+    name_cn: "二级光谱"
+    name_en: "Secondary spectrum"
+    order: 1
+    field_dependence: "h^0"
+    aperture_dependence: "rho^2"
+    signatures:
+      - observable: fcd.curve_nonlinearity
+        description: >
+          消色差后 F–C 两波长的焦点重合，但第三个波长（g 或 d）的焦点偏离，
+          即 FCD 曲线在波长方向上不是直线：中间波长的焦移偏离两端连线的中点。
+        strength: strong
+      - observable: glass_pair.pgf_anomaly
+        description: >
+          处方中不存在 |ΔPgF| ≥ 0.005 的玻璃对，则二级光谱在物理上无法校正。
+          这是"从处方就能判定"的先验判据。
+        strength: strong
+      - observable: wavefront.rms_vs_wavelength
+        description: "轴上波前 RMS 在中间波长最好、两端变差，且不对称。"
+        strength: medium
+    causes:
+      - "只做了消色差（F–C 重合）而没有复消色差（三波长重合）"
+      - "玻璃对缺少部分色散异常（ΔPgF 不足）"
+      - "复消色差所需的异常色散玻璃被普通玻璃替代"
+    remedies:
+      - "引入 ΔPgF 异常的玻璃对（FPL53/FK 类 + KZFS/NBH 类短火石）"
+      - "使用胶合三元组（+/−/+）而不是双胶合，多一个自由度"
+      - "在评价函数中对 g 线（435.8 nm）单独加权"
+    related_rules: [CHR-SEC-001]
+    source: {kind: paper, ref: "microscope_100x/materials/glass_match_report.md §5；EP3557302A1 条件式 (6) 0.440 ≤ Δhg ≤ 0.453", confidence: medium}
+
+  - id: vignetting
+    name_cn: "渐晕"
+    name_en: "Vignetting"
+    order: 0
+    field_dependence: "h^2 以上"
+    aperture_dependence: "边缘光瞳"
+    signatures:
+      - observable: mtf.edge_field_anomaly
+        description: >
+          边缘视场的 MTF 或点列图**反常地优于**中间视场：因为边缘视场的
+          边缘光线被机械口径拦掉，实际参与成像的光瞳变小，像差自然变小。
+        strength: strong
+      - observable: spot.rms_nonmonotonic
+        description: "点列图 RMS 随视场非单调（中间视场最差、边缘反而好）。"
+        strength: strong
+      - observable: ee.ee80_nonmonotonic
+        description: "EE80 半径随视场非单调。"
+        strength: medium
+    causes:
+      - "某个面的半口径小于该视场的实际光束口径（浮动口径未放开）"
+      - "光阑口径过小"
+      - "镜筒/隔圈机械遮挡"
+    remedies:
+      - "把相关面的口径求解设为自动（Float by Stop Size / Maximum）"
+      - "检查系统检查（System Check）中的口径报错"
+      - "在评价函数中加入相对照度（RELI）操作数约束"
+    related_rules: [SPEC-STOP-001]
+    source: {kind: textbook, ref: "三级像差理论（经典教材结论）：渐晕使有效光瞳随视场缩小，是像质随视场非单调的典型成因", confidence: medium}
+
+  - id: coma_flare
+    name_cn: "彗差flare（轴外弥散光斑拖尾）"
+    name_en: "Coma flare"
+    order: 3
+    field_dependence: "h^1"
+    aperture_dependence: "rho^2"
+    signatures:
+      - observable: spot.offaxis.geo_over_rms
+        description: >
+          离轴视场的几何（GEO）半径远大于 RMS 半径（GEO/RMS > 4），
+          说明存在少数远离主光斑的弥散光线——典型的彗差拖尾。
+        strength: strong
+      - observable: ray_fan.offaxis.asymmetry
+        description: "光扇在某一侧光瞳突然翘起（f(±1) 差异极大）。"
+        strength: strong
+      - observable: ee.ee80_vs_ee50
+        description: "EE80 与 EE50 的比值偏大：能量集中在中心但尾部拖得很长。"
+        strength: medium
+    causes:
+      - "大视场下光阑位置不当"
+      - "前组存在残余球差与彗差的耦合（球差-彗差平衡）"
+      - "装配偏心"
+    remedies:
+      - "优化光阑位置"
+      - "在离轴视场加权（提高视场权重）"
+      - "检查并收紧前组偏心公差"
+    related_rules: [GEO-AST-001, PERF-SPOT-001]
+    source: {kind: inference, ref: "工程经验推断（本项目）：GEO/RMS 比是彗差拖尾的实用判据", confidence: low}

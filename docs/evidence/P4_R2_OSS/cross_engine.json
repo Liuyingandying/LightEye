@@ -1,0 +1,140 @@
+{
+ "schema": "oda.p4r2.cross_engine/1",
+ "generated_at": "2026-11-08T15:17:29+08:00",
+ "definition": {
+  "mtf50": "50 lp/mm 处的 MTF 值，不是 MTF=0.5 对应的频率",
+  "zemax": "FFT MTF（ingest Bundle），全视场最差 T",
+  "optiland": "ScalarFFTMTF，全视场最差 T，主波长 0.55 µm；poly 值为逐波长 MTF 加权（非 PSF 合成），仅参考",
+  "fields": "0/14/20 deg",
+  "wavelengths_um": [
+   0.48,
+   0.55,
+   0.65
+  ]
+ },
+ "rows": [
+  {
+   "case": "seed",
+   "zemax": {
+    "rms_worst_um": 15.5255,
+    "mtf50_T_worst": 0.06910888,
+    "mtf50_S_worst": 0.16339865,
+    "distortion_pct": 0.136423,
+    "efl_mm": 49.99999949999998,
+    "fno": 4.980809467996374,
+    "opd_rms_waves": null,
+    "psf_strehl": null,
+    "unknown": [
+     "UNKNOWN: OPD/PSF 在 R1 Bundle 中未采集"
+    ]
+   },
+   "optiland": {
+    "rms_worst_um": 16.359623688607893,
+    "fft_mtf50_T_worst": 0.0699670009719114,
+    "fft_mtf50_S_worst": 0.11760974039961196,
+    "fft_mtf50_T_poly": 0.11943277499185946,
+    "geo_mtf50_T_worst": 0.052494826529163215,
+    "distortion_pct": 0.1364232480136741,
+    "efl_mm": 49.99999950000002,
+    "fno": 4.999999950000002,
+    "opd_rms_waves": 0.918493964317827,
+    "psf_strehl": 0.07494131723417935,
+    "import_status": "VERIFIED_WITH_REMAP",
+    "convergence_status": "CONVERGED_WITHIN_5PCT"
+   },
+   "delta": {
+    "rms_rel_pct": 5.37,
+    "fft_mtf_T_rel_pct": 1.24,
+    "distortion_rel_pct": 0.0,
+    "efl_abs_mm": 0.0,
+    "fno_abs": 0.01919
+   }
+  },
+  {
+   "case": "A",
+   "zemax": {
+    "rms_worst_um": 15.5256,
+    "mtf50_T_worst": 0.06911251,
+    "mtf50_S_worst": 0.16340682,
+    "distortion_pct": 0.136423,
+    "efl_mm": 50.00000051085573,
+    "fno": 4.980809583219314,
+    "opd_rms_waves": null,
+    "psf_strehl": null,
+    "unknown": [
+     "UNKNOWN: OPD/PSF 在 R1 Bundle 中未采集"
+    ]
+   },
+   "optiland": {
+    "rms_worst_um": 16.359700701022827,
+    "fft_mtf50_T_worst": 0.06995091965132821,
+    "fft_mtf50_S_worst": 0.11761518725464781,
+    "fft_mtf50_T_poly": 0.11942652356929707,
+    "geo_mtf50_T_worst": 0.052464454399776095,
+    "distortion_pct": 0.13642283433675512,
+    "efl_mm": 50.00000051085572,
+    "fno": 5.000000051085572,
+    "opd_rms_waves": 0.9184732462594339,
+    "psf_strehl": 0.07493897105520464,
+    "import_status": "VERIFIED_WITH_REMAP",
+    "convergence_status": "CONVERGED_WITHIN_5PCT"
+   },
+   "delta": {
+    "rms_rel_pct": 5.37,
+    "fft_mtf_T_rel_pct": 1.21,
+    "distortion_rel_pct": -0.0,
+    "efl_abs_mm": 0.0,
+    "fno_abs": 0.01919
+   }
+  },
+  {
+   "case": "B",
+   "zemax": {
+    "rms_worst_um": 248.2922,
+    "mtf50_T_worst": 0.00140826,
+    "mtf50_S_worst": 0.02302476,
+    "distortion_pct": 0.664856,
+    "efl_mm": 49.99958112633723,
+    "fno": 4.980603414501526,
+    "opd_rms_waves": null,
+    "psf_strehl": null,
+    "unknown": [
+     "UNKNOWN: OPD/PSF 在 R1 Bundle 中未采集"
+    ]
+   },
+   "optiland": {
+    "rms_worst_um": 232.89880043030414,
+    "fft_mtf50_T_worst": 0.02910735728380768,
+    "fft_mtf50_S_worst": 0.02353298380819558,
+    "fft_mtf50_T_poly": 0.021104097523544963,
+    "geo_mtf50_T_worst": 0.010837892996511642,
+    "distortion_pct": 0.664856439019513,
+    "efl_mm": 49.99958112633725,
+    "fno": 4.999958112633725,
+    "opd_rms_waves": 15.340396846378333,
+    "psf_strehl": 0.010407836893357733,
+    "import_status": "VERIFIED_WITH_REMAP",
+    "convergence_status": "PARTIALLY_CONVERGED"
+   },
+   "delta": {
+    "rms_rel_pct": -6.2,
+    "fft_mtf_T_rel_pct": 1966.9,
+    "distortion_rel_pct": 0.0,
+    "efl_abs_mm": 0.0,
+    "fno_abs": 0.019355
+   }
+  }
+ ],
+ "identification": {
+  "B_vs_seed_rms_factor": 14.24,
+  "B_vs_seed_opd_factor": 16.7,
+  "B_vs_seed_fft_mtf_T_ratio": 0.416,
+  "B_identified_as_severely_degraded": true
+ },
+ "notes": [
+  "Optiland 的 FFT MTF 与 Zemax FFT MTF 同属 FFT 路径，但采样/参考面实现不同，不要求逐点相等",
+  "Optiland Geometric MTF 是不同算法，与 Zemax FFT MTF 不应直接相等",
+  "OPD/PSF 仅 Optiland 提供；Zemax R1 Bundle 未采集，故对 OPD/PSF 不能做跨引擎数值对照",
+  "A 与 Seed 在两侧均等价；B 在两侧均被识别为严重退化"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "sha256": "9f35d49f469578c168b43088422f29fe12976c7246e208cd70cf5f99bb2cb00f",
+ "first_order": {
+  "efl": 2.0,
+  "working_fno": 55.0,
+  "pmag": -100.0,
+  "enpd": 0.8
+ },
+ "aperture": {
+  "type": "ObjectSpaceNA",
+  "value": 0.9
+ },
+ "field_heights": [
+  0,
+  0.055,
+  0.11
+ ],
+ "wavelengths_nm": [
+  486.1327,
+  546.074,
+  587.5618,
+  656.2725
+ ],
+ "n_elements": 13,
+ "n_surfaces": 24,
+ "spot_worst_rms_um": 50,
+ "mtf_mid_worst_T": 0.2,
+ "max_astigmatism_mm": 2.0,
+ "provenance": {
+  "synthetic": true,
+  "note": "Generated for parser and workflow tests. No optical measurement or ray-tracing claim."
+ }
+}

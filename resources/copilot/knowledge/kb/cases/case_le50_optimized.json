@@ -1,0 +1,57 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_le50_optimized",
+ "title": "LightEye LE50 · Cooke Triplet · optimized",
+ "system_class": "imaging_objective",
+ "optical_conditions": {
+  "efl_mm": 50.00950222880698,
+  "working_fno": 5.000950222880698,
+  "n_elements": 3,
+  "n_surfaces": 8,
+  "total_track_mm": 57.28678229704474,
+  "wavelengths_nm": [
+   480,
+   550,
+   650
+  ],
+  "spot_worst_rms_um": 26.54673,
+  "max_distortion_pct": 0.6132,
+  "glasses": [
+   "N-BK7",
+   "F2"
+  ],
+  "half_field_angles_deg": [
+   0,
+   14,
+   20
+  ],
+  "field_heights": [
+   0,
+   18.130729358800686
+  ],
+  "field_height_unit": "mm",
+  "field_height_kind": "image",
+  "conjugate": "infinite"
+ },
+ "prescription_ref": "sample-data/cooke_triplet/versions/20261104_214644_optimized/model.zmx",
+ "source_uri": "sample-data/cooke_triplet/versions/20261104_214644_optimized/model.zmx",
+ "rights": "LightEye contributors, Apache-2.0",
+ "validation": "Optiland 0.6.3 独立数值追迹，模型摘要与 metrics.json 一致",
+ "verification": "traced",
+ "model_hash": "d8fae327a23484ec0e96794fb2b8decccfb1b86c823e21f4535e6aba8f6ea255",
+ "source_ref": "",
+ "scope_note": "无限远物体，入瞳直径 10 mm。半视场角为 0°、14°、20°，像高仅列中心与最外场。未进行 Zemax 校核、实物测试或可制造性验收。",
+ "notes": "examples/reproduce_triplet.py",
+ "evidence_refs": [
+  "sample-data/cooke_triplet/versions/20261104_214644_optimized/metrics.json",
+  "sample-data/cooke_triplet/versions/20261104_214644_optimized/osd.json",
+  "sample-data/cooke_triplet/versions/20261104_214644_optimized/analyses.json"
+ ],
+ "created_at": "2026-12-20T22:34:59+08:00",
+ "evidence_hashes": {
+  "sample-data/cooke_triplet/versions/20261104_214644_optimized/metrics.json": "b57df84f9ba4e8d4fd0774c6e894502fd7102ccb906eae0c5ddfc0d5669a36f5",
+  "sample-data/cooke_triplet/versions/20261104_214644_optimized/osd.json": "5b1a0f8dc7aac9cafb2d6f02fdc0243db89de4332131b7f9df23119cfaed6f7d",
+  "sample-data/cooke_triplet/versions/20261104_214644_optimized/analyses.json": "52395cf2aa7e26eab830221057fb72a263caf3f1e818271177eb412e017884e0"
+ }
+}

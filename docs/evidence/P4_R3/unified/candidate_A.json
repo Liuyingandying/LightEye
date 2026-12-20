@@ -1,0 +1,127 @@
+{
+ "schema": "oda.evaluation_unified/1",
+ "generated_at": "2026-11-08T15:55:14+08:00",
+ "source_zmx_sha256": "bd80f037de784d54a4f912fc7de945a72cab9e590e1b8749bce88a7cd3a7cb0a",
+ "metrics": {
+  "efl_mm": {
+   "value": 50.00000051085573,
+   "status": "VERIFIED",
+   "source": "zemax+optiland",
+   "note": "Δ=0.000000 mm",
+   "zemax": 50.00000051085573,
+   "optiland": 50.00000051085572
+  },
+  "f_number": {
+   "value": 4.980809583219314,
+   "status": "INCOMPARABLE",
+   "source": "zemax+optiland",
+   "note": "Zemax working F/# 与 Optiland 近轴 FNO 定义不同",
+   "zemax": 4.980809583219314,
+   "optiland": 5.000000051085572
+  },
+  "rms_worst_um": {
+   "value": 15.5256,
+   "status": "VERIFIED",
+   "source": "zemax+optiland",
+   "note": "相对差 5.37%（阈值 10.0%）",
+   "zemax": 15.5256,
+   "optiland": 16.359700701022827
+  },
+  "mtf50_T_worst": {
+   "value": 0.07251787,
+   "status": "VERIFIED",
+   "source": "zemax_mono+optiland_mono",
+   "note": "同口径（0.55 µm、同采样）全曲线通过：MAE=0.0016，MTF50 相对差=1.38%",
+   "zemax": 0.07251787,
+   "optiland": 0.06995091965132821
+  },
+  "mtf50_T_bundle_poly": {
+   "value": 0.06911251,
+   "status": "INCOMPARABLE",
+   "source": "zemax_bundle",
+   "note": "Zemax Bundle 的 MTF 可能为多色合并；不与单色 Optiland 直接比较",
+   "zemax": null,
+   "optiland": null
+  },
+  "distortion_pct": {
+   "value": 0.136423,
+   "status": "VERIFIED",
+   "source": "zemax+optiland",
+   "note": "绝对差 0.000000 pp",
+   "zemax": 0.136423,
+   "optiland": 0.13642283433675512
+  },
+  "opd_rms_waves": {
+   "value": 0.9184732462594339,
+   "status": "INCOMPARABLE",
+   "source": "optiland",
+   "note": "仅 Optiland 单引擎；Zemax 无同口径测量，不能跨引擎验证",
+   "zemax": null,
+   "optiland": null
+  },
+  "psf_strehl": {
+   "value": 0.07493897105520464,
+   "status": "INCOMPARABLE",
+   "source": "optiland",
+   "note": "仅 Optiland 单引擎；未与 Zemax PSF 对照",
+   "zemax": null,
+   "optiland": null
+  }
+ },
+ "hard_constraints": {
+  "checks": {
+   "efl_ok": true,
+   "fno_ok": true,
+   "structure_ok": true,
+   "glasses_ok": true,
+   "distortion_ok": true,
+   "edge_ok": true
+  },
+  "passed": true
+ },
+ "comparison_to_baseline": {
+  "rms_worst_um": {
+   "baseline": 15.5255,
+   "candidate": 15.5256,
+   "delta_pct": 0.0006441016392486123,
+   "verdict": "EQUIVALENT"
+  },
+  "mtf50_T_worst": {
+   "baseline": 0.07253375,
+   "candidate": 0.07251787,
+   "delta_pct": -0.021893256587445016,
+   "verdict": "EQUIVALENT"
+  },
+  "distortion_pct": {
+   "baseline": 0.136423,
+   "candidate": 0.136423,
+   "delta_pct": 0.0,
+   "verdict": "EQUIVALENT"
+  }
+ },
+ "verdict": "EQUIVALENT_TO_BASELINE",
+ "mtf_status": "VERIFIED",
+ "overall_status": "PASS",
+ "policy": {
+  "tolerances": {
+   "rms_rel_pct": 10.0,
+   "distortion_abs_pct": 0.01,
+   "efl_abs_mm": 0.01,
+   "mtf50_rel_pct": 10.0
+  },
+  "note": "不同口径指标不参与综合判决；MTF 未 VERIFIED 时整体不标 PASS"
+ },
+ "result_sha256": "136511715a04e6bb9c3b3dc188d88d25e7d32f2657d637a957e5f3ccd48419a8",
+ "inputs": {
+  "zmx": "local-file.zmx",
+  "zemax_bundle": "local-file",
+  "optiland": {
+   "engine": "Optiland",
+   "version": "0.6.3",
+   "import_status": "VERIFIED_WITH_REMAP"
+  },
+  "mtf_correlation": "docs/evidence/P4_R3/mtf_correlation_A_mono.json",
+  "zemax_mono_mtf": "_work/zemax_A_mono.json",
+  "baseline": "local-file.json"
+ }
+}

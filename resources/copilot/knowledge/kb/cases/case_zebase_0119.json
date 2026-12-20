@@ -1,0 +1,33 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_zebase_0119",
+ "title": "zebase #119 COOKE TRIPLET USP 3176582",
+ "system_class": "cooke_triplet",
+ "optical_conditions": {
+  "efl_mm": 100.0000285006125,
+  "working_fno": 2.873351979489026,
+  "n_elements": 3.0,
+  "n_surfaces": 8.0,
+  "n_wavelengths": 3.0,
+  "wavelength_min_nm": 0.4861327,
+  "wavelength_max_nm": 0.6562725,
+  "library_reported": {
+   "rms_axis_mm": 3.401305710964191,
+   "rms_field_mm": 3.26878114748304,
+   "mtf50": 0.12833888472392058
+  },
+  "structure_name": "COOKE TRIPLET USP 3176582"
+ },
+ "prescription_ref": "local-research/microscope_100x/research/zebase_zmx/0119_COOKE_TRIPLET_USP_3176582.zmx",
+ "source_uri": "local-research/microscope_100x/research/zebase_zmx/0119_COOKE_TRIPLET_USP_3176582.zmx",
+ "rights": "zebase 社区镜头库：条目级来源标注完整（Laikin/Kingslake/USP 专利/ZEMAX Development Corporation），但未随库提供正式许可证文本 → 仅本地参考研究引用，不再分发；不入默认推荐",
+ "validation": "zebase 元数据（Notes...）；本方未独立追迹",
+ "verification": "source_only",
+ "model_hash": "040ff4ca6c62d985714aeaf6e0416a5e7a4428b2dfc09595a110c447dcefc559",
+ "source_ref": "",
+ "scope_note": "经典结构出处明确（书籍图号/专利号），按计划书 §6.1 属'仅来源记录'；追迹与玻璃核验在后续里程碑按需进行",
+ "notes": "library note: Notes...",
+ "evidence_refs": [],
+ "created_at": "2026-11-07T19:39:54+08:00"
+}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite this release."
+title: "LightEye: Open-source AI optical design platform"
+abstract: >-
+  LightEye is a desktop platform for agent-led optical design, Design Contracts,
+  optical analysis, reproducible workflows and user-configured optical engines.
+version: 3.0.0
+date-released: 2026-12-20
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/Liuyingandying/LightEye"
+url: "https://github.com/Liuyingandying/LightEye/releases/tag/v3.0.0"
+authors:
+  - name: "Liuyingandying"
+    website: "https://github.com/Liuyingandying"
+  - name: "HyuN-wwy"
+    website: "https://github.com/HyuN-wwy"
+keywords:
+  - optical design
+  - artificial intelligence
+  - optical engineering

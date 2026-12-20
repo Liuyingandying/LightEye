@@ -1,0 +1,224 @@
+# -*- coding: utf-8 -*-
+# """Bibliography for the knowledge base.
+#
+# Every ``source.ref`` in ``design_rules.yaml`` / ``aberrations.yaml`` must
+# resolve to an entry here (``knowledge.checks.verify_sources()`` enforces it).
+#
+# Honesty rules used when compiling this list
+# -------------------------------------------
+# * The scanned handbook is image-only (no text layer).  Page numbers were read
+#   off the rendered pages, and the printed page number is what is quoted.
+#   Where a table number is quoted it was read directly from the table caption.
+# * Where a value is a shop convention rather than a standard, it is recorded as
+#   ``practice`` and the *local file that records the practice* is cited — not a
+#   standard, because no standard was consulted.
+# * No textbook page numbers are invented.  Classical results (Marechal
+#   criterion, Petzval sum, achromatic condition) are cited by name and topic
+#   only, with ``confidence: high`` for the physics and no page claim.
+# """
+
+schema_version: "1.0"
+kind: sources
+
+sources:
+
+  - id: HANDBOOK-BIT1989
+    short: "光学设计手册（光学设计大作业用）"
+    full: >
+      光学设计手册（光学设计大作业用），北京理工大学编，1989 年 7 月。
+      本地文件：local-research/光学设计手册（光学设计大作业用）.pdf
+    kind: handbook
+    used_for:
+      - "第二章 第三节 4 表 2—22：透镜边缘及中心最小厚度（按直径分档）"
+      - "第二章 第三节 5 表 2—23：透镜中心厚度公差（显微镜及试验室仪器 ±0.01—±0.05 mm）"
+      - "第二章 第三节 6 表 2—25/2—26：光学零件倒角宽度与角度（GB 1204—75）"
+      - "第二章 第三节 7 表 2—29：偏心差允许值（显微镜与精密仪器 0.002—0.01 mm）"
+      - "第二章 第三节 2 表 2—16/2—17：表面误差 N / ΔN 参考值（显微镜物镜 N=1—3）"
+      - "第二章 第三节 1.2 表 2—7~2—13：光学零件球面半径数值系列"
+      - "第二章 第三节 14 表 2—56/2—57：胶合材料性能与胶层厚度"
+      - "第五章 第一节 §1.4 表 5—1：显微镜物镜基本参数系列"
+      - "第五章 第一节 §4.2.1：无限远校正物镜倍率定义 M = f_TLR / f_obj∞"
+      - "第五章 第一节 §4.3 表 5—6：倍率偏差 ±5%"
+      - "第五章 第一节 §8.1.2 表 5—15：盖玻片厚度 0.17 mm（G 型 0/−0.04，P 型 0/−0.02）"
+      - "第五章 第一节 §8.1.3：盖玻片 ne = 1.525±0.0015，ve = 56±2"
+      - "第五章 第一节 §9.1.2：浸油 ne = 1.5180±0.0005，ve = 44±3"
+      - "第五章 第二节 1.2 表 5—19：生物显微镜现场圆形清晰范围"
+      - "第五章 第二节 1.2.3 表 5—20：数值孔径偏差（0.4—1 时 ±8%）"
+      - "第五章 第三节 表 5—28：显微镜物镜典型结构参数（含 NA 0.95/0.85 实例）"
+      - "第六章 第一节 §1.7.2：相对畸变定义 q = δy'/y'理 ×100%"
+      - "第六章 第一节 §2.7 表 6—9：照相镜头相对畸变允许值（定焦 ≤3%，变焦 ≤5%）"
+      - "第六章 第一节 §2.8 表 6—10/6—11：照相镜头 MTF 允许值"
+    note: >
+      PDF 为纯图像扫描（无文字层），页码经逐页渲染核对。引用的表号均直接
+      读自表标题，未做推测。凡本手册未覆盖的数值，一律不挂在本条目下。
+    confidence: high
+
+  - id: MANUF-LIMITS
+    short: "manufacturability_limits.md"
+    full: >
+      100× / NA0.9 干式复消色差显微物镜可制造性限值，
+      local-research/microscope_100x\\materials\\manufacturability_limits.md
+    kind: practice
+    used_for:
+      - "§1 最小中心厚度按直径分档（≤6 mm 取 0.50 mm，绝对下限 0.30 mm）"
+      - "§2 最小边缘厚度（≤10 mm 取 0.30 mm，绝对下限 0.20 mm）与 ET 的矢高算法"
+      - "§3 |R|/D ≥1.20、sag/|R| ≤0.40、面倾角 ≤55°、半径范围 0.30—5000 mm"
+      - "§4 D/CT ≤12（胶合件 ≤10）、D/ET ≤30、胶合件 CT ≥0.80 mm、配对直径差 ≤0.30 mm"
+      - "§5 倒角宽度与倒角预算"
+      - "§6 偏心/倾斜/面形公差（前组 2 µm、20″）"
+      - "§8 胶合面 ΔCTE 判据（≤1.0 稳健，>3.0 需设计评审）与各玻璃 CTE"
+      - "§9 检查清单（空气间隔 ≥0.05 mm、陡凸面旁 ≥0.15 mm）"
+    note: >
+      该文件自身把数值标注为 [PRACTICE]（车间常规）或 [CAT]（读自本地 AGF
+      玻璃目录）。因此本条目 kind=practice：它记录的是工艺惯例，不是国标。
+      引用时不得写成"标准规定"。
+    confidence: medium
+
+  - id: GLASS-MATCH
+    short: "glass_match_report.md"
+    full: >
+      玻璃匹配报告（100×/NA0.9 干式复消色差物镜），
+      local-research/microscope_100x\\materials\\glass_match_report.md
+    kind: paper
+    used_for:
+      - "§0 本地 AGF 玻璃目录的解析与自检（3944 条 NM 记录）"
+      - "§1 专利玻璃 (ne, vd) 到真实目录玻璃的识别"
+      - "§2 各玻璃对的 nd/vd/PgF/ΔPgF 数值"
+      - "§3 S-FPL53/S-FPL51 与 CDGM 氟磷酸盐的替代关系"
+      - "§5 PgF 与复消色差平衡：ΔPgF = PgF − (0.648480 − 0.00173467·vd)"
+      - "§6 注意事项：AGF 的 vd 是标签不是数据，应以 CD 系数计算值为准"
+    note: >
+      所有数值来自本地玻璃目录，可复现；但 ΔPgF 的正常线是对本目录集拟合的，
+      不是任何教科书的标准正常线，不能当作绝对标准引用。
+    confidence: medium
+
+  - id: DESIGN-NOTES
+    short: "03_design_method_notes.md"
+    full: >
+      100X / NA 0.90 干式物镜设计方法笔记，
+      local-research/microscope_100x\\research\\03_design_method_notes.md
+    kind: paper
+    used_for:
+      - "§1 一阶预算：NA 0.9 对应 64.2° 边缘光线角；f = 200/100 = 2.0 mm"
+      - "§2 前组拓扑：深弯月凹面朝物、aplanatic/Burch 面、高折射率首片"
+      - "§3 组架构与元件数（100× plan-apo NA0.9 落在 10—12 片）"
+      - "§4 色差校正位置：FPL53 类 + 致密火石，胶合三元组"
+      - "§5 盖玻片补偿的三种方案"
+      - "§6 远心性与管镜：光阑置于物镜后焦面；管镜处光束 NA≈0.009"
+      - "§8 NA 爬坡优化策略（从 0.5—0.6 起步，0.05 步进）"
+      - "§9 推荐种子（EP3557302A1 Obj5、US5920432A Table5 等）"
+    note: >
+      该笔记自身对每条结论标注了来源 URL 或 (derived)/(practice — not fetched)。
+      引用其 (derived) 与 (practice) 部分时按 inference/practice 处理。
+    confidence: medium
+
+  - id: REPORT-100X
+    short: "显微物镜设计报告.pdf"
+    full: >
+      100×/NA0.9 干式消色差显微物镜设计报告（v1.0-final，2026-11-04），
+      local-research/microscope_100x\\reports\\显微物镜设计报告.pdf
+    kind: paper
+    used_for:
+      - "设计指标表（表 1）：100×、NA0.90、WD 0.091 mm、物方视场半径 0.110 mm"
+      - "光学架构表（表 2）：12 片/8 组、光阑第 21 面"
+      - "一阶参数表（表 3）"
+      - "分阶段优化 Merit 表（表 4）"
+      - "最终性能：波前 PV 0.039 λ / RMS 0.013 λ；MTF@20 lp/mm 边缘 T 0.177"
+      - "制造可行性表 13：按标注半口径估算的元件边缘厚度（L7 −1.204 mm、L11 −0.021 mm）"
+      - "§7.2 不足与改进方向"
+    note: >
+      这是本项目自己的设计报告，作为"设计意图与已知不足"的一手记录引用，
+      不作为光学理论的出处。
+    confidence: high
+
+  - id: ZEMAX-DOC
+    short: "Ansys Zemax OpticStudio 2024 R1 文档"
+    full: "Ansys Zemax OpticStudio 2024 R1 用户手册与 ZOS-API 参考（本地安装）"
+    kind: handbook
+    used_for:
+      - "操作数定义：MNCT/MNCG/MNET/MNEG/MNSD/COGT/COLT/ETGT/ETLT/PMAG/REAY/AXCL/LACL/OPDX"
+      - "分析数据接口：IAR_DataSeries / IAR_DataGrid / IAR_SpotDataResultMatrix"
+      - "求解类型：Float by Stop Size / Marginal Ray Height / Pickup"
+    note: >
+      只引用操作数名称与语义，不引用具体页码（本地文档为在线帮助，无稳定页码）。
+    confidence: high
+
+  - id: TEXTBOOK-ABERRATION
+    short: "三级像差理论（经典教材结论）"
+    full: >
+      经典光学设计教材中的三级（Seidel）像差理论：球差、彗差、像散、场曲、
+      畸变、位置色差、倍率色差的定义、视场/孔径依赖关系与 Petzval 和。
+    kind: textbook
+    used_for:
+      - "各像差的 h / rho 幂次依赖"
+      - "Petzval 和 Σφ/n 与场曲的关系"
+      - "消色差条件 Σφ/v = 0"
+      - "彗差与光阑位置的线性关系"
+      - "Marechal 判据 RMS ≤ λ/14 ⇒ Strehl ≥ 0.8"
+      - "艾里斑半径 r = 1.22 λ F/#"
+    note: >
+      这些是教科书级共识结论，本项目按"书名+主题"引用，**不编造页码**。
+      凡是需要具体数值阈值的地方，一律改用 inference 或 practice 标注。
+    confidence: high
+
+  - id: GB-2609
+    short: "GB 2609—81 显微镜物镜系列"
+    full: "GB 2609—81《显微镜物镜系列》，经光学设计手册第五章第一节 §1 引用"
+    kind: standard
+    used_for:
+      - "共轭距离 195 mm / 无限远的倍率定义"
+      - "无限远校正物镜：M = f_TLR / f_obj∞，f_TLR 优先 200 mm"
+      - "物镜基本参数系列表 5—1（含 100× 的数值孔径档位）"
+    note: "本项目未直接查阅标准原文，数值取自手册转引；引用时须注明「经手册转引」。"
+    confidence: medium
+
+  - id: ZB-Y-329
+    short: "ZB Y 329—85 显微镜物镜和目镜的标志"
+    full: "ZB Y 329—85《显微镜 物镜和目镜的标志》，经光学设计手册第五章第一节 §5 引用"
+    kind: standard
+    used_for:
+      - "物镜标志内容：放大率、数值孔径（保留两位小数）、浸液介质、筒长、盖玻片厚度"
+      - "倍率偏差 ±5%（表 5—6）"
+    note: "经手册转引。"
+    confidence: medium
+
+  - id: GB-6273
+    short: "GB 6273—86 显微镜用盖玻片"
+    full: "GB 6273—86《显微镜用盖玻片》，经光学设计手册第五章第一节 §8 引用"
+    kind: standard
+    used_for:
+      - "盖玻片厚度 0.17 mm（G 型 0/−0.04 mm，P 型 0/−0.02 mm）表 5—15"
+      - "盖玻片 ne = 1.525±0.0015，ve = 56±2"
+    note: "经手册转引。"
+    confidence: medium
+
+  - id: GB-1205
+    short: "GB 1205—75 光学零件中心厚度及边缘最小厚度"
+    full: "GB 1205—75，经光学设计手册第二章第三节 4 表 2—22 引用"
+    kind: standard
+    used_for:
+      - "透镜边缘及中心最小厚度按直径分档"
+    note: >
+      本项目引用的是手册表 2—22 的数值（kind=handbook），本条仅记录该表的
+      标准出处，便于追溯。
+    confidence: medium
+
+  - id: GB-1204
+    short: "GB 1204—75 光学零件的倒角"
+    full: "GB 1204—75，经光学设计手册第二章第三节 6 表 2—25/2—26 引用"
+    kind: standard
+    used_for:
+      - "保护性倒角宽度按零件直径分档（3—6 mm：非胶合面 0.1⁺⁰·¹、胶合面 0.1⁺⁰·¹）"
+      - "倒角角度按 D/r 比值取 30°/45°/60°/90°"
+    note: "经手册转引。"
+    confidence: medium
+
+  - id: GB-7242
+    short: "GB 7242—87 透镜中心误差"
+    full: "GB 7242—87，经光学设计手册第二章第三节 7 表 2—29 引用"
+    kind: standard
+    used_for:
+      - "偏心差允许值：显微镜与精密仪器 0.002—0.01 mm"
+      - "偏心差 c 与面倾角 x 的关系 c = 0.291(n−1)|f'|x·10⁻³"
+    note: "经手册转引。"
+    confidence: medium

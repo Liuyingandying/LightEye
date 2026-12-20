@@ -1,0 +1,33 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_zebase_0222",
+ "title": "zebase #222 PETZVAL f/1.4",
+ "system_class": "imaging_objective",
+ "optical_conditions": {
+  "efl_mm": 50.58499840911683,
+  "working_fno": 1.490763799923205,
+  "n_elements": 4.0,
+  "n_surfaces": 10.0,
+  "n_wavelengths": 3.0,
+  "wavelength_min_nm": 0.4861327,
+  "wavelength_max_nm": 0.6562725,
+  "library_reported": {
+   "rms_axis_mm": 0.23370059089552597,
+   "rms_field_mm": 0.7545459654643506,
+   "mtf50": 0.1364612921231608
+  },
+  "structure_name": "PETZVAL LENS  f/1.4   14 DEG FOV"
+ },
+ "prescription_ref": "local-research/microscope_100x/research/zebase_zmx/0222_PETZVAL_LENS_f_1_4_14_DEG_FOV.zmx",
+ "source_uri": "local-research/microscope_100x/research/zebase_zmx/0222_PETZVAL_LENS_f_1_4_14_DEG_FOV.zmx",
+ "rights": "zebase 社区镜头库：条目级来源标注完整（Laikin/Kingslake/USP 专利/ZEMAX Development Corporation），但未随库提供正式许可证文本 → 仅本地参考研究引用，不再分发；不入默认推荐",
+ "validation": "zebase 元数据（Source: Laikin, Fig 5-1）；本方未独立追迹",
+ "verification": "source_only",
+ "model_hash": "81c5afaaa04e23213918ffb66c01e2f0cc1584f20e66ed0477c841910a82bd3c",
+ "source_ref": "",
+ "scope_note": "经典结构出处明确（书籍图号/专利号），按计划书 §6.1 属'仅来源记录'；追迹与玻璃核验在后续里程碑按需进行",
+ "notes": "library note: Source: Laikin, Fig 5-1",
+ "evidence_refs": [],
+ "created_at": "2026-11-07T19:39:54+08:00"
+}

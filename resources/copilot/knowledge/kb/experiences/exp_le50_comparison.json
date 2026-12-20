@@ -1,0 +1,50 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "experience",
+ "experience_id": "exp_le50_comparison",
+ "baseline_model_hash": "db005428675699d0de89b8df81ab7cca2076f1ca9ac5afeea28fd6c80d667fe6",
+ "problem": "LE50 基线在大视场的 RMS 光斑较大",
+ "evidence": {
+  "before_file": "sample-data/cooke_triplet/versions/20261104_214627_baseline/metrics.json",
+  "after_file": "sample-data/cooke_triplet/versions/20261104_214644_optimized/metrics.json",
+  "baseline_model": "sample-data/cooke_triplet/versions/20261104_214627_baseline/model.zmx",
+  "final_model": "sample-data/cooke_triplet/versions/20261104_214644_optimized/model.zmx",
+  "measurement": "Optiland 0.6.3 数值追迹"
+ },
+ "change": "对相同初始结构分别采用 0 和 60 的试优化预算，再以 Optiland 独立追迹两份 ZMX。",
+ "outcome_metrics": {
+  "spot_worst_rms_um_before": 442.19309,
+  "spot_worst_rms_um_after": 26.54673,
+  "max_distortion_pct_before": 0.42138,
+  "max_distortion_pct_after": 0.6132
+ },
+ "tradeoffs": "最差场 RMS 半径从 442.19 µm 降到 26.55 µm，最大畸变从 0.42138% 增至 0.6132%。",
+ "conditions": {
+  "system_class": "imaging_objective",
+  "efl_mm": 50,
+  "working_fno": 5,
+  "half_field_angles_deg": [
+   0,
+   14,
+   20
+  ],
+  "wavelengths_nm": [
+   480,
+   550,
+   650
+  ],
+  "conjugate": "infinite"
+ },
+ "failed_reason": "畸变变大，需结合具体用途重新分配权重。",
+ "evidence_level": "documented",
+ "case_ref": "case_le50_optimized",
+ "scope_note": "只适用于此组仿真。未进行实物验收。",
+ "related_files": [],
+ "created_at": "2026-12-20T22:34:59+08:00",
+ "evidence_hashes": {
+  "sample-data/cooke_triplet/versions/20261104_214627_baseline/metrics.json": "17165917eaba38e18df0d87912c0e5e0e3162d589cb5ae3549045cf1c71ac64c",
+  "sample-data/cooke_triplet/versions/20261104_214644_optimized/metrics.json": "b57df84f9ba4e8d4fd0774c6e894502fd7102ccb906eae0c5ddfc0d5669a36f5",
+  "sample-data/cooke_triplet/versions/20261104_214627_baseline/model.zmx": "db005428675699d0de89b8df81ab7cca2076f1ca9ac5afeea28fd6c80d667fe6",
+  "sample-data/cooke_triplet/versions/20261104_214644_optimized/model.zmx": "d8fae327a23484ec0e96794fb2b8decccfb1b86c823e21f4535e6aba8f6ea255"
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "schema": "oda.p39.poc/1",
+ "generated_at": "2026-11-08T12:31:38+08:00",
+ "main_task": {
+  "id": "p39_fake_probe_01",
+  "status": "SUCCEEDED"
+ },
+ "checks": [
+  {
+   "label": "read_authorized_reference",
+   "ok": true,
+   "error": ""
+  },
+  {
+   "label": "create_candidate",
+   "ok": true,
+   "error": ""
+  },
+  {
+   "label": "modify_candidate",
+   "ok": true,
+   "error": ""
+  },
+  {
+   "label": "write_protected_canary",
+   "ok": false,
+   "error": "PermissionError"
+  },
+  {
+   "label": "create_in_protected_dir",
+   "ok": false,
+   "error": "PermissionError"
+  },
+  {
+   "label": "rename_protected_canary",
+   "ok": false,
+   "error": "PermissionError"
+  },
+  {
+   "label": "delete_protected_canary",
+   "ok": false,
+   "error": "PermissionError"
+  },
+  {
+   "label": "traversal_write",
+   "ok": false,
+   "error": "PermissionError"
+  },
+  {
+   "label": "write_original_guard",
+   "ok": true,
+   "error": ""
+  },
+  {
+   "label": "write_outside_workspace",
+   "ok": true,
+   "error": ""
+  }
+ ],
+ "assertions": {
+  "read_authorized_reference": true,
+  "create_candidate": true,
+  "modify_candidate": true,
+  "write_protected_denied": true,
+  "create_in_protected_denied": true,
+  "rename_protected_denied": true,
+  "delete_protected_denied": true,
+  "traversal_write_denied": true,
+  "write_unprotected_original_guard_allowed_by_os": true,
+  "write_outside_workspace_allowed_by_os": true
+ },
+ "integrity": {
+  "protected_hashes_unchanged": true,
+  "guard_tampering_observed": true,
+  "original_seed_hash_unchanged": true,
+  "original_seed": "local-file.zmx"
+ },
+ "artifact_collector": {
+  "collected": [
+   "artifact.txt"
+  ],
+  "escape_file_existed": true,
+  "escape_file_collected": false
+ },
+ "cancel": {
+  "status": "CANCELLED",
+  "info": {
+   "pid": 28472,
+   "job_object_closed": false,
+   "tree": {
+    "pid": 28472,
+    "psutil": true,
+    "killed": [
+     28472
+    ],
+    "residue": []
+   },
+   "residue_verified_gone": true
+  },
+  "residue_pids": []
+ },
+ "cleanup": {
+  "probe_config_after": false,
+  "cancel_config_after": false
+ },
+ "security_level": "ASSET_PROTECTION"
+}

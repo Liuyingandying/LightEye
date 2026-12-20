@@ -1,0 +1,40 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "experience",
+ "experience_id": "exp_telescope_design_chain",
+ "baseline_model_hash": "",
+ "problem": "目视望远镜设计参数链（倍率/口径/视场/出瞳/焦距分配）的确定顺序",
+ "evidence": {
+  "file": "local-research/望远镜光学系统设计.docx",
+  "type": "课程设计报告（Code V 实作）",
+  "key_points": [
+   "出瞳直径按白昼瞳孔 2–3 mm 选取（D'=3 mm）",
+   "分辨判据 140″ 定最小口径 → 入瞳 D=16 mm",
+   "工作放大率取有效放大率的 2–3 倍（避免人眼疲劳）",
+   "物镜三分离 + 无畸变目镜初始取型；f_物=160 mm、f_目=10.625 mm"
+  ]
+ },
+ "change": "按 观察目标分辨判据 → 口径 → 倍率 → 出瞳 → 焦距分配 的顺序确定参数",
+ "outcome_metrics": {
+  "exit_pupil_mm": 3.0,
+  "magnification": 15.0,
+  "entrance_pupil_mm": 16.0,
+  "objective_efl_mm": 160.0
+ },
+ "tradeoffs": "倍率取高牺牲出瞳亮度；口径由分辨判据而非集光力主导",
+ "conditions": {
+  "system_class": "telescope",
+  "conjugate": "afocal",
+  "usage": "目视观察",
+  "design_tool": "Code V（报告实作）"
+ },
+ "failed_reason": "无",
+ "evidence_level": "documented",
+ "case_ref": "",
+ "scope_note": "小型目视望远镜课程实例；摄影路线不适用",
+ "related_files": [],
+ "created_at": "2026-11-07T19:39:54+08:00",
+ "evidence_hashes": {
+  "local-research/望远镜光学系统设计.docx": "b316f2204c018ab8c2f518b0e0ea11c09b1bcd77291cf6c47c797c29140d013e"
+ }
+}

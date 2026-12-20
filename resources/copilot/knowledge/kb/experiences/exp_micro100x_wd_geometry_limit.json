@@ -1,0 +1,34 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "experience",
+ "experience_id": "exp_micro100x_wd_geometry_limit",
+ "baseline_model_hash": "",
+ "problem": "NA0.9 干式系统中盖玻片/首面之间光束高度压缩，工作距离受前组深弯月透镜几何限制",
+ "evidence": {
+  "file": "local-research/microscope_100x/reports/report_data.json",
+  "type": "结构化课程报告数据（真实设计过程记录）",
+  "field": "architecture",
+  "quote": "工作距受前组深弯月透镜几何限制，最终 WD（盖玻片上表面→首面）为 0.0938 mm，物面→首面 0.2638 mm，这是该架构的固有代价"
+ },
+ "change": "（架构认知）前组双片 K-LaFK58 深弯月透镜承担大 NA 光焦度与球差/彗差校正",
+ "outcome_metrics": {
+  "wd_glass_to_first_mm": 0.0938,
+  "wd_object_to_first_mm": 0.2638
+ },
+ "tradeoffs": "高 NA 与长工作距离在该架构下互斥；需求若要求 WD≥1 mm 需改架构或降 NA",
+ "conditions": {
+  "system_class": "microscope_objective",
+  "na": 0.9,
+  "element_count": 12,
+  "conjugate": "finite"
+ },
+ "failed_reason": "无（结构固有约束的认知记录）",
+ "evidence_level": "documented",
+ "case_ref": "case_patent_ep3557302_obj5",
+ "scope_note": "单一架构实例；对相近 NA/浸液方案的外推需重新核验",
+ "related_files": [],
+ "created_at": "2026-11-07T19:39:54+08:00",
+ "evidence_hashes": {
+  "local-research/microscope_100x/reports/report_data.json": "66430d3b818f1072c3f8f0af29e0fcdf046b525579dcdf7a0f0de4a4e2499109"
+ }
+}

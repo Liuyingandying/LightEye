@@ -1,0 +1,28 @@
+LightEye | 光眼
+For everyone who dreams in light.
+
+This package installs LightEye source files and a launcher for Windows 10/11 x64.
+Install 64-bit Python 3.13 from python.org before launching. Add python.exe to
+PATH, use the Windows Python launcher, or set LIGHTEYE_PYTHON to the absolute
+path of an existing 3.13 interpreter. No administrator access is required.
+
+LightEye checks your existing interpreter. When dependencies are missing, it
+can create a private environment and download packages from PyPI after you
+confirm. A console window will show progress. For offline use, install
+installer\requirements.txt from your own wheel directory and set
+LIGHTEYE_PYTHON to that environment's python.exe. LIGHTEYE_NO_DOWNLOAD=1
+disables the download prompt and returns an error for missing dependencies.
+
+Uninstall removes registered program files only. Workspaces, your account
+settings and the separate environment under %LOCALAPPDATA%\LightEye\Environments
+are retained. Set LIGHTEYE_VENV_ROOT to another absolute directory before
+launch to place any new private environment there.
+
+Optiland, Z Code, model access and licensed OpticStudio installations are
+separate. Read THIRD_PARTY_NOTICES.md for the terms of external components.
+Keep a backup of your projects. Choose a dedicated installation directory.
+
+请先安装 64 位 Python 3.13，将其加入 PATH，或让 LIGHTEYE_PYTHON
+指向准备好的 python.exe。首次启动若缺少依赖，可确认从 PyPI 下载并在
+独立环境中安装。请勿将程序安装到项目、工作区或原 ODA 安装目录。
+卸载保留项目、账户设置及独立 Python 环境。

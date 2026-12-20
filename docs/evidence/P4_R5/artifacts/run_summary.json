@@ -1,0 +1,701 @@
+{
+ "schema": "oda.p4r5.run/1",
+ "run": "local-file",
+ "started_at": "2026-11-08T16:49:57+08:00",
+ "candidates": {
+  "mtf_seed": {
+   "zmx": "local-file.zmx",
+   "sha256": "5c3ea8b3cbe9dee9e3e66960bc9370faf47902585fed58aeffc2f065cc58dae0",
+   "metrics": {
+    "rms_worst_um": 18.2324,
+    "mtf50_T_worst": 0.27898386,
+    "distortion_pct": 0.351971,
+    "opd_rms_waves": 1.396629537775675,
+    "efl_mm": 50.013108053191296,
+    "f_number": 4.975086575836505
+   },
+   "mtf_status": "VERIFIED",
+   "hard_constraints": {
+    "checks": {
+     "efl_ok": true,
+     "fno_ok": true,
+     "structure_ok": true,
+     "glasses_ok": true,
+     "distortion_ok": true,
+     "edge_ok": false
+    },
+    "passed": false
+   },
+   "comparison_to_seed": {
+    "rms_worst_um": {
+     "baseline": 15.5255,
+     "candidate": 18.2324,
+     "delta_pct": 17.435187272551605,
+     "verdict": "WORSE"
+    },
+    "mtf50_T_worst": {
+     "baseline": 0.07253375,
+     "candidate": 0.27898386,
+     "delta_pct": 284.62627397590774,
+     "verdict": "BETTER"
+    },
+    "distortion_pct": {
+     "baseline": 0.136423,
+     "candidate": 0.351971,
+     "delta_pct": 157.99975077516254,
+     "verdict": "WORSE"
+    }
+   },
+   "decision": {
+    "decision": "ROLLBACK",
+    "reason": "硬约束未通过",
+    "hard_constraints_passed": false,
+    "rms_vs_input_pct": -17.435187272551605,
+    "rms_vs_seed_pct": -17.435187272551605,
+    "candidate_rms": 18.2324,
+    "input_rms": 15.5255,
+    "seed_rms": 15.5255,
+    "candidate_mtf50": 0.27898386,
+    "mtf_status": "VERIFIED",
+    "rms_status": "VERIFIED",
+    "distortion_status": "VERIFIED",
+    "comparison_to_seed": {
+     "rms_worst_um": {
+      "baseline": 15.5255,
+      "candidate": 18.2324,
+      "delta_pct": 17.435187272551605,
+      "verdict": "WORSE"
+     },
+     "mtf50_T_worst": {
+      "baseline": 0.07253375,
+      "candidate": 0.27898386,
+      "delta_pct": 284.62627397590774,
+      "verdict": "BETTER"
+     },
+     "distortion_pct": {
+      "baseline": 0.136423,
+      "candidate": 0.351971,
+      "delta_pct": 157.99975077516254,
+      "verdict": "WORSE"
+     }
+    },
+    "overall_status": "INVALID"
+   },
+   "unified": "local-file.json"
+  },
+  "mtf_seed_c": {
+   "zmx": "local-file.zmx",
+   "sha256": "89c2c5333f287454703db314ef429a7d6dfe8e0b64315148a0b62dea16478dca",
+   "metrics": {
+    "rms_worst_um": 17.6982,
+    "mtf50_T_worst": 0.27272244,
+    "distortion_pct": 0.026703,
+    "opd_rms_waves": 1.4064615655564277,
+    "efl_mm": 50.02191622455832,
+    "f_number": 4.975887041694306
+   },
+   "mtf_status": "VERIFIED",
+   "hard_constraints": {
+    "checks": {
+     "efl_ok": true,
+     "fno_ok": true,
+     "structure_ok": true,
+     "glasses_ok": true,
+     "distortion_ok": true,
+     "edge_ok": true
+    },
+    "passed": true
+   },
+   "comparison_to_seed": {
+    "rms_worst_um": {
+     "baseline": 15.5255,
+     "candidate": 17.6982,
+     "delta_pct": 13.99439631573863,
+     "verdict": "WORSE"
+    },
+    "mtf50_T_worst": {
+     "baseline": 0.07253375,
+     "candidate": 0.27272244,
+     "delta_pct": 275.99385113826327,
+     "verdict": "BETTER"
+    },
+    "distortion_pct": {
+     "baseline": 0.136423,
+     "candidate": 0.026703,
+     "delta_pct": -80.42632107489206,
+     "verdict": "BETTER"
+    }
+   },
+   "decision": {
+    "decision": "ACCEPT",
+    "reason": "多目标权衡：MTF 提升 275.99%，RMS 变化 +13.99%（在 -25% 政策内），硬约束通过",
+    "hard_constraints_passed": true,
+    "rms_vs_input_pct": -13.99439631573863,
+    "rms_vs_seed_pct": -13.99439631573863,
+    "candidate_rms": 17.6982,
+    "input_rms": 15.5255,
+    "seed_rms": 15.5255,
+    "candidate_mtf50": 0.27272244,
+    "mtf_status": "VERIFIED",
+    "rms_status": "VERIFIED",
+    "distortion_status": "VERIFIED",
+    "comparison_to_seed": {
+     "rms_worst_um": {
+      "baseline": 15.5255,
+      "candidate": 17.6982,
+      "delta_pct": 13.99439631573863,
+      "verdict": "WORSE"
+     },
+     "mtf50_T_worst": {
+      "baseline": 0.07253375,
+      "candidate": 0.27272244,
+      "delta_pct": 275.99385113826327,
+      "verdict": "BETTER"
+     },
+     "distortion_pct": {
+      "baseline": 0.136423,
+      "candidate": 0.026703,
+      "delta_pct": -80.42632107489206,
+      "verdict": "BETTER"
+     }
+    },
+    "overall_status": "PASS"
+   },
+   "unified": "local-file.json"
+  },
+  "balance_seed": {
+   "zmx": "local-file.zmx",
+   "sha256": "29c7b786622c47e641e6bf9171f215d0d5101f8c81fa724eaa5ffc6455f90b2d",
+   "metrics": {
+    "rms_worst_um": 20.2091,
+    "mtf50_T_worst": 0.09287261,
+    "distortion_pct": 0.017828,
+    "opd_rms_waves": 1.5271514374652257,
+    "efl_mm": 50.084927551457646,
+    "f_number": 4.990016671788487
+   },
+   "mtf_status": "VERIFIED",
+   "hard_constraints": {
+    "checks": {
+     "efl_ok": true,
+     "fno_ok": true,
+     "structure_ok": true,
+     "glasses_ok": true,
+     "distortion_ok": true,
+     "edge_ok": false
+    },
+    "passed": false
+   },
+   "comparison_to_seed": {
+    "rms_worst_um": {
+     "baseline": 15.5255,
+     "candidate": 20.2091,
+     "delta_pct": 30.16714437538244,
+     "verdict": "WORSE"
+    },
+    "mtf50_T_worst": {
+     "baseline": 0.07253375,
+     "candidate": 0.09287261,
+     "delta_pct": 28.040546642080415,
+     "verdict": "BETTER"
+    },
+    "distortion_pct": {
+     "baseline": 0.136423,
+     "candidate": 0.017828,
+     "delta_pct": -86.93182234667175,
+     "verdict": "BETTER"
+    }
+   },
+   "decision": {
+    "decision": "ROLLBACK",
+    "reason": "硬约束未通过",
+    "hard_constraints_passed": false,
+    "rms_vs_input_pct": -30.16714437538244,
+    "rms_vs_seed_pct": -30.16714437538244,
+    "candidate_rms": 20.2091,
+    "input_rms": 15.5255,
+    "seed_rms": 15.5255,
+    "candidate_mtf50": 0.09287261,
+    "mtf_status": "VERIFIED",
+    "rms_status": "VERIFIED",
+    "distortion_status": "VERIFIED",
+    "comparison_to_seed": {
+     "rms_worst_um": {
+      "baseline": 15.5255,
+      "candidate": 20.2091,
+      "delta_pct": 30.16714437538244,
+      "verdict": "WORSE"
+     },
+     "mtf50_T_worst": {
+      "baseline": 0.07253375,
+      "candidate": 0.09287261,
+      "delta_pct": 28.040546642080415,
+      "verdict": "BETTER"
+     },
+     "distortion_pct": {
+      "baseline": 0.136423,
+      "candidate": 0.017828,
+      "delta_pct": -86.93182234667175,
+      "verdict": "BETTER"
+     }
+    },
+    "overall_status": "INVALID"
+   },
+   "unified": "local-file.json"
+  },
+  "ai_balance": {
+   "zmx": "local-file.zmx",
+   "sha256": "734b46b2e841b7fec00436f28e1b0dbad21ea0f93bf53f2a68ff0bb26fc4067a",
+   "metrics": {
+    "rms_worst_um": 19.7726,
+    "mtf50_T_worst": 0.13488193,
+    "distortion_pct": 0.02008,
+    "opd_rms_waves": 1.6283154803361488,
+    "efl_mm": 50.01874562400898,
+    "f_number": 4.981243722167044
+   },
+   "mtf_status": "VERIFIED",
+   "hard_constraints": {
+    "checks": {
+     "efl_ok": true,
+     "fno_ok": true,
+     "structure_ok": true,
+     "glasses_ok": true,
+     "distortion_ok": true,
+     "edge_ok": true
+    },
+    "passed": true
+   },
+   "comparison_to_seed": {
+    "rms_worst_um": {
+     "baseline": 15.5255,
+     "candidate": 19.7726,
+     "delta_pct": 27.355640720105644,
+     "verdict": "WORSE"
+    },
+    "mtf50_T_worst": {
+     "baseline": 0.07253375,
+     "candidate": 0.13488193,
+     "delta_pct": 85.95747496854915,
+     "verdict": "BETTER"
+    },
+    "distortion_pct": {
+     "baseline": 0.136423,
+     "candidate": 0.02008,
+     "delta_pct": -85.28107430565227,
+     "verdict": "BETTER"
+    }
+   },
+   "decision": {
+    "decision": "REJECT",
+    "reason": "MTF 提升 85.96%，但 RMS 恶化 27.36% 超出 -25% 政策，保留 Seed",
+    "hard_constraints_passed": true,
+    "rms_vs_input_pct": -27.355640720105644,
+    "rms_vs_seed_pct": -27.355640720105644,
+    "candidate_rms": 19.7726,
+    "input_rms": 15.5255,
+    "seed_rms": 15.5255,
+    "candidate_mtf50": 0.13488193,
+    "mtf_status": "VERIFIED",
+    "rms_status": "VERIFIED",
+    "distortion_status": "VERIFIED",
+    "comparison_to_seed": {
+     "rms_worst_um": {
+      "baseline": 15.5255,
+      "candidate": 19.7726,
+      "delta_pct": 27.355640720105644,
+      "verdict": "WORSE"
+     },
+     "mtf50_T_worst": {
+      "baseline": 0.07253375,
+      "candidate": 0.13488193,
+      "delta_pct": 85.95747496854915,
+      "verdict": "BETTER"
+     },
+     "distortion_pct": {
+      "baseline": 0.136423,
+      "candidate": 0.02008,
+      "delta_pct": -85.28107430565227,
+      "verdict": "BETTER"
+     }
+    },
+    "overall_status": "PASS"
+   },
+   "unified": "local-file.json"
+  },
+  "iter2_balance": {
+   "zmx": "local-file.zmx",
+   "sha256": "079b023532fb54073256ed8757116dbccaebf8e3d9c2be04f48ee33f7ca5ad4f",
+   "metrics": {
+    "rms_worst_um": 14.9572,
+    "mtf50_T_worst": 0.10558269,
+    "distortion_pct": 0.00759,
+    "opd_rms_waves": 0.9495557014691992,
+    "efl_mm": 51.53167052149299,
+    "f_number": 5.134761592355176
+   },
+   "mtf_status": "VERIFIED",
+   "hard_constraints": {
+    "checks": {
+     "efl_ok": false,
+     "fno_ok": false,
+     "structure_ok": true,
+     "glasses_ok": true,
+     "distortion_ok": true,
+     "edge_ok": true
+    },
+    "passed": false
+   },
+   "comparison_to_seed": {
+    "rms_worst_um": {
+     "baseline": 15.5255,
+     "candidate": 14.9572,
+     "delta_pct": -3.6604296157933653,
+     "verdict": "EQUIVALENT"
+    },
+    "mtf50_T_worst": {
+     "baseline": 0.07253375,
+     "candidate": 0.10558269,
+     "delta_pct": 45.563534216830114,
+     "verdict": "BETTER"
+    },
+    "distortion_pct": {
+     "baseline": 0.136423,
+     "candidate": 0.00759,
+     "delta_pct": -94.43642201095123,
+     "verdict": "BETTER"
+    }
+   },
+   "decision": {
+    "decision": "ROLLBACK",
+    "reason": "硬约束未通过",
+    "hard_constraints_passed": false,
+    "rms_vs_input_pct": 3.6604296157933653,
+    "rms_vs_seed_pct": 3.6604296157933653,
+    "candidate_rms": 14.9572,
+    "input_rms": 15.5255,
+    "seed_rms": 15.5255,
+    "candidate_mtf50": 0.10558269,
+    "mtf_status": "VERIFIED",
+    "rms_status": "VERIFIED",
+    "distortion_status": "VERIFIED",
+    "comparison_to_seed": {
+     "rms_worst_um": {
+      "baseline": 15.5255,
+      "candidate": 14.9572,
+      "delta_pct": -3.6604296157933653,
+      "verdict": "EQUIVALENT"
+     },
+     "mtf50_T_worst": {
+      "baseline": 0.07253375,
+      "candidate": 0.10558269,
+      "delta_pct": 45.563534216830114,
+      "verdict": "BETTER"
+     },
+     "distortion_pct": {
+      "baseline": 0.136423,
+      "candidate": 0.00759,
+      "delta_pct": -94.43642201095123,
+      "verdict": "BETTER"
+     }
+    },
+    "overall_status": "INVALID"
+   },
+   "unified": "local-file.json"
+  },
+  "iter3_balanced": {
+   "zmx": "local-file.zmx",
+   "sha256": "dae6cd249b151f1cf2dd010c615b6d167bd2131af1a63b9290ae66a28420bbbd",
+   "metrics": {
+    "rms_worst_um": 15.3555,
+    "mtf50_T_worst": 0.09774566,
+    "distortion_pct": 0.014025,
+    "opd_rms_waves": 0.9003396735153871,
+    "efl_mm": 50.00017264990819,
+    "f_number": 4.977695823534327
+   },
+   "mtf_status": "VERIFIED",
+   "hard_constraints": {
+    "checks": {
+     "efl_ok": true,
+     "fno_ok": true,
+     "structure_ok": true,
+     "glasses_ok": true,
+     "distortion_ok": true,
+     "edge_ok": true
+    },
+    "passed": true
+   },
+   "comparison_to_seed": {
+    "rms_worst_um": {
+     "baseline": 15.5255,
+     "candidate": 15.3555,
+     "delta_pct": -1.0949727867057417,
+     "verdict": "EQUIVALENT"
+    },
+    "mtf50_T_worst": {
+     "baseline": 0.07253375,
+     "candidate": 0.09774566,
+     "delta_pct": 34.75886742378549,
+     "verdict": "BETTER"
+    },
+    "distortion_pct": {
+     "baseline": 0.136423,
+     "candidate": 0.014025,
+     "delta_pct": -89.71947545501858,
+     "verdict": "BETTER"
+    }
+   },
+   "decision": {
+    "decision": "ACCEPT",
+    "reason": "多目标：MTF 提升 34.76%，RMS 改善 1.09%（在 -25% 政策内），硬约束通过",
+    "hard_constraints_passed": true,
+    "rms_vs_input_pct": 1.0949727867057417,
+    "rms_vs_seed_pct": 1.0949727867057417,
+    "candidate_rms": 15.3555,
+    "input_rms": 15.5255,
+    "seed_rms": 15.5255,
+    "candidate_mtf50": 0.09774566,
+    "mtf_status": "VERIFIED",
+    "rms_status": "VERIFIED",
+    "distortion_status": "VERIFIED",
+    "comparison_to_seed": {
+     "rms_worst_um": {
+      "baseline": 15.5255,
+      "candidate": 15.3555,
+      "delta_pct": -1.0949727867057417,
+      "verdict": "EQUIVALENT"
+     },
+     "mtf50_T_worst": {
+      "baseline": 0.07253375,
+      "candidate": 0.09774566,
+      "delta_pct": 34.75886742378549,
+      "verdict": "BETTER"
+     },
+     "distortion_pct": {
+      "baseline": 0.136423,
+      "candidate": 0.014025,
+      "delta_pct": -89.71947545501858,
+      "verdict": "BETTER"
+     }
+    },
+    "overall_status": "PASS"
+   },
+   "unified": "local-file.json"
+  }
+ },
+ "llm": {
+  "attempts": [
+   {
+    "model_check": {
+     "status": "MODEL_MATCH"
+    },
+    "usage": {
+     "modelRequestCount": 1
+    }
+   }
+  ]
+ },
+ "optimizations_used": 6,
+ "finished_at": "2026-11-08T16:49:57+08:00",
+ "hashes": {
+  "run_summary.json": "b3c7530a100b908e36df351edda574b936217c4b0730f10aefe37cc12b5a5074",
+  "candidates\\ai_balance.zmx": "734b46b2e841b7fec00436f28e1b0dbad21ea0f93bf53f2a68ff0bb26fc4067a",
+  "candidates\\balance_seed.zmx": "29c7b786622c47e641e6bf9171f215d0d5101f8c81fa724eaa5ffc6455f90b2d",
+  "candidates\\iter2_balance.zmx": "079b023532fb54073256ed8757116dbccaebf8e3d9c2be04f48ee33f7ca5ad4f",
+  "candidates\\iter3_balanced.zmx": "dae6cd249b151f1cf2dd010c615b6d167bd2131af1a63b9290ae66a28420bbbd",
+  "candidates\\mtf_seed.zmx": "5c3ea8b3cbe9dee9e3e66960bc9370faf47902585fed58aeffc2f065cc58dae0",
+  "candidates\\mtf_seed_c.zmx": "89c2c5333f287454703db314ef429a7d6dfe8e0b64315148a0b62dea16478dca",
+  "input\\seed.zmx": "01859efc2f750fec4ec66982b7674637cc9790ba2d6bfc7603eeae39452b9272",
+  "reports\\decision_ai_balance.json": "db6a836c82dcf8596d7abf77a16ed4d1f12c2619f0e7d8154763945c6eec4c3e",
+  "reports\\decision_balance_seed.json": "8b60512b856792dc7db9720e8e1c415d7477bdafd73e081f7146ab687d321fda",
+  "reports\\decision_iter2_balance.json": "975fce5ff5f5aa9761bd84c923ceb1678b4427af583caa6ff5218f8799e35a0a",
+  "reports\\decision_iter3_balanced.json": "4687bfb172639353eb3317f4b682a07060a5a6d6a44db1fb72ca2ed3f01400d9",
+  "reports\\decision_mtf_seed.json": "fdec69e924ba47d68003038c132789dd1297efcc2eb86d99c1532a5f5802ef16",
+  "reports\\decision_mtf_seed_c.json": "65c8c571c336afb370974b1b8c63a9a6de67586bac516f617de997efe98a5fef",
+  "reports\\llm_request.json": "94c063315c3a284af6f3f8f0b0d8bd3fd4d13ebd314908470836e75eac397e27",
+  "reports\\llm_strategy.json": "9420ac66fb5435ad0e51c032b40c684770b7168044bc8b67802817649004f9ea",
+  "measurements\\P4R5_run_02_ai_balance\\project.json": "ce9a3d2e387408d76496d6ec3d3bf876aaada667d12d920bbb2d30f2078edfa8",
+  "measurements\\P4R5_run_02_balance_seed\\project.json": "007a982c7f87e630729161077259ebafa151d6ac9794541be7bee0b8f8a8cd26",
+  "measurements\\P4R5_run_02_iter2_balance\\project.json": "cc1090996acb54215fb684a62f407fcaa344391e3ec3122ad876b44d34090db1",
+  "measurements\\P4R5_run_02_iter3_balanced\\project.json": "6212074a66ef94b1e1bb00b06262b9715c6002beaf25e24af49caebc2bfd68e6",
+  "measurements\\P4R5_run_02_mtf_seed\\project.json": "0c871e7507cf2b8c80607405ab715452c34086bd6ef4afa0f5c62ce6ce1660cb",
+  "measurements\\P4R5_run_02_mtf_seed_c\\project.json": "6fd10ff3ff4365a6aa8593c80efdb06dfd5027a31f71345b6307bf9124d23335",
+  "measurements\\P4R5_run_02_seed\\project.json": "1a79b0b60850cb503b7fe861b8dfd1de98c0fe8d3a1d087dd4ac9b3a59149490",
+  "measurements\\P4R5_run_02_seed\\versions\\20261108_164022_seed\\analyses.json": "8be15717e8fb6510aa8f751b1013dabf6602dc95586043ae4fdca5e4df7e879e",
+  "measurements\\P4R5_run_02_seed\\versions\\20261108_164022_seed\\layout3d.json": "efa28928e67b7c7bdb48d38e04edd49bd5d51361f7a5e32e431cab3ed997bbe8",
+  "measurements\\P4R5_run_02_seed\\versions\\20261108_164022_seed\\log.txt": "25a357909b8d2c45deeb49731d89db0ba32936c7f225d6199f9080fc6cc171dc",
+  "measurements\\P4R5_run_02_seed\\versions\\20261108_164022_seed\\metrics.json": "54788faf8f2b35e24539e988c3c2d96f20e2299b20118ae4592c222d3b70e6df",
+  "measurements\\P4R5_run_02_seed\\versions\\20261108_164022_seed\\model.zmx": "01859efc2f750fec4ec66982b7674637cc9790ba2d6bfc7603eeae39452b9272",
+  "measurements\\P4R5_run_02_seed\\versions\\20261108_164022_seed\\osd.json": "d23a9df8afe1c2d2a6c6d76e578f6449d6c029c9f0b3f35bde34a7cfa2d5ffad",
+  "measurements\\P4R5_run_02_seed\\versions\\20261108_164022_seed\\prescription.txt": "c0072a516c1418c2bff74e923bef325f91601e20af97bd023e06e95d91858197",
+  "measurements\\P4R5_run_02_seed\\versions\\20261108_164022_seed\\images\\layout_3d.png": "b72a903e95fa1c8bb57b6ebf0dcee4de3aaca85541367fe74b0d4c83b9b95e47",
+  "measurements\\P4R5_run_02_seed\\versions\\20261108_164022_seed\\images\\layout_cross_section.png": "0976963583bf19f21557e8ba7c6510f9e11f201022b3dc4a1ab599ae6be74f91",
+  "measurements\\P4R5_run_02_seed\\versions\\20261108_164022_seed\\images\\layout_shaded.png": "30dbcce595adad037a80ee227ce1096713a990d8082a76492494d74cf7352018",
+  "measurements\\P4R5_run_02_mtf_seed_c\\versions\\20261108_164221_mtf_seed_c\\analyses.json": "f41da08ebeda35f38e920f4c18168233997459bb5bea84b2c6bfdb6d6414bf4a",
+  "measurements\\P4R5_run_02_mtf_seed_c\\versions\\20261108_164221_mtf_seed_c\\layout3d.json": "141037a4d221b7c7716a7856d7728874e9761ee1a6d46b331802749a72ca7b17",
+  "measurements\\P4R5_run_02_mtf_seed_c\\versions\\20261108_164221_mtf_seed_c\\log.txt": "e1bc4a9381cc939536cee41cfc2264bc0270684218980e516086153de18228f9",
+  "measurements\\P4R5_run_02_mtf_seed_c\\versions\\20261108_164221_mtf_seed_c\\metrics.json": "221885650344972804bd06e0ab68e0e112fd72f90e2d9b17c5e967e302ac15b2",
+  "measurements\\P4R5_run_02_mtf_seed_c\\versions\\20261108_164221_mtf_seed_c\\model.zmx": "89c2c5333f287454703db314ef429a7d6dfe8e0b64315148a0b62dea16478dca",
+  "measurements\\P4R5_run_02_mtf_seed_c\\versions\\20261108_164221_mtf_seed_c\\osd.json": "50885b2a0344fbbf5257fbe75b52321c6e4ae64ed1e2ce46308708a5755ce66f",
+  "measurements\\P4R5_run_02_mtf_seed_c\\versions\\20261108_164221_mtf_seed_c\\prescription.txt": "82248b5b6a77afab605c3199c5136bcda62f4acf198525eb9ea0665c8379aa3a",
+  "measurements\\P4R5_run_02_mtf_seed_c\\versions\\20261108_164221_mtf_seed_c\\images\\layout_3d.png": "b5ab770c0a27dcfc15a371971a69b82e4f801362a7da8f9d7d9343d855070ccb",
+  "measurements\\P4R5_run_02_mtf_seed_c\\versions\\20261108_164221_mtf_seed_c\\images\\layout_cross_section.png": "644b716950177fe238de5a723e62cd23384d144eba10a6bf36813bd6bc38f731",
+  "measurements\\P4R5_run_02_mtf_seed_c\\versions\\20261108_164221_mtf_seed_c\\images\\layout_shaded.png": "bce4d4e1cd96633ad111f5eba7341e9e395c6d9b2186826ccd5e485c5c1af8c5",
+  "measurements\\P4R5_run_02_mtf_seed\\versions\\20261108_164057_mtf_seed\\analyses.json": "a5f772c1a38fa33c36b9cee873aa58c43020214ffda04ee2f889b5e6a8000ed0",
+  "measurements\\P4R5_run_02_mtf_seed\\versions\\20261108_164057_mtf_seed\\layout3d.json": "8f9a149fddca39af1a68719f4ce7ac44c87b92b57a480b703280cf66550926a9",
+  "measurements\\P4R5_run_02_mtf_seed\\versions\\20261108_164057_mtf_seed\\log.txt": "ad9ab6b126963759b0fea38c410176e0bb13dc20f8682b765629fbd3cc7f4fa4",
+  "measurements\\P4R5_run_02_mtf_seed\\versions\\20261108_164057_mtf_seed\\metrics.json": "1271ff95445543196c20898a4f4a2feaaf2af7f329cee511e91652078821b63f",
+  "measurements\\P4R5_run_02_mtf_seed\\versions\\20261108_164057_mtf_seed\\model.zmx": "5c3ea8b3cbe9dee9e3e66960bc9370faf47902585fed58aeffc2f065cc58dae0",
+  "measurements\\P4R5_run_02_mtf_seed\\versions\\20261108_164057_mtf_seed\\osd.json": "d8e1a47b22c15d1ea4097b57b270a238456b475e6dcfbe0ed2964f1a91bc511e",
+  "measurements\\P4R5_run_02_mtf_seed\\versions\\20261108_164057_mtf_seed\\prescription.txt": "c6fa67bc26c226b19beaad934f9dd2eeeebaee562d822df0e23e6b8b0a802394",
+  "measurements\\P4R5_run_02_mtf_seed\\versions\\20261108_164057_mtf_seed\\images\\layout_3d.png": "3c9b203c1fa1a6418d0372d8f7cff45fd328487c597155c48b97cf1b3f36176f",
+  "measurements\\P4R5_run_02_mtf_seed\\versions\\20261108_164057_mtf_seed\\images\\layout_cross_section.png": "dc9e53593014d6f076129a1d327026c12ce511c112729567f847798ef922a7f9",
+  "measurements\\P4R5_run_02_mtf_seed\\versions\\20261108_164057_mtf_seed\\images\\layout_shaded.png": "fda696bd2610c27c165dabf41beba59d7b689fa0e9312a5b119d124545a42a3a",
+  "measurements\\P4R5_run_02_iter3_balanced\\versions\\20261108_164742_iter3_balanced\\analyses.json": "f9a59843462ac5c14f2cbfec1672ea701b2cf0375e8201a7337b8a7383f03742",
+  "measurements\\P4R5_run_02_iter3_balanced\\versions\\20261108_164742_iter3_balanced\\layout3d.json": "25d0b84e68d4b41c9e61c98a912625a5848ab0fa767342ebf2890d36949d0f29",
+  "measurements\\P4R5_run_02_iter3_balanced\\versions\\20261108_164742_iter3_balanced\\log.txt": "48454b7c6a23dfb086c5c98494dca57fc4cb4ddd887e09d58194081a61d09b6f",
+  "measurements\\P4R5_run_02_iter3_balanced\\versions\\20261108_164742_iter3_balanced\\metrics.json": "e2cd8f55ea7c377add2fffd0ce4224b3c06187b1713d60d4e681fe0a6538ffbb",
+  "measurements\\P4R5_run_02_iter3_balanced\\versions\\20261108_164742_iter3_balanced\\model.zmx": "dae6cd249b151f1cf2dd010c615b6d167bd2131af1a63b9290ae66a28420bbbd",
+  "measurements\\P4R5_run_02_iter3_balanced\\versions\\20261108_164742_iter3_balanced\\osd.json": "b5a84d9be49689f10b4ecb56d261350d32bb47921a198c9f26c942c2868afda5",
+  "measurements\\P4R5_run_02_iter3_balanced\\versions\\20261108_164742_iter3_balanced\\prescription.txt": "9dc7a5a97b355412c0785fd3f683b174206e63b56d9403f3b6fd58c7b1d7a7e9",
+  "measurements\\P4R5_run_02_iter3_balanced\\versions\\20261108_164742_iter3_balanced\\images\\layout_3d.png": "f2503ef693509562945194804b404fea1da4af46dd9464abb5922c926bb3d598",
+  "measurements\\P4R5_run_02_iter3_balanced\\versions\\20261108_164742_iter3_balanced\\images\\layout_cross_section.png": "c79dc00f56cf63d129770720e1d387f0383e9c14c155c071582269d79440da1a",
+  "measurements\\P4R5_run_02_iter3_balanced\\versions\\20261108_164742_iter3_balanced\\images\\layout_shaded.png": "e2c8c538c3aeecbdd23207ffa21c260523b1045e5b34986dbf02e76d85046c59",
+  "measurements\\P4R5_run_02_iter2_balance\\versions\\20261108_164645_iter2_balance\\analyses.json": "82cae80dee89e0ea8ed04e400f56ac93d09fd63bbf0fbada9de73af35c9f6878",
+  "measurements\\P4R5_run_02_iter2_balance\\versions\\20261108_164645_iter2_balance\\layout3d.json": "e4553ea3b758fe7e9793dcca825cff73a92266ba5dd5381c400c418b8698dede",
+  "measurements\\P4R5_run_02_iter2_balance\\versions\\20261108_164645_iter2_balance\\log.txt": "b258122248326f63725c81b8da998e7cf9b44195a3901800ff8e09a3df88612e",
+  "measurements\\P4R5_run_02_iter2_balance\\versions\\20261108_164645_iter2_balance\\metrics.json": "9ad97cb65895ff33bf9728b1b4c4bad19c17fea38288f032ca1848102c627f3e",
+  "measurements\\P4R5_run_02_iter2_balance\\versions\\20261108_164645_iter2_balance\\model.zmx": "079b023532fb54073256ed8757116dbccaebf8e3d9c2be04f48ee33f7ca5ad4f",
+  "measurements\\P4R5_run_02_iter2_balance\\versions\\20261108_164645_iter2_balance\\osd.json": "f49beba360de2a49fdc6eef5ee3fae9c8b2a911c60b9b1549f9a23c30611de83",
+  "measurements\\P4R5_run_02_iter2_balance\\versions\\20261108_164645_iter2_balance\\prescription.txt": "02445f6872b1d3f948c0b173d89f70e770939d3ac40db96a6556c6521ed02c22",
+  "measurements\\P4R5_run_02_iter2_balance\\versions\\20261108_164645_iter2_balance\\images\\layout_3d.png": "0648e1c765e16c2ae32b5a350b99fb15bbcb5fefb5d3834c8f8266db9c193235",
+  "measurements\\P4R5_run_02_iter2_balance\\versions\\20261108_164645_iter2_balance\\images\\layout_cross_section.png": "f48feff9cc708acbe891879bf37ef6e3be69403577fba460fe0050b2f37ab50e",
+  "measurements\\P4R5_run_02_iter2_balance\\versions\\20261108_164645_iter2_balance\\images\\layout_shaded.png": "4a6ea2077715e92f6fc50b66e77fd994673c00bc28e88823d55e08a7f393bf7e",
+  "measurements\\P4R5_run_02_balance_seed\\versions\\20261108_164319_balance_seed\\analyses.json": "c9fd8ad84d0464000036ca6bb10b3f518401e48b216c589696c392acfa27a4fd",
+  "measurements\\P4R5_run_02_balance_seed\\versions\\20261108_164319_balance_seed\\layout3d.json": "059a5972cfb1f15fcc81c8ab5497e0206c9d2addabacdb776ce435db5dbb556e",
+  "measurements\\P4R5_run_02_balance_seed\\versions\\20261108_164319_balance_seed\\log.txt": "6de2a8bb047acbae10c12dccae4b9cf04c6b8b61fdcc8a7a0b3340f5a94c944c",
+  "measurements\\P4R5_run_02_balance_seed\\versions\\20261108_164319_balance_seed\\metrics.json": "451f247b9ce4479d3cf973e6f8e3d286599c05e846aeba3c2614a65cd455ab2f",
+  "measurements\\P4R5_run_02_balance_seed\\versions\\20261108_164319_balance_seed\\model.zmx": "29c7b786622c47e641e6bf9171f215d0d5101f8c81fa724eaa5ffc6455f90b2d",
+  "measurements\\P4R5_run_02_balance_seed\\versions\\20261108_164319_balance_seed\\osd.json": "d94371fe93cb2c7d2fd7dbb67ec1007216be0a7c81761ed82b636580e124a0b2",
+  "measurements\\P4R5_run_02_balance_seed\\versions\\20261108_164319_balance_seed\\prescription.txt": "07051685ac8f84e62247ea5780c900e672e1d1757c6dac65387e47e62cc01022",
+  "measurements\\P4R5_run_02_balance_seed\\versions\\20261108_164319_balance_seed\\images\\layout_3d.png": "b135b5fbc12097b4ec6e7f969628639578f5f9d15b56dca0a6efcda09e474de0",
+  "measurements\\P4R5_run_02_balance_seed\\versions\\20261108_164319_balance_seed\\images\\layout_cross_section.png": "6404dbd961b14c5ef613f54f93a4040536fad4e1d0155c1c7a19d01184ad72e8",
+  "measurements\\P4R5_run_02_balance_seed\\versions\\20261108_164319_balance_seed\\images\\layout_shaded.png": "6f439506fd65a80770ecbd2a98be334d0b7274f2c28256a91778476c78973ae5",
+  "measurements\\P4R5_run_02_ai_balance\\versions\\20261108_164517_ai_balance\\analyses.json": "d6e8bcdafd13e67f4cca9a6293e16d689495dbf5cf81dc92a885eea5188422dc",
+  "measurements\\P4R5_run_02_ai_balance\\versions\\20261108_164517_ai_balance\\layout3d.json": "ae6e759dfaf02dea8e1a57112abc04215f0733dd84fb2d4724f2192ea16eaa4d",
+  "measurements\\P4R5_run_02_ai_balance\\versions\\20261108_164517_ai_balance\\log.txt": "48b7513d72f0adf75624321bc79e81b558b99ea0b052cbe58a132bdb66c146c0",
+  "measurements\\P4R5_run_02_ai_balance\\versions\\20261108_164517_ai_balance\\metrics.json": "541adededb3556841efea863200acc45133ce25c5a5f8dae8b345ecf9924ca94",
+  "measurements\\P4R5_run_02_ai_balance\\versions\\20261108_164517_ai_balance\\model.zmx": "734b46b2e841b7fec00436f28e1b0dbad21ea0f93bf53f2a68ff0bb26fc4067a",
+  "measurements\\P4R5_run_02_ai_balance\\versions\\20261108_164517_ai_balance\\osd.json": "c273f213dd469c2e305ec8dfd30c61f6d058ac97062eed13c05130701d5fd4ff",
+  "measurements\\P4R5_run_02_ai_balance\\versions\\20261108_164517_ai_balance\\prescription.txt": "f4e3f9aa6935b78f865f07185c278dce8d6b343f5f4183f90b55799b4a7d3fd3",
+  "measurements\\P4R5_run_02_ai_balance\\versions\\20261108_164517_ai_balance\\images\\layout_3d.png": "b5494d51fabc136d73b3b565ab8c9adbb4499a486a1758ed4e12ddf56fb38282",
+  "measurements\\P4R5_run_02_ai_balance\\versions\\20261108_164517_ai_balance\\images\\layout_cross_section.png": "2f3853c7d2af52aefaf53f2893fd06cda1e36209a92bbbfad73a13501b8cfeb0",
+  "measurements\\P4R5_run_02_ai_balance\\versions\\20261108_164517_ai_balance\\images\\layout_shaded.png": "2fac4c361c543a28a53c0e3ef9ac67129b66e7450371bb95b8cf402586e06285",
+  "evaluations\\ai_balance\\mtf_correlation.json": "aed66223a3eb83623c887af8929d0b4f14c22320228979fd83432494f8532062",
+  "evaluations\\ai_balance\\optiland.json": "d9f7f91b977931c88c38164c01c2e9ad13d700ae73a74f577a777e3ae1b47b96",
+  "evaluations\\ai_balance\\optiland_mono_mtf.json": "b8fb36cfa22ff8b10881f96b1f8555191b6be3da67cc32c470388003774e0a5d",
+  "evaluations\\ai_balance\\unified.json": "79bcfcc73ee4a7a688107c5b9d5c6f3500713957ab3a9fb9b32a8b54ca692d1a",
+  "evaluations\\ai_balance\\zemax_mono_mtf.json": "d6165e258880c56cdc63d45de4fdc70e5b85fb493917ef8c91fe811f65daa8af",
+  "evaluations\\balance_seed\\mtf_correlation.json": "9952206f4785eb5b912d735c14219dc1412f6819ec31e998935672f4c43b21ab",
+  "evaluations\\balance_seed\\optiland.json": "1c3720b47856d2d4d873de2730f01aa74a811a843ff8d3030e336b9113a7d72c",
+  "evaluations\\balance_seed\\optiland_mono_mtf.json": "055f2969bededeff156c98afe0dcbf968f3ae568ccd4461c1246a0968028d8b8",
+  "evaluations\\balance_seed\\unified.json": "dc60e252a9d39b675c3782366d7e096d163c0d6130b2f72d992de481c1f9df6a",
+  "evaluations\\balance_seed\\zemax_mono_mtf.json": "895b3e85d032ddbb2fb8d22bdd09d54dde79e346878b7a13d25d3635405a8e9f",
+  "evaluations\\iter2_balance\\mtf_correlation.json": "b064957440c7a94afd715ec6cc09d5a7b8c628ed91f57fee34f63383e91c20b2",
+  "evaluations\\iter2_balance\\optiland.json": "77fcad85a9397bfc01b4c2dce90700b52217e5e60f212e2b7ec01610da61602e",
+  "evaluations\\iter2_balance\\optiland_mono_mtf.json": "02fd339a6c5dc3a66e859c064e90dfa9b777a4821f76f3238b8cf1aaeb092b7d",
+  "evaluations\\iter2_balance\\unified.json": "ca651c95ab4ebe5edf331b208ca1216c2b5acd022edf6ad178b3dbd98c6f75e3",
+  "evaluations\\iter2_balance\\zemax_mono_mtf.json": "4341f90cf315079655ecc0f751062ba21801d259864720952049a7703d92216a",
+  "evaluations\\iter3_balanced\\mtf_correlation.json": "a02192192f9f629b9cbbf02a5b256d18e66a6309fd558187cf437ef28d71edcc",
+  "evaluations\\iter3_balanced\\optiland.json": "529884027d31e7fdc17e3aed18eab553d92f1e966a19e43406abf42e70082a62",
+  "evaluations\\iter3_balanced\\optiland_mono_mtf.json": "fc788d7e3bc2c9910fce7c2efc6ab501836eed5dbd438adf8cba707503e2aa2b",
+  "evaluations\\iter3_balanced\\unified.json": "05776817cf9a39714180e00921762878cc842ca0400f6e010fe67688409d4676",
+  "evaluations\\iter3_balanced\\zemax_mono_mtf.json": "6f55813e1a79f03fb8e5212c129270095d6d90aa21178ed34c985082026711b9",
+  "evaluations\\mtf_seed\\mtf_correlation.json": "5307cbfb5cbbfd0e3dbbb235be16b03d76091fc44d940b6c6e782ccc97ec12c7",
+  "evaluations\\mtf_seed\\optiland.json": "380604d459aa0442dee01e52c687d0b3868537d9749385896926ca734ad89929",
+  "evaluations\\mtf_seed\\optiland_mono_mtf.json": "7a99b161b46bde38abfa629405d0b2078012435518b9bfc623be6ef2a5668b81",
+  "evaluations\\mtf_seed\\unified.json": "f670663bcc0eeb41dfce1998e59b1541a69e3288688750c738339adb709a6876",
+  "evaluations\\mtf_seed\\zemax_mono_mtf.json": "5a912fa0aa41a91e9e5f2d166694f1ec4a351367431769326f48aff84236c5d8",
+  "evaluations\\mtf_seed_c\\mtf_correlation.json": "45fa91ceaf0deddb7dae6f8e93554e4ffd68d0785de75d45d2c895c45ed80ef9",
+  "evaluations\\mtf_seed_c\\optiland.json": "b7709d35fc2d3822bc557779dee066ee659a2746ac43978dd5bae007e35ae39d",
+  "evaluations\\mtf_seed_c\\optiland_mono_mtf.json": "4525ebf944f746090994376cc6c7bb9cbcd13395a2492383367b11dd095e947e",
+  "evaluations\\mtf_seed_c\\unified.json": "e72a8b0b000b5ec14b50138b5840142f29849471275021594c4f22a6549ee8b5",
+  "evaluations\\mtf_seed_c\\zemax_mono_mtf.json": "a151e89295d99141ad6ef63e2720d9a63ed9539131a8aa66800d8349ca716a87",
+  "evaluations\\seed\\mtf_correlation.json": "af0fd8e08cb6f7c95b943a07167a1dfd20f17d8682712b1f5d49d539c164c48c",
+  "evaluations\\seed\\optiland.json": "b8b9856795d1d000c137cd3dfad4ec89ee31e60c9a59c7ddfc88d45df188cbf3",
+  "evaluations\\seed\\optiland_mono_mtf.json": "74fc1d06cc0d208dc957605e82a7c27797843b2797365a1595f9d54b40a47f47",
+  "evaluations\\seed\\unified.json": "d257b311461b8fee72fafa31e6033ff16ff9d02b7d3369cbeacca1589e252317",
+  "evaluations\\seed\\zemax_mono_mtf.json": "a71b655ab0c6419373bfc0b21ffddc6e0d643011d19c1f75cdf5971d45c6c4a5",
+  "evaluations\\seed\\bundle\\analyses.json": "8be15717e8fb6510aa8f751b1013dabf6602dc95586043ae4fdca5e4df7e879e",
+  "evaluations\\seed\\bundle\\layout3d.json": "efa28928e67b7c7bdb48d38e04edd49bd5d51361f7a5e32e431cab3ed997bbe8",
+  "evaluations\\seed\\bundle\\log.txt": "25a357909b8d2c45deeb49731d89db0ba32936c7f225d6199f9080fc6cc171dc",
+  "evaluations\\seed\\bundle\\metrics.json": "54788faf8f2b35e24539e988c3c2d96f20e2299b20118ae4592c222d3b70e6df",
+  "evaluations\\seed\\bundle\\model.zmx": "01859efc2f750fec4ec66982b7674637cc9790ba2d6bfc7603eeae39452b9272",
+  "evaluations\\seed\\bundle\\osd.json": "d23a9df8afe1c2d2a6c6d76e578f6449d6c029c9f0b3f35bde34a7cfa2d5ffad",
+  "evaluations\\seed\\bundle\\prescription.txt": "c0072a516c1418c2bff74e923bef325f91601e20af97bd023e06e95d91858197",
+  "evaluations\\seed\\bundle\\images\\layout_3d.png": "b72a903e95fa1c8bb57b6ebf0dcee4de3aaca85541367fe74b0d4c83b9b95e47",
+  "evaluations\\seed\\bundle\\images\\layout_cross_section.png": "0976963583bf19f21557e8ba7c6510f9e11f201022b3dc4a1ab599ae6be74f91",
+  "evaluations\\seed\\bundle\\images\\layout_shaded.png": "30dbcce595adad037a80ee227ce1096713a990d8082a76492494d74cf7352018",
+  "evaluations\\mtf_seed_c\\bundle\\analyses.json": "f41da08ebeda35f38e920f4c18168233997459bb5bea84b2c6bfdb6d6414bf4a",
+  "evaluations\\mtf_seed_c\\bundle\\layout3d.json": "141037a4d221b7c7716a7856d7728874e9761ee1a6d46b331802749a72ca7b17",
+  "evaluations\\mtf_seed_c\\bundle\\log.txt": "e1bc4a9381cc939536cee41cfc2264bc0270684218980e516086153de18228f9",
+  "evaluations\\mtf_seed_c\\bundle\\metrics.json": "221885650344972804bd06e0ab68e0e112fd72f90e2d9b17c5e967e302ac15b2",
+  "evaluations\\mtf_seed_c\\bundle\\model.zmx": "89c2c5333f287454703db314ef429a7d6dfe8e0b64315148a0b62dea16478dca",
+  "evaluations\\mtf_seed_c\\bundle\\osd.json": "50885b2a0344fbbf5257fbe75b52321c6e4ae64ed1e2ce46308708a5755ce66f",
+  "evaluations\\mtf_seed_c\\bundle\\prescription.txt": "82248b5b6a77afab605c3199c5136bcda62f4acf198525eb9ea0665c8379aa3a",
+  "evaluations\\mtf_seed_c\\bundle\\images\\layout_3d.png": "b5ab770c0a27dcfc15a371971a69b82e4f801362a7da8f9d7d9343d855070ccb",
+  "evaluations\\mtf_seed_c\\bundle\\images\\layout_cross_section.png": "644b716950177fe238de5a723e62cd23384d144eba10a6bf36813bd6bc38f731",
+  "evaluations\\mtf_seed_c\\bundle\\images\\layout_shaded.png": "bce4d4e1cd96633ad111f5eba7341e9e395c6d9b2186826ccd5e485c5c1af8c5",
+  "evaluations\\mtf_seed\\bundle\\analyses.json": "a5f772c1a38fa33c36b9cee873aa58c43020214ffda04ee2f889b5e6a8000ed0",
+  "evaluations\\mtf_seed\\bundle\\layout3d.json": "8f9a149fddca39af1a68719f4ce7ac44c87b92b57a480b703280cf66550926a9",
+  "evaluations\\mtf_seed\\bundle\\log.txt": "ad9ab6b126963759b0fea38c410176e0bb13dc20f8682b765629fbd3cc7f4fa4",
+  "evaluations\\mtf_seed\\bundle\\metrics.json": "1271ff95445543196c20898a4f4a2feaaf2af7f329cee511e91652078821b63f",
+  "evaluations\\mtf_seed\\bundle\\model.zmx": "5c3ea8b3cbe9dee9e3e66960bc9370faf47902585fed58aeffc2f065cc58dae0",
+  "evaluations\\mtf_seed\\bundle\\osd.json": "d8e1a47b22c15d1ea4097b57b270a238456b475e6dcfbe0ed2964f1a91bc511e",
+  "evaluations\\mtf_seed\\bundle\\prescription.txt": "c6fa67bc26c226b19beaad934f9dd2eeeebaee562d822df0e23e6b8b0a802394",
+  "evaluations\\mtf_seed\\bundle\\images\\layout_3d.png": "3c9b203c1fa1a6418d0372d8f7cff45fd328487c597155c48b97cf1b3f36176f",
+  "evaluations\\mtf_seed\\bundle\\images\\layout_cross_section.png": "dc9e53593014d6f076129a1d327026c12ce511c112729567f847798ef922a7f9",
+  "evaluations\\mtf_seed\\bundle\\images\\layout_shaded.png": "fda696bd2610c27c165dabf41beba59d7b689fa0e9312a5b119d124545a42a3a",
+  "evaluations\\iter3_balanced\\bundle\\analyses.json": "f9a59843462ac5c14f2cbfec1672ea701b2cf0375e8201a7337b8a7383f03742",
+  "evaluations\\iter3_balanced\\bundle\\layout3d.json": "25d0b84e68d4b41c9e61c98a912625a5848ab0fa767342ebf2890d36949d0f29",
+  "evaluations\\iter3_balanced\\bundle\\log.txt": "48454b7c6a23dfb086c5c98494dca57fc4cb4ddd887e09d58194081a61d09b6f",
+  "evaluations\\iter3_balanced\\bundle\\metrics.json": "e2cd8f55ea7c377add2fffd0ce4224b3c06187b1713d60d4e681fe0a6538ffbb",
+  "evaluations\\iter3_balanced\\bundle\\model.zmx": "dae6cd249b151f1cf2dd010c615b6d167bd2131af1a63b9290ae66a28420bbbd",
+  "evaluations\\iter3_balanced\\bundle\\osd.json": "b5a84d9be49689f10b4ecb56d261350d32bb47921a198c9f26c942c2868afda5",
+  "evaluations\\iter3_balanced\\bundle\\prescription.txt": "9dc7a5a97b355412c0785fd3f683b174206e63b56d9403f3b6fd58c7b1d7a7e9",
+  "evaluations\\iter3_balanced\\bundle\\images\\layout_3d.png": "f2503ef693509562945194804b404fea1da4af46dd9464abb5922c926bb3d598",
+  "evaluations\\iter3_balanced\\bundle\\images\\layout_cross_section.png": "c79dc00f56cf63d129770720e1d387f0383e9c14c155c071582269d79440da1a",
+  "evaluations\\iter3_balanced\\bundle\\images\\layout_shaded.png": "e2c8c538c3aeecbdd23207ffa21c260523b1045e5b34986dbf02e76d85046c59",
+  "evaluations\\iter2_balance\\bundle\\analyses.json": "82cae80dee89e0ea8ed04e400f56ac93d09fd63bbf0fbada9de73af35c9f6878",
+  "evaluations\\iter2_balance\\bundle\\layout3d.json": "e4553ea3b758fe7e9793dcca825cff73a92266ba5dd5381c400c418b8698dede",
+  "evaluations\\iter2_balance\\bundle\\log.txt": "b258122248326f63725c81b8da998e7cf9b44195a3901800ff8e09a3df88612e",
+  "evaluations\\iter2_balance\\bundle\\metrics.json": "9ad97cb65895ff33bf9728b1b4c4bad19c17fea38288f032ca1848102c627f3e",
+  "evaluations\\iter2_balance\\bundle\\model.zmx": "079b023532fb54073256ed8757116dbccaebf8e3d9c2be04f48ee33f7ca5ad4f",
+  "evaluations\\iter2_balance\\bundle\\osd.json": "f49beba360de2a49fdc6eef5ee3fae9c8b2a911c60b9b1549f9a23c30611de83",
+  "evaluations\\iter2_balance\\bundle\\prescription.txt": "02445f6872b1d3f948c0b173d89f70e770939d3ac40db96a6556c6521ed02c22",
+  "evaluations\\iter2_balance\\bundle\\images\\layout_3d.png": "0648e1c765e16c2ae32b5a350b99fb15bbcb5fefb5d3834c8f8266db9c193235",
+  "evaluations\\iter2_balance\\bundle\\images\\layout_cross_section.png": "f48feff9cc708acbe891879bf37ef6e3be69403577fba460fe0050b2f37ab50e",
+  "evaluations\\iter2_balance\\bundle\\images\\layout_shaded.png": "4a6ea2077715e92f6fc50b66e77fd994673c00bc28e88823d55e08a7f393bf7e",
+  "evaluations\\balance_seed\\bundle\\analyses.json": "c9fd8ad84d0464000036ca6bb10b3f518401e48b216c589696c392acfa27a4fd",
+  "evaluations\\balance_seed\\bundle\\layout3d.json": "059a5972cfb1f15fcc81c8ab5497e0206c9d2addabacdb776ce435db5dbb556e",
+  "evaluations\\balance_seed\\bundle\\log.txt": "6de2a8bb047acbae10c12dccae4b9cf04c6b8b61fdcc8a7a0b3340f5a94c944c",
+  "evaluations\\balance_seed\\bundle\\metrics.json": "451f247b9ce4479d3cf973e6f8e3d286599c05e846aeba3c2614a65cd455ab2f",
+  "evaluations\\balance_seed\\bundle\\model.zmx": "29c7b786622c47e641e6bf9171f215d0d5101f8c81fa724eaa5ffc6455f90b2d",
+  "evaluations\\balance_seed\\bundle\\osd.json": "d94371fe93cb2c7d2fd7dbb67ec1007216be0a7c81761ed82b636580e124a0b2",
+  "evaluations\\balance_seed\\bundle\\prescription.txt": "07051685ac8f84e62247ea5780c900e672e1d1757c6dac65387e47e62cc01022",
+  "evaluations\\balance_seed\\bundle\\images\\layout_3d.png": "b135b5fbc12097b4ec6e7f969628639578f5f9d15b56dca0a6efcda09e474de0",
+  "evaluations\\balance_seed\\bundle\\images\\layout_cross_section.png": "6404dbd961b14c5ef613f54f93a4040536fad4e1d0155c1c7a19d01184ad72e8",
+  "evaluations\\balance_seed\\bundle\\images\\layout_shaded.png": "6f439506fd65a80770ecbd2a98be334d0b7274f2c28256a91778476c78973ae5",
+  "evaluations\\ai_balance\\bundle\\analyses.json": "d6e8bcdafd13e67f4cca9a6293e16d689495dbf5cf81dc92a885eea5188422dc",
+  "evaluations\\ai_balance\\bundle\\layout3d.json": "ae6e759dfaf02dea8e1a57112abc04215f0733dd84fb2d4724f2192ea16eaa4d",
+  "evaluations\\ai_balance\\bundle\\log.txt": "48b7513d72f0adf75624321bc79e81b558b99ea0b052cbe58a132bdb66c146c0",
+  "evaluations\\ai_balance\\bundle\\metrics.json": "541adededb3556841efea863200acc45133ce25c5a5f8dae8b345ecf9924ca94",
+  "evaluations\\ai_balance\\bundle\\model.zmx": "734b46b2e841b7fec00436f28e1b0dbad21ea0f93bf53f2a68ff0bb26fc4067a",
+  "evaluations\\ai_balance\\bundle\\osd.json": "c273f213dd469c2e305ec8dfd30c61f6d058ac97062eed13c05130701d5fd4ff",
+  "evaluations\\ai_balance\\bundle\\prescription.txt": "f4e3f9aa6935b78f865f07185c278dce8d6b343f5f4183f90b55799b4a7d3fd3",
+  "evaluations\\ai_balance\\bundle\\images\\layout_3d.png": "b5494d51fabc136d73b3b565ab8c9adbb4499a486a1758ed4e12ddf56fb38282",
+  "evaluations\\ai_balance\\bundle\\images\\layout_cross_section.png": "2f3853c7d2af52aefaf53f2893fd06cda1e36209a92bbbfad73a13501b8cfeb0",
+  "evaluations\\ai_balance\\bundle\\images\\layout_shaded.png": "2fac4c361c543a28a53c0e3ef9ac67129b66e7450371bb95b8cf402586e06285"
+ }
+}

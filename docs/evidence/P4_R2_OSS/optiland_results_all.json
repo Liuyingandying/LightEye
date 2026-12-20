@@ -1,0 +1,1001 @@
+{
+ "seed": {
+  "schema": "oda.evaluation_result/1",
+  "engine": "Optiland",
+  "engine_version": "0.6.3",
+  "engine_license": "MIT (upstream Optiland)",
+  "case": "seed",
+  "source_zmx": "local-file.zmx",
+  "source_zmx_sha256": "01859efc2f750fec4ec66982b7674637cc9790ba2d6bfc7603eeae39452b9272",
+  "osd_source": "local-file.json",
+  "import_status": "VERIFIED_WITH_REMAP",
+  "import_detail": {
+   "material_mapping": [
+    {
+     "surface": 1,
+     "zmx_name": "SK16",
+     "mapped_to": "SK16",
+     "catalog": "schott",
+     "n_480": 1.6281392663272702,
+     "n_550": 1.6226076880608005,
+     "n_650": 1.6175211218630166
+    },
+    {
+     "surface": 3,
+     "zmx_name": "F2",
+     "mapped_to": "F2",
+     "catalog": "schott",
+     "n_480": 1.6330991998924538,
+     "n_550": 1.6236551229276037,
+     "n_650": 1.6154224628432314
+    },
+    {
+     "surface": 5,
+     "zmx_name": "SK16",
+     "mapped_to": "SK16",
+     "catalog": "schott",
+     "n_480": 1.6281392663272702,
+     "n_550": 1.6226076880608005,
+     "n_650": 1.6175211218630166
+    }
+   ],
+   "semi_diameter_source": "Zemax OSD bundle (same candidate)",
+   "structure_check": [
+    {
+     "surface": 0,
+     "radius_zmx": Infinity,
+     "radius_optiland": null,
+     "thickness_zmx": 0.0,
+     "thickness_optiland": Infinity,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 0.0,
+     "semi_aperture_optiland": null
+    },
+    {
+     "surface": 1,
+     "radius_zmx": 21.17650428408496,
+     "radius_optiland": 21.17650428408496,
+     "thickness_zmx": 2.7611397649403706,
+     "thickness_optiland": 2.7611397649403706,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 9.5,
+     "semi_aperture_optiland": 9.5
+    },
+    {
+     "surface": 2,
+     "radius_zmx": -4232.968805747042,
+     "radius_optiland": -4232.968805747042,
+     "thickness_zmx": 6.286900183919804,
+     "thickness_optiland": 6.286900183919804,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 9.5,
+     "semi_aperture_optiland": 9.5
+    },
+    {
+     "surface": 3,
+     "radius_zmx": -22.393908932324337,
+     "radius_optiland": -22.393908932324337,
+     "thickness_zmx": 0.6999722495233891,
+     "thickness_optiland": 0.6999722495233891,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 5.0,
+     "semi_aperture_optiland": 5.0
+    },
+    {
+     "surface": 4,
+     "radius_zmx": 19.730208737690425,
+     "radius_optiland": 19.730208737690425,
+     "thickness_zmx": 4.835151965377372,
+     "thickness_optiland": 4.835151965377372,
+     "stop_zmx": true,
+     "stop_optiland": true,
+     "semi_diameter_zmx": 5.0,
+     "semi_aperture_optiland": 5.0
+    },
+    {
+     "surface": 5,
+     "radius_zmx": 74.8432201380918,
+     "radius_optiland": 74.8432201380918,
+     "thickness_zmx": 2.477442870208684,
+     "thickness_optiland": 2.477442870208684,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 7.5,
+     "semi_aperture_optiland": 7.5
+    },
+    {
+     "surface": 6,
+     "radius_zmx": -18.370523345230808,
+     "radius_optiland": -18.370523345230808,
+     "thickness_zmx": 42.32855505366298,
+     "thickness_optiland": 42.32855505366298,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 7.5,
+     "semi_aperture_optiland": 7.5
+    },
+    {
+     "surface": 7,
+     "radius_zmx": Infinity,
+     "radius_optiland": null,
+     "thickness_zmx": 0.0,
+     "thickness_optiland": 0.0,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 18.135631378600976,
+     "semi_aperture_optiland": 18.135631378600976
+    }
+   ]
+  },
+  "surface_count": 8,
+  "wavelength_config": [
+   {
+    "um": 0.48,
+    "weight": 0.800000012
+   },
+   {
+    "um": 0.55,
+    "weight": 1.0
+   },
+   {
+    "um": 0.65,
+    "weight": 0.800000012
+   }
+  ],
+  "field_config": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "weight": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 14.0,
+    "weight": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 20.0,
+    "weight": 1.0
+   }
+  ],
+  "aperture": {
+   "type": "EPD",
+   "value": 10.0
+  },
+  "sampling_config": {
+   "fft_mtf_num_rays": 128,
+   "psf_grid": 256,
+   "spot_rings": 6,
+   "opd_rays": 15,
+   "note": "Optiland 内部采样；与 Zemax 不要求逐点相同"
+  },
+  "paraxial_metrics": {
+   "efl_mm": 49.99999950000002,
+   "working_fno": 4.999999950000002
+  },
+  "spot_metrics": {
+   "per_field": [
+    {
+     "field_index": 0,
+     "field_deg": 0.0,
+     "rms_um_poly": 4.543334336202903,
+     "per_wavelength_rms_um": [
+      3.515007843111505,
+      3.8157736460811456,
+      6.0440624992932745
+     ]
+    },
+    {
+     "field_index": 1,
+     "field_deg": 14.0,
+     "rms_um_poly": 16.359623688607893,
+     "per_wavelength_rms_um": [
+      12417.590403041997,
+      12417.110352980417,
+      12416.592321702878
+     ]
+    },
+    {
+     "field_index": 2,
+     "field_deg": 20.0,
+     "rms_um_poly": 12.192004430337201,
+     "per_wavelength_rms_um": [
+      18102.14981508422,
+      18101.73523545567,
+      18101.41319659588
+     ]
+    }
+   ]
+  },
+  "wavefront_metrics": {
+   "opd_rms_waves": 0.918493964317827,
+   "field_deg": 20.0,
+   "wavelength_um": 0.55,
+   "reference": "chief_ray"
+  },
+  "psf_metrics": {
+   "strehl_ratio": 0.07494131723417935,
+   "peak": 7.494131723417935,
+   "grid_size": 256,
+   "field_deg": 20.0,
+   "wavelength_um": 0.55
+  },
+  "mtf_metrics": {
+   "fft_mtf": {
+    "num_rays": 128,
+    "rows": [
+     {
+      "field_deg": 0.0,
+      "T": 0.5554129997385507,
+      "S": 0.5554129997385507
+     },
+     {
+      "field_deg": 14.0,
+      "T": 0.1290614495358084,
+      "S": 0.12740421052776957
+     },
+     {
+      "field_deg": 20.0,
+      "T": 0.0699670009719114,
+      "S": 0.11760974039961196
+     }
+    ],
+    "worst_T": 0.0699670009719114,
+    "worst_S": 0.11760974039961196,
+    "wavelength": "primary (0.55 µm)"
+   },
+   "fft_mtf_poly": {
+    "num_rays": 128,
+    "rows": [
+     {
+      "field_deg": 0.0,
+      "T": 0.43384279038073853,
+      "S": 0.43384279038073853
+     },
+     {
+      "field_deg": 14.0,
+      "T": 0.11943277499185946,
+      "S": 0.1890448846639322
+     },
+     {
+      "field_deg": 20.0,
+      "T": 0.20638090842614934,
+      "S": 0.17061541316401133
+     }
+    ],
+    "worst_T": 0.11943277499185946,
+    "worst_S": 0.17061541316401133,
+    "wavelength": "weighted 0.48/0.55/0.65"
+   },
+   "geometric_mtf": {
+    "rows": [
+     {
+      "field_index": 0,
+      "T": 0.5671712913618249,
+      "S": 0.5671712913618249
+     },
+     {
+      "field_index": 1,
+      "T": 0.08115082049387777,
+      "S": 0.14717132266415972
+     },
+     {
+      "field_index": 2,
+      "T": 0.052494826529163215,
+      "S": 0.10864842426073003
+     }
+    ],
+    "worst_T": 0.052494826529163215,
+    "worst_S": 0.10864842426073003
+   }
+  },
+  "distortion_metrics": {
+   "max_pct": 0.1364232480136741,
+   "method": "paraxial",
+   "type": "f-tan"
+  },
+  "convergence": {
+   "fft_mtf_worst_T": {
+    "32": 0.07831967712614238,
+    "64": 0.0638865613414663,
+    "128": 0.0699670009719114,
+    "256": 0.07186133787319234,
+    "512": 0.06878757328736024
+   },
+   "spot_field2_rms_um": {
+    "3": 18.238050832313945,
+    "6": 16.359623688607893,
+    "12": 15.289499159113666,
+    "24": 14.729278290191866
+   },
+   "opd_rms_waves": {
+    "15": 0.918493964317827,
+    "31": 0.9055605215682045
+   },
+   "relative_delta": {
+    "fft_256_vs_512": 0.0428,
+    "spot_12_vs_24": 0.0366,
+    "opd_15_vs_31": 0.0141
+   },
+   "fft_status": "CONVERGED_WITHIN_5PCT"
+  },
+  "convergence_status": "CONVERGED_WITHIN_5PCT",
+  "warnings": [
+   "Material 'F2' matches exactly in multiple catalogs ['cdgm', 'hikari', 'schott']; resolved to catalog 'hikari'. Pass catalog=<name> to disambiguate and silence this warning.",
+   "MTFT/MTFS 语义审计见 MERIT_FUNCTION_AUDIT（R1）"
+  ],
+  "unknown": [],
+  "generated_at": "2026-11-08T15:16:46+08:00"
+ },
+ "A": {
+  "schema": "oda.evaluation_result/1",
+  "engine": "Optiland",
+  "engine_version": "0.6.3",
+  "engine_license": "MIT (upstream Optiland)",
+  "case": "A",
+  "source_zmx": "local-file.zmx",
+  "source_zmx_sha256": "bd80f037de784d54a4f912fc7de945a72cab9e590e1b8749bce88a7cd3a7cb0a",
+  "osd_source": "local-file.json",
+  "import_status": "VERIFIED_WITH_REMAP",
+  "import_detail": {
+   "material_mapping": [
+    {
+     "surface": 1,
+     "zmx_name": "SK16",
+     "mapped_to": "SK16",
+     "catalog": "schott",
+     "n_480": 1.6281392663272702,
+     "n_550": 1.6226076880608005,
+     "n_650": 1.6175211218630166
+    },
+    {
+     "surface": 3,
+     "zmx_name": "F2",
+     "mapped_to": "F2",
+     "catalog": "schott",
+     "n_480": 1.6330991998924538,
+     "n_550": 1.6236551229276037,
+     "n_650": 1.6154224628432314
+    },
+    {
+     "surface": 5,
+     "zmx_name": "SK16",
+     "mapped_to": "SK16",
+     "catalog": "schott",
+     "n_480": 1.6281392663272702,
+     "n_550": 1.6226076880608005,
+     "n_650": 1.6175211218630166
+    }
+   ],
+   "semi_diameter_source": "Zemax OSD bundle (same candidate)",
+   "structure_check": [
+    {
+     "surface": 0,
+     "radius_zmx": Infinity,
+     "radius_optiland": null,
+     "thickness_zmx": 0.0,
+     "thickness_optiland": Infinity,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 0.0,
+     "semi_aperture_optiland": null
+    },
+    {
+     "surface": 1,
+     "radius_zmx": 21.176504750235996,
+     "radius_optiland": 21.176504750235996,
+     "thickness_zmx": 2.7611397649403706,
+     "thickness_optiland": 2.7611397649403706,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 9.5,
+     "semi_aperture_optiland": 9.5
+    },
+    {
+     "surface": 2,
+     "radius_zmx": -4232.95477195569,
+     "radius_optiland": -4232.95477195569,
+     "thickness_zmx": 6.286900183919804,
+     "thickness_optiland": 6.286900183919804,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 9.5,
+     "semi_aperture_optiland": 9.5
+    },
+    {
+     "surface": 3,
+     "radius_zmx": -22.393911860192688,
+     "radius_optiland": -22.393911860192688,
+     "thickness_zmx": 0.6999722495233891,
+     "thickness_optiland": 0.6999722495233891,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 5.0,
+     "semi_aperture_optiland": 5.0
+    },
+    {
+     "surface": 4,
+     "radius_zmx": 19.730206332279803,
+     "radius_optiland": 19.730206332279803,
+     "thickness_zmx": 4.835151965377372,
+     "thickness_optiland": 4.835151965377372,
+     "stop_zmx": true,
+     "stop_optiland": true,
+     "semi_diameter_zmx": 5.0,
+     "semi_aperture_optiland": 5.0
+    },
+    {
+     "surface": 5,
+     "radius_zmx": 74.84322698985228,
+     "radius_optiland": 74.84322698985228,
+     "thickness_zmx": 2.477442870208684,
+     "thickness_optiland": 2.477442870208684,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 7.5,
+     "semi_aperture_optiland": 7.5
+    },
+    {
+     "surface": 6,
+     "radius_zmx": -18.370523043163146,
+     "radius_optiland": -18.370523043163146,
+     "thickness_zmx": 42.3285522180854,
+     "thickness_optiland": 42.3285522180854,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 7.5,
+     "semi_aperture_optiland": 7.5
+    },
+    {
+     "surface": 7,
+     "radius_zmx": Infinity,
+     "radius_optiland": null,
+     "thickness_zmx": 0.0,
+     "thickness_optiland": 0.0,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 18.135631133834725,
+     "semi_aperture_optiland": 18.135631133834725
+    }
+   ]
+  },
+  "surface_count": 8,
+  "wavelength_config": [
+   {
+    "um": 0.48,
+    "weight": 0.800000012
+   },
+   {
+    "um": 0.55,
+    "weight": 1.0
+   },
+   {
+    "um": 0.65,
+    "weight": 0.800000012
+   }
+  ],
+  "field_config": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "weight": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 14.0,
+    "weight": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 20.0,
+    "weight": 1.0
+   }
+  ],
+  "aperture": {
+   "type": "EPD",
+   "value": 10.0
+  },
+  "sampling_config": {
+   "fft_mtf_num_rays": 128,
+   "psf_grid": 256,
+   "spot_rings": 6,
+   "opd_rays": 15,
+   "note": "Optiland 内部采样；与 Zemax 不要求逐点相同"
+  },
+  "paraxial_metrics": {
+   "efl_mm": 50.00000051085572,
+   "working_fno": 5.000000051085572
+  },
+  "spot_metrics": {
+   "per_field": [
+    {
+     "field_index": 0,
+     "field_deg": 0.0,
+     "rms_um_poly": 4.543468835163369,
+     "per_wavelength_rms_um": [
+      3.515151930183196,
+      3.8158217089116278,
+      6.04426935892638
+     ]
+    },
+    {
+     "field_index": 1,
+     "field_deg": 14.0,
+     "rms_um_poly": 16.359700701022827,
+     "per_wavelength_rms_um": [
+      12417.589793571355,
+      12417.109742151304,
+      12416.591709804277
+     ]
+    },
+    {
+     "field_index": 2,
+     "field_deg": 20.0,
+     "rms_um_poly": 12.191928936806436,
+     "per_wavelength_rms_um": [
+      18102.14897590786,
+      18101.73439363598,
+      18101.41235253354
+     ]
+    }
+   ]
+  },
+  "wavefront_metrics": {
+   "opd_rms_waves": 0.9184732462594339,
+   "field_deg": 20.0,
+   "wavelength_um": 0.55,
+   "reference": "chief_ray"
+  },
+  "psf_metrics": {
+   "strehl_ratio": 0.07493897105520464,
+   "peak": 7.493897105520464,
+   "grid_size": 256,
+   "field_deg": 20.0,
+   "wavelength_um": 0.55
+  },
+  "mtf_metrics": {
+   "fft_mtf": {
+    "num_rays": 128,
+    "rows": [
+     {
+      "field_deg": 0.0,
+      "T": 0.5553913470810583,
+      "S": 0.5553913470810583
+     },
+     {
+      "field_deg": 14.0,
+      "T": 0.12905244505870564,
+      "S": 0.12741268254203358
+     },
+     {
+      "field_deg": 20.0,
+      "T": 0.06995091965132821,
+      "S": 0.11761518725464781
+     }
+    ],
+    "worst_T": 0.06995091965132821,
+    "worst_S": 0.11761518725464781,
+    "wavelength": "primary (0.55 µm)"
+   },
+   "fft_mtf_poly": {
+    "num_rays": 128,
+    "rows": [
+     {
+      "field_deg": 0.0,
+      "T": 0.43381842067897447,
+      "S": 0.43381842067897447
+     },
+     {
+      "field_deg": 14.0,
+      "T": 0.11942652356929707,
+      "S": 0.18905645016948439
+     },
+     {
+      "field_deg": 20.0,
+      "T": 0.206379508953393,
+      "S": 0.1706243414346344
+     }
+    ],
+    "worst_T": 0.11942652356929707,
+    "worst_S": 0.1706243414346344,
+    "wavelength": "weighted 0.48/0.55/0.65"
+   },
+   "geometric_mtf": {
+    "rows": [
+     {
+      "field_index": 0,
+      "T": 0.5671611906865761,
+      "S": 0.5671611906865761
+     },
+     {
+      "field_index": 1,
+      "T": 0.08116310716906364,
+      "S": 0.14715990508648094
+     },
+     {
+      "field_index": 2,
+      "T": 0.052464454399776095,
+      "S": 0.10865812799468158
+     }
+    ],
+    "worst_T": 0.052464454399776095,
+    "worst_S": 0.10865812799468158
+   }
+  },
+  "distortion_metrics": {
+   "max_pct": 0.13642283433675512,
+   "method": "paraxial",
+   "type": "f-tan"
+  },
+  "convergence": {
+   "fft_mtf_worst_T": {
+    "32": 0.0783034419173254,
+    "64": 0.06387062910974747,
+    "128": 0.06995091965132821,
+    "256": 0.07184523754569119,
+    "512": 0.06877147995065588
+   },
+   "spot_field2_rms_um": {
+    "3": 18.23814406419602,
+    "6": 16.359700701022827,
+    "12": 15.289566972472906,
+    "24": 14.729341377747087
+   },
+   "opd_rms_waves": {
+    "15": 0.9184732462594339,
+    "31": 0.905540411304889
+   },
+   "relative_delta": {
+    "fft_256_vs_512": 0.0428,
+    "spot_12_vs_24": 0.0366,
+    "opd_15_vs_31": 0.0141
+   },
+   "fft_status": "CONVERGED_WITHIN_5PCT"
+  },
+  "convergence_status": "CONVERGED_WITHIN_5PCT",
+  "warnings": [
+   "Material 'F2' matches exactly in multiple catalogs ['cdgm', 'hikari', 'schott']; resolved to catalog 'hikari'. Pass catalog=<name> to disambiguate and silence this warning.",
+   "MTFT/MTFS 语义审计见 MERIT_FUNCTION_AUDIT（R1）"
+  ],
+  "unknown": [],
+  "generated_at": "2026-11-08T15:16:52+08:00"
+ },
+ "B": {
+  "schema": "oda.evaluation_result/1",
+  "engine": "Optiland",
+  "engine_version": "0.6.3",
+  "engine_license": "MIT (upstream Optiland)",
+  "case": "B",
+  "source_zmx": "local-file.zmx",
+  "source_zmx_sha256": "73ce0d76b19c38d1341230844adc51139d0404960b2c1b001a31c6b9e6ff7147",
+  "osd_source": "local-file.json",
+  "import_status": "VERIFIED_WITH_REMAP",
+  "import_detail": {
+   "material_mapping": [
+    {
+     "surface": 1,
+     "zmx_name": "SK16",
+     "mapped_to": "SK16",
+     "catalog": "schott",
+     "n_480": 1.6281392663272702,
+     "n_550": 1.6226076880608005,
+     "n_650": 1.6175211218630166
+    },
+    {
+     "surface": 3,
+     "zmx_name": "F2",
+     "mapped_to": "F2",
+     "catalog": "schott",
+     "n_480": 1.6330991998924538,
+     "n_550": 1.6236551229276037,
+     "n_650": 1.6154224628432314
+    },
+    {
+     "surface": 5,
+     "zmx_name": "SK16",
+     "mapped_to": "SK16",
+     "catalog": "schott",
+     "n_480": 1.6281392663272702,
+     "n_550": 1.6226076880608005,
+     "n_650": 1.6175211218630166
+    }
+   ],
+   "semi_diameter_source": "Zemax OSD bundle (same candidate)",
+   "structure_check": [
+    {
+     "surface": 0,
+     "radius_zmx": Infinity,
+     "radius_optiland": null,
+     "thickness_zmx": 0.0,
+     "thickness_optiland": Infinity,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 0.0,
+     "semi_aperture_optiland": null
+    },
+    {
+     "surface": 1,
+     "radius_zmx": 25.664699848279792,
+     "radius_optiland": 25.664699848279792,
+     "thickness_zmx": 2.7611397649403706,
+     "thickness_optiland": 2.7611397649403706,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 9.5,
+     "semi_aperture_optiland": 9.5
+    },
+    {
+     "surface": 2,
+     "radius_zmx": -171.76256947138043,
+     "radius_optiland": -171.76256947138043,
+     "thickness_zmx": 6.286900183919804,
+     "thickness_optiland": 6.286900183919804,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 9.5,
+     "semi_aperture_optiland": 9.5
+    },
+    {
+     "surface": 3,
+     "radius_zmx": -18.103581577207077,
+     "radius_optiland": -18.103581577207077,
+     "thickness_zmx": 0.6999722495233891,
+     "thickness_optiland": 0.6999722495233891,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 5.0,
+     "semi_aperture_optiland": 5.0
+    },
+    {
+     "surface": 4,
+     "radius_zmx": 24.203786896254012,
+     "radius_optiland": 24.203786896254012,
+     "thickness_zmx": 4.835151965377372,
+     "thickness_optiland": 4.835151965377372,
+     "stop_zmx": true,
+     "stop_optiland": true,
+     "semi_diameter_zmx": 5.0,
+     "semi_aperture_optiland": 5.0
+    },
+    {
+     "surface": 5,
+     "radius_zmx": 62.96883087087119,
+     "radius_optiland": 62.96883087087119,
+     "thickness_zmx": 2.477442870208684,
+     "thickness_optiland": 2.477442870208684,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 7.5,
+     "semi_aperture_optiland": 7.5
+    },
+    {
+     "surface": 6,
+     "radius_zmx": -18.084745098897187,
+     "radius_optiland": -18.084745098897187,
+     "thickness_zmx": 44.74352628142516,
+     "thickness_optiland": 44.74352628142516,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 7.5,
+     "semi_aperture_optiland": 7.5
+    },
+    {
+     "surface": 7,
+     "radius_zmx": Infinity,
+     "radius_optiland": null,
+     "thickness_zmx": 0.0,
+     "thickness_optiland": 0.0,
+     "stop_zmx": false,
+     "stop_optiland": false,
+     "semi_diameter_zmx": 18.15626821077294,
+     "semi_aperture_optiland": 18.15626821077294
+    }
+   ]
+  },
+  "surface_count": 8,
+  "wavelength_config": [
+   {
+    "um": 0.48,
+    "weight": 0.800000012
+   },
+   {
+    "um": 0.55,
+    "weight": 1.0
+   },
+   {
+    "um": 0.65,
+    "weight": 0.800000012
+   }
+  ],
+  "field_config": [
+   {
+    "x": 0.0,
+    "y": 0.0,
+    "weight": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 14.0,
+    "weight": 1.0
+   },
+   {
+    "x": 0.0,
+    "y": 20.0,
+    "weight": 1.0
+   }
+  ],
+  "aperture": {
+   "type": "EPD",
+   "value": 10.0
+  },
+  "sampling_config": {
+   "fft_mtf_num_rays": 128,
+   "psf_grid": 256,
+   "spot_rings": 6,
+   "opd_rays": 15,
+   "note": "Optiland 内部采样；与 Zemax 不要求逐点相同"
+  },
+  "paraxial_metrics": {
+   "efl_mm": 49.99958112633725,
+   "working_fno": 4.999958112633725
+  },
+  "spot_metrics": {
+   "per_field": [
+    {
+     "field_index": 0,
+     "field_deg": 0.0,
+     "rms_um_poly": 1.6665897633896278,
+     "per_wavelength_rms_um": [
+      2.1109960298033155,
+      1.247370365279127,
+      1.6204087083798278
+     ]
+    },
+    {
+     "field_index": 1,
+     "field_deg": 14.0,
+     "rms_um_poly": 92.91623477409027,
+     "per_wavelength_rms_um": [
+      12360.208177346653,
+      12366.399102689766,
+      12371.893039961857
+     ]
+    },
+    {
+     "field_index": 2,
+     "field_deg": 20.0,
+     "rms_um_poly": 232.89880043030414,
+     "per_wavelength_rms_um": [
+      17961.61327155928,
+      17971.881672524618,
+      17981.165823744173
+     ]
+    }
+   ]
+  },
+  "wavefront_metrics": {
+   "opd_rms_waves": 15.340396846378333,
+   "field_deg": 20.0,
+   "wavelength_um": 0.55,
+   "reference": "chief_ray"
+  },
+  "psf_metrics": {
+   "strehl_ratio": 0.010407836893357733,
+   "peak": 1.0407836893357734,
+   "grid_size": 256,
+   "field_deg": 20.0,
+   "wavelength_um": 0.55
+  },
+  "mtf_metrics": {
+   "fft_mtf": {
+    "num_rays": 128,
+    "rows": [
+     {
+      "field_deg": 0.0,
+      "T": 0.7917815716235049,
+      "S": 0.7917815716235048
+     },
+     {
+      "field_deg": 14.0,
+      "T": 0.03250083842381535,
+      "S": 0.037301133023525536
+     },
+     {
+      "field_deg": 20.0,
+      "T": 0.02910735728380768,
+      "S": 0.02353298380819558
+     }
+    ],
+    "worst_T": 0.02910735728380768,
+    "worst_S": 0.02353298380819558,
+    "wavelength": "primary (0.55 µm)"
+   },
+   "fft_mtf_poly": {
+    "num_rays": 128,
+    "rows": [
+     {
+      "field_deg": 0.0,
+      "T": 0.8022039117948306,
+      "S": 0.8022039117948306
+     },
+     {
+      "field_deg": 14.0,
+      "T": 0.031165165478676614,
+      "S": 0.0377963065772579
+     },
+     {
+      "field_deg": 20.0,
+      "T": 0.021104097523544963,
+      "S": 0.022283324134180472
+     }
+    ],
+    "worst_T": 0.021104097523544963,
+    "worst_S": 0.022283324134180472,
+    "wavelength": "weighted 0.48/0.55/0.65"
+   },
+   "geometric_mtf": {
+    "rows": [
+     {
+      "field_index": 0,
+      "T": 0.7872710295019884,
+      "S": 0.7872710295019884
+     },
+     {
+      "field_index": 1,
+      "T": 0.022275819825394456,
+      "S": 0.03882530946383834
+     },
+     {
+      "field_index": 2,
+      "T": 0.010837892996511642,
+      "S": 0.01669766142443123
+     }
+    ],
+    "worst_T": 0.010837892996511642,
+    "worst_S": 0.01669766142443123
+   }
+  },
+  "distortion_metrics": {
+   "max_pct": 0.664856439019513,
+   "method": "paraxial",
+   "type": "f-tan"
+  },
+  "convergence": {
+   "fft_mtf_worst_T": {
+    "32": 0.03633716092264247,
+    "64": 0.009992730518600815,
+    "128": 0.02910735728380768,
+    "256": 0.012150914407367736,
+    "512": 0.013496618006784618
+   },
+   "spot_field2_rms_um": {
+    "3": 98.38763958406992,
+    "6": 92.91623477409027,
+    "12": 89.63045376213452,
+    "24": 87.8475128586376
+   },
+   "opd_rms_waves": {
+    "15": 15.340396846378333,
+    "31": 14.843065646392773
+   },
+   "relative_delta": {
+    "fft_256_vs_512": 0.0997,
+    "spot_12_vs_24": 0.0199,
+    "opd_15_vs_31": 0.0324
+   },
+   "fft_status": "PARTIALLY_CONVERGED"
+  },
+  "convergence_status": "PARTIALLY_CONVERGED",
+  "warnings": [
+   "Material 'F2' matches exactly in multiple catalogs ['cdgm', 'hikari', 'schott']; resolved to catalog 'hikari'. Pass catalog=<name> to disambiguate and silence this warning.",
+   "MTFT/MTFS 语义审计见 MERIT_FUNCTION_AUDIT（R1）"
+  ],
+  "unknown": [],
+  "generated_at": "2026-11-08T15:16:59+08:00"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "oda.optimization_strategy/2",
+ "strategy_type": "local_optimization",
+ "objective": "balance_rms_mtf",
+ "merit_profile": "balance",
+ "variable_set": [
+  "S1_R",
+  "S2_R",
+  "S3_R",
+  "S4_R",
+  "S5_R",
+  "S6_R",
+  "S6_T"
+ ],
+ "reason": "Phase C 实测：MTF operand 与独立最差 MTF 的 Spearman=-0.93，TRAC 与独立 RMS 的 Spearman=+0.94，说明 merit 内部信号可信，可直接做加权多目标。单目标路线均已试过并各有硬伤：纯 MTF 优先把 MTF@50 worst T 从 0.0725 提到 0.273（约 3.8 倍），但 RMS 从 15.53 恶化约 14%（≈17.7 µm）；纯 RMS（R4）回到 Seed 局部最优，无实质增益。balance 曾失败，原因是边厚越界，属于约束/边界问题而非目标函数无效，因此本轮用 balance 并在厚度约束上收紧边厚下限、限制 S3_T/S5_T 扰动，避免重演。变量取全部 7 个曲率半径与 S6_T（像面/后截距），保留 S6_T 以给 MTF 平衡留出后焦调节自由度；不选厚度变量（S1_T/S2_T/S3_T/S4_T/S5_T）以免边厚与空气间隔越界——这正是上次 balance 失败的直接诱因。目标定位为在 MTF 至少提升到 0.18–0.20 的同时把 RMS 控制在 17 µm 以内（相对 Seed 恶化 ≤10%），畸变保持 ≤0.2%。",
+ "expected_tradeoff": "以 MTF@50 worst T 为主要收益方向（目标 ≥0.18，理想 0.20+），代价是 RMS worst 从 15.53 µm 上升到约 16.5–17.0 µm（≤+10%），即用可接受的 RMS 退让换取近轴外视场可分辨性的大幅改善；畸变预计小幅变化，控制在 0.2% 以内。若 balance 权重导致 MTF 提升不足 0.12，则回退到 mtf_priority 并在后处理中记录 RMS 代价。",
+ "stop_condition": "满足任一即停：(1) 独立评价 MTF@50 worst T ≥ 0.18 且 RMS worst ≤ 17.0 µm 且畸变 ≤ 0.2%，视为收敛成功；(2) 连续 3 轮独立评价指标无改善（MTF 与 RMS 变化均 <2%）；(3) 出现边厚/间隔越界或结构非物理（任一厚度 ≤0.3 mm 或半径符号翻转导致光线无法追迹）；(4) 达到最大迭代轮数（建议 6 轮）。"
+}

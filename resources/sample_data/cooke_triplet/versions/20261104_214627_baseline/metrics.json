@@ -1,0 +1,105 @@
+{
+ "schema": "oda.optiland_bundle_metrics/1",
+ "engine": {
+  "schema": "oda.optical_engine/1",
+  "id": "optiland",
+  "name": "Optiland",
+  "version": "0.6.3",
+  "license": "MIT",
+  "kind": "open_source",
+  "commercial_license_required": false,
+  "capabilities": [
+   "structure_create_edit",
+   "ray_tracing",
+   "spot_diagram",
+   "fft_mtf",
+   "geometric_mtf",
+   "distortion",
+   "wavefront_opd",
+   "psf_strehl",
+   "local_optimization",
+   "zmx_import",
+   "zmx_export",
+   "json_import_export"
+  ],
+  "limitations": [
+   "Optiland 0.6.3 is an independent open-source engine; values are not Zemax/OpticStudio verification.",
+   "FFT MTF at extreme off-axis fields or invalid rays may fail; such items are reported as errors/UNVERIFIED, never fabricated.",
+   "Tolerance, thermal and stray-light analysis are not implemented by this backend."
+  ],
+  "provenance": "optiland_backend.py real Optiland 0.6.3 computation"
+ },
+ "provenance": {
+  "computed_by": "Optiland (open-source)",
+  "commercial_license_required": false,
+  "zemax_verified": false,
+  "note": "Real Optiland computation; not a Zemax/OpticStudio result."
+ },
+ "source_file": "model.zmx",
+ "sha256": "db005428675699d0de89b8df81ab7cca2076f1ca9ac5afeea28fd6c80d667fe6",
+ "contract_checks": [],
+ "contract_checks_status": "NO_CONTRACT",
+ "efl_mm": 49.99999999999998,
+ "working_fno": 4.999999999999998,
+ "image_height_mm": 18.27393617298382,
+ "first_order": {
+  "efl": 49.99999999999998,
+  "working_fno": 4.999999999999998,
+  "pmag": -0.0,
+  "enpd": 10.0
+ },
+ "distortion_pct": 0.42138,
+ "distortion_max_pct": 0.42138,
+ "max_distortion_pct": 0.42138,
+ "max_astigmatism_mm": null,
+ "max_diameter_mm": 15.154853118283498,
+ "max_semi_diameter_mm": 7.577426559141749,
+ "total_track_mm": 58.621070628350935,
+ "n_surfaces": 8,
+ "n_glass_elements": 3,
+ "n_elements": 3,
+ "glasses": [
+  "N-BK7",
+  "F2"
+ ],
+ "glass_details": [
+  {
+   "material": "N-BK7",
+   "catalog": ""
+  },
+  {
+   "material": "F2",
+   "catalog": ""
+  }
+ ],
+ "lens_units": "mm",
+ "aperture": {
+  "type": "EPD",
+  "value": 10.0,
+  "apodization": "Uniform"
+ },
+ "field_heights": [
+  0,
+  14,
+  20
+ ],
+ "wavelengths_nm": [
+  480,
+  550,
+  650
+ ],
+ "rms_worst_um": 442.19309,
+ "spot_worst_rms_um": 442.19309,
+ "mtf_mid_worst_T": 0.0029,
+ "wavefront_rms_waves": 1.8634765600443186,
+ "timings": {
+  "total": 1.16
+ },
+ "engine_provenance": {
+  "computed_by": "Optiland (open-source)",
+  "commercial_license_required": false,
+  "zemax_verified": false,
+  "note": "Real Optiland computation; not a Zemax/OpticStudio result."
+ },
+ "note": "Real Optiland open-source computation; not Zemax/OpticStudio output."
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_zebase_0195",
+ "title": "zebase #195 TESSAR LENS f/4.5",
+ "system_class": "imaging_objective",
+ "optical_conditions": {
+  "efl_mm": 101.6924881327136,
+  "working_fno": 4.512601457769122,
+  "n_elements": 4.0,
+  "n_surfaces": 9.0,
+  "n_wavelengths": 3.0,
+  "wavelength_min_nm": 0.4861327,
+  "wavelength_max_nm": 0.6562725,
+  "library_reported": {
+   "rms_axis_mm": 0.31072106314241577,
+   "rms_field_mm": 0.15831302611871145,
+   "mtf50": 0.20391950957718127
+  },
+  "structure_name": "TESSAR LENS  f/4.5"
+ },
+ "prescription_ref": "local-research/microscope_100x/research/zebase_zmx/0195_TESSAR_LENS_f_4_5.zmx",
+ "source_uri": "local-research/microscope_100x/research/zebase_zmx/0195_TESSAR_LENS_f_4_5.zmx",
+ "rights": "zebase 社区镜头库：条目级来源标注完整（Laikin/Kingslake/USP 专利/ZEMAX Development Corporation），但未随库提供正式许可证文本 → 仅本地参考研究引用，不再分发；不入默认推荐",
+ "validation": "zebase 元数据（Source: Laikin Fig 4-2）；本方未独立追迹",
+ "verification": "source_only",
+ "model_hash": "b8b7b0ecc94b790507f92bead2c177501c676a184367f007458efd078e7aaae3",
+ "source_ref": "",
+ "scope_note": "经典结构出处明确（书籍图号/专利号），按计划书 §6.1 属'仅来源记录'；追迹与玻璃核验在后续里程碑按需进行",
+ "notes": "library note: Source: Laikin Fig 4-2",
+ "evidence_refs": [],
+ "created_at": "2026-11-07T19:39:54+08:00"
+}

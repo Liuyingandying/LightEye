@@ -1,0 +1,63 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "experience",
+ "experience_id": "exp_micro100x_staged_optimization",
+ "baseline_model_hash": "f90db8df9a32c0a04f4666bd8f0d38ea1a3dc96a2b0a21ef64c995edb282e3ef",
+ "problem": "20×/NA0.9 专利种子缩放至 f=2 mm（100×/管镜 200 mm）后像差巨大：轴上 RMS 1819 µm、波前 RMS 5.82λ，MTF@10lp≈0.02",
+ "evidence": {
+  "before_file": "local-research/microscope_100x/analyses/final/before.json",
+  "after_file": "local-research/microscope_100x/analyses/final/after.json",
+  "before_label": "初始结构（缩放后未优化）",
+  "after_label": "最终优化结果",
+  "baseline_model": "local-research/microscope_100x/lenses/stage2_start.zmx",
+  "final_model": "local-research/microscope_100x/lenses/stage5_final.zmx",
+  "measurement": "Zemax 真实追迹（4 波长 486.1/546.1/587.6/656.3 nm；物高 0/0.055/0.11 mm）"
+ },
+ "change": "分阶段优化（曲率/厚度/间隔逐步放开；盖玻片改为真实 0.17 mm 后重优化），详见课程报告",
+ "outcome_metrics": {
+  "spot_rms_um_before": [
+   1819.49997,
+   1863.42691,
+   1990.80008
+  ],
+  "spot_rms_um_after": [
+   56.3020015,
+   46.3657662,
+   34.6147684
+  ],
+  "wavefront_rms_waves_before": 5.817,
+  "wavefront_rms_waves_after": 0.0116,
+  "mtf10_tangential_onaxis_before": 0.017671,
+  "mtf10_tangential_onaxis_after": 0.598509
+ },
+ "tradeoffs": "总长与片数（12 片）未变；工作距离 0.261 mm 极短是该路线的固有代价；像差量级下降约 30×，但公差敏感度未评估（K2 补公差经验）",
+ "conditions": {
+  "system_class": "microscope_objective",
+  "na": 0.9,
+  "magnification": -100.0,
+  "wd_mm": 0.261,
+  "efl_mm": 2.0,
+  "conjugate": "finite",
+  "element_count": 12,
+  "wavelengths_nm": [
+   486.1,
+   546.1,
+   587.6,
+   656.3
+  ]
+ },
+ "failed_reason": "无（最终成功）；中途盖玻片按 0 mm 假设的中间结果无效，改为真实 0.17 mm 后重跑",
+ "evidence_level": "measured",
+ "case_ref": "case_patent_100x_pool",
+ "scope_note": "单次课程优化记录；适用范围限于该结构族与相近 NA/WD，不得外推为普遍规律",
+ "related_files": [
+  "local-research/microscope_100x/lenses/stage5_final.zmx"
+ ],
+ "created_at": "2026-11-07T19:38:37+08:00",
+ "evidence_hashes": {
+  "local-research/microscope_100x/lenses/stage5_final.zmx": "16e09183a0b39ab9675639e1ad8ecdb84693287b9d7248204a7c123961dc9659",
+  "local-research/microscope_100x/analyses/final/before.json": "83192f6eb1f3137e146373cb983298f2d0242bc9f1a7764f99ada9163bcee049",
+  "local-research/microscope_100x/analyses/final/after.json": "a31b4b2878d67dd1c4e94ecf363f4a7a29a009185e0763a06ecf8bf15dc1324e",
+  "local-research/microscope_100x/lenses/stage2_start.zmx": "f90db8df9a32c0a04f4666bd8f0d38ea1a3dc96a2b0a21ef64c995edb282e3ef"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_patent_ep3557302_obj1",
+ "title": "EP3557302A1 Objective 1（20×/NA0.8 干式）",
+ "system_class": "microscope_objective",
+ "optical_conditions": {
+  "magnification": 20,
+  "na": 0.8,
+  "working_distance_mm": null,
+  "cover_glass_mm": 0.17,
+  "wavelengths_nm": [
+   486.13,
+   546.07,
+   587.56,
+   656.27
+  ],
+  "n_elements": 10,
+  "n_surfaces": 19,
+  "stop_surface": null,
+  "incomplete": false,
+  "patent_example": "Objective 1"
+ },
+ "prescription_ref": "local-research/microscope_100x/research/02_patent_prescriptions.json",
+ "source_uri": "https://patents.google.com/patent/EP3557302A1/en",
+ "rights": "专利公开文本（EP3557302A1, Olympus Corp）；引用与教学使用，处方权利随专利条款",
+ "validation": "课程项目结构化解析（19 面）；incomplete=False；notes: Dry objective, cover glass S0/S1 = 0.17 mm nd 1.52626 vd 54.41 modelled as data. Indices printed are ne (e-line 546.07 n",
+ "verification": "parsed",
+ "model_hash": "8474b7e1b5dd7167aed9e110df29186cdbd05e7922262440b152ce957787f2cf",
+ "source_ref": "REPORT-100X",
+ "scope_note": "parsed = 从专利文本结构化提取，未经本方独立追迹；无半口径/光阑信息时需按专利原文补齐后才能追迹",
+ "notes": "Dry objective, cover glass S0/S1 = 0.17 mm nd 1.52626 vd 54.41 modelled as data. Indices printed are ne (e-line 546.07 nm), Abbe numbers are vd. r/d in mm. No semi-diameters or stop given in the patent. β=-20 with 180 mm tube lens",
+ "evidence_refs": [],
+ "created_at": "2026-11-07T19:39:54+08:00"
+}

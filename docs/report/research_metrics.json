@@ -1,0 +1,278 @@
+{
+  "schema": "lighteye.report.v1",
+  "scope": "Selected measurements from historical ODA simulations and geometric audits. No engine or lens files required for the arithmetic checks.",
+  "MV80": [
+    {
+      "effective_focal_length_mm": 80.00084209359719,
+      "min_relative_illumination": 0.940903,
+      "max_astigmatism_mm": 0.070482,
+      "version": "01_first",
+      "model_sha256": "ea8207468c34dbcf4dc303e5e55c3383878e6f109653b1dedaf907078d40ddf0",
+      "rms_by_field_um": [
+        6.9895,
+        7.9279,
+        13.4133
+      ],
+      "max_distortion_percent": 0.06,
+      "track_mm": 93.591704,
+      "fft_mtf": [
+        {
+          "half_field_deg": 0,
+          "frequency_lp_per_mm": [
+            49.49832776,
+            50.73578595
+          ],
+          "T": [
+            0.27251576,
+            0.25668313
+          ],
+          "S": [
+            0.27251576,
+            0.25668313
+          ]
+        },
+        {
+          "half_field_deg": 7,
+          "frequency_lp_per_mm": [
+            49.49832776,
+            50.73578595
+          ],
+          "T": [
+            0.53310411,
+            0.52091772
+          ],
+          "S": [
+            0.41360979,
+            0.40246042
+          ]
+        },
+        {
+          "half_field_deg": 10,
+          "frequency_lp_per_mm": [
+            49.49832776,
+            50.73578595
+          ],
+          "T": [
+            0.29034574,
+            0.27303288
+          ],
+          "S": [
+            0.07417338,
+            0.07698433
+          ]
+        }
+      ]
+    },
+    {
+      "effective_focal_length_mm": 80.00090112292469,
+      "min_relative_illumination": 0.955977,
+      "max_astigmatism_mm": 0.100277,
+      "version": "02_target",
+      "model_sha256": "04141c829ef8d5da9a29dc3962a2b10293353914446b2430767e747738ca1ef2",
+      "rms_by_field_um": [
+        2.5751,
+        7.86,
+        5.6208
+      ],
+      "max_distortion_percent": 0.4945,
+      "track_mm": 88.170359,
+      "fft_mtf": [
+        {
+          "half_field_deg": 0,
+          "frequency_lp_per_mm": [
+            49.49832776,
+            50.73578595
+          ],
+          "T": [
+            0.75470466,
+            0.74830777
+          ],
+          "S": [
+            0.75470466,
+            0.74830777
+          ]
+        },
+        {
+          "half_field_deg": 7,
+          "frequency_lp_per_mm": [
+            49.49832776,
+            50.73578595
+          ],
+          "T": [
+            0.54218854,
+            0.53279434
+          ],
+          "S": [
+            0.51014754,
+            0.50012333
+          ]
+        },
+        {
+          "half_field_deg": 10,
+          "frequency_lp_per_mm": [
+            49.49832776,
+            50.73578595
+          ],
+          "T": [
+            0.52942519,
+            0.51789298
+          ],
+          "S": [
+            0.51857889,
+            0.50732485
+          ]
+        }
+      ]
+    },
+    {
+      "effective_focal_length_mm": 80.00045053268315,
+      "min_relative_illumination": 0.961287,
+      "max_astigmatism_mm": 0.060598,
+      "version": "03_review",
+      "model_sha256": "951f71f72cafcf3c53267237a90b2908237c969a86699c4b3f9ffcbbb03852e2",
+      "rms_by_field_um": [
+        2.013,
+        7.22,
+        4.9981
+      ],
+      "max_distortion_percent": 0.5921,
+      "track_mm": 91.235245,
+      "fft_mtf": [
+        {
+          "half_field_deg": 0,
+          "frequency_lp_per_mm": [
+            49.49832776,
+            50.73578595
+          ],
+          "T": [
+            0.76041885,
+            0.75429311
+          ],
+          "S": [
+            0.76041885,
+            0.75429311
+          ]
+        },
+        {
+          "half_field_deg": 7,
+          "frequency_lp_per_mm": [
+            49.49832776,
+            50.73578595
+          ],
+          "T": [
+            0.51668931,
+            0.50578194
+          ],
+          "S": [
+            0.53718565,
+            0.52704824
+          ]
+        },
+        {
+          "half_field_deg": 10,
+          "frequency_lp_per_mm": [
+            49.49832776,
+            50.73578595
+          ],
+          "T": [
+            0.55473363,
+            0.54279245
+          ],
+          "S": [
+            0.60924276,
+            0.59968876
+          ]
+        }
+      ]
+    }
+  ],
+  "V213": {
+    "scope": "H-ZF3 glass between surfaces 4 and 5 at the smaller of their two clear semi-diameters. Positive axis points toward the sensor. Case 02, table 13.",
+    "measurements": [
+      {
+        "version": "iter1",
+        "model_sha256": "8e7f0710e658e0ad20727ebb2921363467c81b1f4c7d01ffc70bc80480701f3f",
+        "center_mm": 0.597653308,
+        "sag_front_mm": 0.396991578,
+        "sag_rear_mm": -0.244341457
+      },
+      {
+        "version": "iter2",
+        "model_sha256": "f409599a7d98372775803520dbac3a6dccbea39106025028e064ac4dd82e7052",
+        "center_mm": 0.529082985,
+        "sag_front_mm": 0.360358037,
+        "sag_rear_mm": -0.230151226
+      },
+      {
+        "version": "iter3",
+        "model_sha256": "414e5aca5a243f33b87fa3ca42edf5de3e4f5934bfef29936ec8684f2f945de2",
+        "center_mm": 0.527283499,
+        "sag_front_mm": 0.359321043,
+        "sag_rear_mm": -0.229149313
+      },
+      {
+        "version": "seed",
+        "model_sha256": "5c3f59d4b38964cc2bf59a039d80cf8a2e124c48ac4a04bd87305e32fe53d888",
+        "center_mm": 0.89265,
+        "sag_front_mm": 0.411791851,
+        "sag_rear_mm": -0.095707567
+      }
+    ]
+  },
+  "history": {
+    "scope": "Internal records cited by ID in the report. Descriptive index only. Original workspaces and third-party documents are not distributed.",
+    "records": {
+      "A01": "Copilot 的 ZOS-API 接口与工具链选择",
+      "A02": "早期离线与联机检查",
+      "A03": "提示词、规则及诊断接口",
+      "A04": "早期四组对照的混杂因素",
+      "A05": "早期四组的边厚及 RMS",
+      "A06": "1.2.0 静态审计与版本风险",
+      "A07": "Delano 探针、原生崩溃及现成 JSON 互操作实测",
+      "A08": "主技术路线决策",
+      "A09": "契约分层与字段定义",
+      "A10": "早期语料及验证等级",
+      "A11": "提示词编译、复核与来源分区",
+      "A12": "显微物镜只读分析和独立采集",
+      "A13": "进程与资源隔离的适用边界",
+      "B01": "11 次真实技能试验",
+      "B02": "原生局部优化正对照",
+      "B03": "Optiland 导入修补与开源计算",
+      "B04": "单色 MTF 口径和反例",
+      "B05": "受控扰动的恢复实测",
+      "B06": "多目标优化与决策归属",
+      "B07": "候选集双引擎测量",
+      "B08": "单次自主反馈拒绝",
+      "B09": "目标绑定与局部校准",
+      "B10": "W1 工作台验收范围",
+      "B11": "P0 支线的真实闭环与等效判决",
+      "C01": "审计确认的主线与旁线差异",
+      "C02": "两份显微镜 ZMX 的区别及盖片未验证",
+      "C03": "角色证据、分析来源、构建治理",
+      "C04": "四书索引与内窥镜参考重建",
+      "C05": "独立复现与轴长订正",
+      "C06": "分批重建与分级",
+      "C07": "长波红外 A/B 实验",
+      "C08": "检索与适配失败归因",
+      "C09": "工程种子、参考种子与直接种子",
+      "C10": "外部专利结构恢复与修正",
+      "C11": "跨域三任务对比与局限",
+      "C12": "课程交付物，仅登记散列",
+      "C13": "工作流输入，仅登记散列",
+      "D01": "十二月单轮闭环与七项合同",
+      "D02": "显微物镜三轮拒绝",
+      "D03": "第二轮超时与预算恢复",
+      "D04": "种子优化的决策范围",
+      "D05": "四轮 Harness 任务与设计两层状态",
+      "D06": "各版本修复和试验范围",
+      "D07": "课程候选统一复算",
+      "D08": "MV80 及协议和项目管理验证",
+      "D09": "制造和装配规则范围",
+      "D10": "安装版与迁移验收",
+      "D11": "安装版资源独立复算",
+      "D12": "本地处方散列核验",
+      "D13": "独立真实 App Server 续接核验",
+      "D14": "工作台对 Harness 暴露的工具与指引"
+    }
+  }
+}

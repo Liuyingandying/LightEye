@@ -1,0 +1,37 @@
+{
+ "engine": {
+  "schema": "oda.optical_engine/1",
+  "id": "optiland",
+  "name": "Optiland",
+  "version": "0.6.3",
+  "license": "MIT",
+  "kind": "open_source",
+  "commercial_license_required": false,
+  "capabilities": [
+   "structure_create_edit",
+   "ray_tracing",
+   "spot_diagram",
+   "fft_mtf",
+   "geometric_mtf",
+   "distortion",
+   "wavefront_opd",
+   "psf_strehl",
+   "local_optimization",
+   "zmx_import",
+   "zmx_export",
+   "json_import_export"
+  ],
+  "limitations": [
+   "Optiland 0.6.3 is an independent open-source engine; values are not Zemax/OpticStudio verification.",
+   "FFT MTF at extreme off-axis fields or invalid rays may fail; such items are reported as errors/UNVERIFIED, never fabricated.",
+   "Tolerance, thermal and stray-light analysis are not implemented by this backend."
+  ],
+  "provenance": "optiland_backend.py real Optiland 0.6.3 computation"
+ },
+ "provenance": {
+  "computed_by": "Optiland (open-source)",
+  "commercial_license_required": false,
+  "zemax_verified": false,
+  "note": "Real Optiland computation; not a Zemax/OpticStudio result."
+ }
+}

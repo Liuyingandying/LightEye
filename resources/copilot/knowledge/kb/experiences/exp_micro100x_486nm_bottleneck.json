@@ -1,0 +1,38 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "experience",
+ "experience_id": "exp_micro100x_486nm_bottleneck",
+ "baseline_model_hash": "",
+ "problem": "最终系统全视场像质受 486 nm 通道限制",
+ "evidence": {
+  "file": "local-research/microscope_100x/reports/report_data.json",
+  "type": "结构化课程报告数据（真实设计过程记录）",
+  "field": "performance_summary",
+  "quote": "其中 486 nm 通道为短板，边缘视场单波长 RMS 波前约 0.065 λ，546–656 nm 接近衍射极限"
+ },
+ "change": "（认知记录）多色复消色差中短波端是校正瓶颈；后续玻璃选择优先改善蓝端",
+ "outcome_metrics": {
+  "edge_wfe_rms_486nm_lambda": 0.065,
+  "edge_wfe_rms_546_656nm": "近衍射极限"
+ },
+ "tradeoffs": "蓝端改善通常需更高价色散玻璃或更复杂结构（成本/片数权衡）",
+ "conditions": {
+  "system_class": "microscope_objective",
+  "na": 0.9,
+  "wavelengths_nm": [
+   486.1,
+   546.1,
+   587.6,
+   656.3
+  ]
+ },
+ "failed_reason": "无（验收内短板记录）",
+ "evidence_level": "documented",
+ "case_ref": "",
+ "scope_note": "本架构实例；是否普遍成立待更多案例",
+ "related_files": [],
+ "created_at": "2026-11-07T19:39:54+08:00",
+ "evidence_hashes": {
+  "local-research/microscope_100x/reports/report_data.json": "66430d3b818f1072c3f8f0af29e0fcdf046b525579dcdf7a0f0de4a4e2499109"
+ }
+}

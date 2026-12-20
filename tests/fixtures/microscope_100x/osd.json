@@ -1,0 +1,828 @@
+{
+ "schema_version": "oda.osd/1",
+ "source": {
+  "file": "model.zmx",
+  "sha256": "9f35d49f469578c168b43088422f29fe12976c7246e208cd70cf5f99bb2cb00f"
+ },
+ "system": {
+  "field_type": "ObjectHeight",
+  "stop_surface": 10,
+  "aperture": {
+   "type": "ObjectSpaceNA",
+   "value": 0.9
+  },
+  "fields": [
+   {
+    "index": 1,
+    "x": 0.0,
+    "y": 0,
+    "type": "ObjectHeight",
+    "weight": 1.0
+   },
+   {
+    "index": 2,
+    "x": 0.0,
+    "y": 0.055,
+    "type": "ObjectHeight",
+    "weight": 1.0
+   },
+   {
+    "index": 3,
+    "x": 0.0,
+    "y": 0.11,
+    "type": "ObjectHeight",
+    "weight": 1.0
+   }
+  ],
+  "wavelengths": [
+   {
+    "index": 1,
+    "nm": 486.1327,
+    "weight": 1.0,
+    "primary": false
+   },
+   {
+    "index": 2,
+    "nm": 546.074,
+    "weight": 1.0,
+    "primary": true
+   },
+   {
+    "index": 3,
+    "nm": 587.5618,
+    "weight": 1.0,
+    "primary": false
+   },
+   {
+    "index": 4,
+    "nm": 656.2725,
+    "weight": 1.0,
+    "primary": false
+   }
+  ]
+ },
+ "surfaces": [
+  {
+   "index": 0,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": null,
+   "is_plane": true,
+   "thickness": 0,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": null
+  },
+  {
+   "index": 1,
+   "type": "Standard",
+   "comment": "CG front",
+   "is_stop": false,
+   "radius": null,
+   "is_plane": true,
+   "thickness": 0.17,
+   "material": "N-BK7",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "N-BK7"
+   }
+  },
+  {
+   "index": 2,
+   "type": "Standard",
+   "comment": "CG rear",
+   "is_stop": false,
+   "radius": null,
+   "is_plane": true,
+   "thickness": 0.091042,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": null
+  },
+  {
+   "index": 3,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 15,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "K-LAFK58",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "K-LAFK58"
+   }
+  },
+  {
+   "index": 4,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": -16,
+   "is_plane": false,
+   "thickness": 0.5,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": null
+  },
+  {
+   "index": 5,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 17,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "N-KZFS11",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "N-KZFS11"
+   }
+  },
+  {
+   "index": 6,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": -18,
+   "is_plane": false,
+   "thickness": 0.5,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": null
+  },
+  {
+   "index": 7,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 19,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "BPH50",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "BPH50"
+   }
+  },
+  {
+   "index": 8,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": -20,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "F2",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "F2"
+   }
+  },
+  {
+   "index": 9,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 21,
+   "is_plane": false,
+   "thickness": 0.5,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": null
+  },
+  {
+   "index": 10,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": true,
+   "radius": -22,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "S-FPL53",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "S-FPL53"
+   }
+  },
+  {
+   "index": 11,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 23,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "SK16",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "SK16"
+   }
+  },
+  {
+   "index": 12,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": -24,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "F2",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "F2"
+   }
+  },
+  {
+   "index": 13,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 25,
+   "is_plane": false,
+   "thickness": 0.5,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": null
+  },
+  {
+   "index": 14,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": -26,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "H-FK61",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "H-FK61"
+   }
+  },
+  {
+   "index": 15,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 27,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "N-BK7",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "N-BK7"
+   }
+  },
+  {
+   "index": 16,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": -28,
+   "is_plane": false,
+   "thickness": 0.5,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": null
+  },
+  {
+   "index": 17,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 29,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "BPH50",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "BPH50"
+   }
+  },
+  {
+   "index": 18,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": -30,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "SK16",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "SK16"
+   }
+  },
+  {
+   "index": 19,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 31,
+   "is_plane": false,
+   "thickness": 0.5,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": null
+  },
+  {
+   "index": 20,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": -32,
+   "is_plane": false,
+   "thickness": 1.5,
+   "material": "N-BK7",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": {
+    "name": "N-BK7"
+   }
+  },
+  {
+   "index": 21,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 33,
+   "is_plane": false,
+   "thickness": 10,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": null
+  },
+  {
+   "index": 22,
+   "type": "Paraxial",
+   "comment": "",
+   "is_stop": false,
+   "radius": null,
+   "is_plane": true,
+   "thickness": 200,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": {
+    "focal_length": 200
+   },
+   "glass": null
+  },
+  {
+   "index": 23,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": null,
+   "is_plane": true,
+   "thickness": 0,
+   "material": "",
+   "semi_diameter": 2.0,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "paraxial": null,
+   "glass": null
+  }
+ ],
+ "elements": [
+  {
+   "segment_index": 0,
+   "first_surface": 1,
+   "last_surface": 2,
+   "material": "N-BK7",
+   "thickness": 0.17,
+   "semi_diameter": 2.0,
+   "comment": "CG front",
+   "cemented_before": false,
+   "cemented_after": false,
+   "cement_group": 0
+  },
+  {
+   "segment_index": 1,
+   "first_surface": 3,
+   "last_surface": 4,
+   "material": "K-LAFK58",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": false,
+   "cemented_after": false,
+   "cement_group": 1
+  },
+  {
+   "segment_index": 2,
+   "first_surface": 5,
+   "last_surface": 6,
+   "material": "N-KZFS11",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": false,
+   "cemented_after": false,
+   "cement_group": 2
+  },
+  {
+   "segment_index": 3,
+   "first_surface": 7,
+   "last_surface": 8,
+   "material": "BPH50",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": false,
+   "cemented_after": true,
+   "cement_group": 3
+  },
+  {
+   "segment_index": 4,
+   "first_surface": 8,
+   "last_surface": 9,
+   "material": "F2",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": true,
+   "cemented_after": false,
+   "cement_group": 3
+  },
+  {
+   "segment_index": 5,
+   "first_surface": 10,
+   "last_surface": 11,
+   "material": "S-FPL53",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": false,
+   "cemented_after": true,
+   "cement_group": 4
+  },
+  {
+   "segment_index": 6,
+   "first_surface": 11,
+   "last_surface": 12,
+   "material": "SK16",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": true,
+   "cemented_after": true,
+   "cement_group": 4
+  },
+  {
+   "segment_index": 7,
+   "first_surface": 12,
+   "last_surface": 13,
+   "material": "F2",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": true,
+   "cemented_after": false,
+   "cement_group": 4
+  },
+  {
+   "segment_index": 8,
+   "first_surface": 14,
+   "last_surface": 15,
+   "material": "H-FK61",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": false,
+   "cemented_after": true,
+   "cement_group": 5
+  },
+  {
+   "segment_index": 9,
+   "first_surface": 15,
+   "last_surface": 16,
+   "material": "N-BK7",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": true,
+   "cemented_after": false,
+   "cement_group": 5
+  },
+  {
+   "segment_index": 10,
+   "first_surface": 17,
+   "last_surface": 18,
+   "material": "BPH50",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": false,
+   "cemented_after": true,
+   "cement_group": 6
+  },
+  {
+   "segment_index": 11,
+   "first_surface": 18,
+   "last_surface": 19,
+   "material": "SK16",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": true,
+   "cemented_after": false,
+   "cement_group": 6
+  },
+  {
+   "segment_index": 12,
+   "first_surface": 20,
+   "last_surface": 21,
+   "material": "N-BK7",
+   "thickness": 1.5,
+   "semi_diameter": 2.0,
+   "comment": "",
+   "cemented_before": false,
+   "cemented_after": false,
+   "cement_group": 7
+  }
+ ],
+ "cemented_groups": [
+  {
+   "group_index": 0,
+   "segment_indices": [
+    0
+   ],
+   "first_surface": 1,
+   "last_surface": 2,
+   "materials": [
+    "N-BK7"
+   ],
+   "segment_count": 1,
+   "is_cemented": false
+  },
+  {
+   "group_index": 1,
+   "segment_indices": [
+    1
+   ],
+   "first_surface": 3,
+   "last_surface": 4,
+   "materials": [
+    "K-LAFK58"
+   ],
+   "segment_count": 1,
+   "is_cemented": false
+  },
+  {
+   "group_index": 2,
+   "segment_indices": [
+    2
+   ],
+   "first_surface": 5,
+   "last_surface": 6,
+   "materials": [
+    "N-KZFS11"
+   ],
+   "segment_count": 1,
+   "is_cemented": false
+  },
+  {
+   "group_index": 3,
+   "segment_indices": [
+    3,
+    4
+   ],
+   "first_surface": 7,
+   "last_surface": 9,
+   "materials": [
+    "BPH50",
+    "F2"
+   ],
+   "segment_count": 2,
+   "is_cemented": true
+  },
+  {
+   "group_index": 4,
+   "segment_indices": [
+    5,
+    6,
+    7
+   ],
+   "first_surface": 10,
+   "last_surface": 13,
+   "materials": [
+    "S-FPL53",
+    "SK16",
+    "F2"
+   ],
+   "segment_count": 3,
+   "is_cemented": true
+  },
+  {
+   "group_index": 5,
+   "segment_indices": [
+    8,
+    9
+   ],
+   "first_surface": 14,
+   "last_surface": 16,
+   "materials": [
+    "H-FK61",
+    "N-BK7"
+   ],
+   "segment_count": 2,
+   "is_cemented": true
+  },
+  {
+   "group_index": 6,
+   "segment_indices": [
+    10,
+    11
+   ],
+   "first_surface": 17,
+   "last_surface": 19,
+   "materials": [
+    "BPH50",
+    "SK16"
+   ],
+   "segment_count": 2,
+   "is_cemented": true
+  },
+  {
+   "group_index": 7,
+   "segment_indices": [
+    12
+   ],
+   "first_surface": 20,
+   "last_surface": 21,
+   "materials": [
+    "N-BK7"
+   ],
+   "segment_count": 1,
+   "is_cemented": false
+  }
+ ],
+ "provenance": {
+  "synthetic": true,
+  "note": "Generated for parser and workflow tests. No optical measurement or ray-tracing claim."
+ }
+}

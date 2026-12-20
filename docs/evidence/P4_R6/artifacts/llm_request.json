@@ -1,0 +1,12 @@
+{
+  "attempts": [
+    {
+      "model_check": {
+        "status": "MODEL_MATCH"
+      },
+      "usage": {
+        "modelRequestCount": 1
+      }
+    }
+  ]
+}

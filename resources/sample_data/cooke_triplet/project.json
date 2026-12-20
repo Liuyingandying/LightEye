@@ -1,0 +1,37 @@
+{
+ "project_id": "cooke_triplet",
+ "title": "Cooke Triplet 50 mm · Demo",
+ "created_at": "2026-12-20T22:34:54+08:00",
+ "updated_at": "2026-12-20T22:34:59+08:00",
+ "latest": "20261104_214644_optimized",
+ "versions": [
+  {
+   "version_id": "20261104_214627_baseline",
+   "label": "baseline",
+   "created_at": "2026-12-20T22:34:54+08:00",
+   "dir": "versions/20261104_214627_baseline",
+   "source_file": "versions/20261104_214627_baseline/model.zmx",
+   "sha256": "db005428675699d0de89b8df81ab7cca2076f1ca9ac5afeea28fd6c80d667fe6",
+   "n_surfaces": 8,
+   "n_elements": 3,
+   "spot_worst_rms_um": 442.19309,
+   "mtf_mid_worst_T": 0.0029,
+   "max_astigmatism_mm": null,
+   "elapsed_s": 1.16
+  },
+  {
+   "version_id": "20261104_214644_optimized",
+   "label": "optimized",
+   "created_at": "2026-12-20T22:34:59+08:00",
+   "dir": "versions/20261104_214644_optimized",
+   "source_file": "versions/20261104_214644_optimized/model.zmx",
+   "sha256": "d8fae327a23484ec0e96794fb2b8decccfb1b86c823e21f4535e6aba8f6ea255",
+   "n_surfaces": 8,
+   "n_elements": 3,
+   "spot_worst_rms_um": 26.54673,
+   "mtf_mid_worst_T": 0.01458,
+   "max_astigmatism_mm": null,
+   "elapsed_s": 0.89
+  }
+ ]
+}

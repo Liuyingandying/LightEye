@@ -1,0 +1,38 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "experience",
+ "experience_id": "exp_cooke50_baseline_optimized",
+ "baseline_model_hash": "3e92ac2873f2ecf01844ba211c74938266a245bc864e6cb564ceb612695914ab",
+ "problem": "Cooke 50 mm / F/5 种子（3 片）初始像差未校正：最差视场 RMS 16.18 µm",
+ "evidence": {
+  "before_file": "local-research/optical_design_copilot/data/projects/cooke_triplet/versions/20261104_214627_baseline/metrics.json",
+  "after_file": "local-research/optical_design_copilot/data/projects/cooke_triplet/versions/20261104_214644_optimized/metrics.json",
+  "measurement": "Copilot 采集管线 metrics.json（真实 Zemax）"
+ },
+ "change": "分阶段优化曲率/厚度/间隔（ Copilot 管线 optimized 版本）",
+ "outcome_metrics": {
+  "spot_worst_rms_um_before": 16.1804,
+  "spot_worst_rms_um_after": 15.5255,
+  "max_distortion_pct_before": 0.0642,
+  "max_distortion_pct_after": 0.1364
+ },
+ "tradeoffs": "最差视场 RMS 16.18→15.53 µm 改善有限，最大畸变 0.064%→0.136% 恶化——以畸变换视场像差的权衡实例；MTF 数据见各版本 analyses.json",
+ "conditions": {
+  "system_class": "imaging_objective",
+  "efl_mm": 50.0,
+  "working_fno": 4.98,
+  "conjugate": "infinite",
+  "element_count": 3,
+  "n_surfaces": 8
+ },
+ "failed_reason": "部分：最大畸变 0.064%→0.136% 恶化，RMS 改善有限——权衡被如实记录而非隐藏",
+ "evidence_level": "measured",
+ "case_ref": "case_01859efc2f75",
+ "scope_note": "单一 3 片 Cooke 实例；优化幅度有限，不得作为'该流程有效'的一般性证据",
+ "related_files": [],
+ "created_at": "2026-11-07T19:38:37+08:00",
+ "evidence_hashes": {
+  "local-research/optical_design_copilot/data/projects/cooke_triplet/versions/20261104_214627_baseline/metrics.json": "7ec51319db4adeee7bc9340f93eb31107d5423710946afcce0f5f30d8603c5d9",
+  "local-research/optical_design_copilot/data/projects/cooke_triplet/versions/20261104_214644_optimized/metrics.json": "d8fdbc81e968d589ecffb8dd52eecb6dd348eccc916e1f4d1273d51c9be3ccec"
+ }
+}

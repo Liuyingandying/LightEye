@@ -1,0 +1,3 @@
+file,sha256,author,permission,validation,limitations
+cooke_triplet/versions/20261104_214627_baseline/model.zmx,db005428675699d0de89b8df81ab7cca2076f1ca9ac5afeea28fd6c80d667fe6,LightEye team,Apache-2.0,Optiland 0.6.3 trace and rendered analysis,No measured or Zemax acceptance
+cooke_triplet/versions/20261104_214644_optimized/model.zmx,d8fae327a23484ec0e96794fb2b8decccfb1b86c823e21f4535e6aba8f6ea255,LightEye team,Apache-2.0,Optiland 0.6.3 trace and rendered analysis,No measured or Zemax acceptance

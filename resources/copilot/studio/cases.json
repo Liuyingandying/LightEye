@@ -1,0 +1,10 @@
+[
+  {"id":"SMI4-19","family":"Cooke triplet 三片式","scope":"中等视场可见光物镜","strategy":"利用前后正组与负组的间距调整 Petzval 和色差，联合移动光阑","risk":"边场像散、旧玻璃与变薄的正片边缘"},
+  {"id":"SMI4-20","family":"triplet 大孔径三片式","scope":"较窄视场快速物镜","strategy":"弯曲正片并控制边缘光线入射角，和低孔径方案同口径比较","risk":"中心球差改善时须复核边场彗差与材料供应"},
+  {"id":"LIA-4.15","family":"Lister 显微物镜 microscope","scope":"10× NA 0.25","strategy":"按有限共轭与实际盖玻片重建，控制纵向色差","risk":"工作距离与齐焦距离混淆"},
+  {"id":"LIA-4.22","family":"double Gauss 显微平场","scope":"40× NA 0.55","strategy":"核对瞳位置、平场和轴外像差，保持物方 NA","risk":"高 NA 下近轴估算不足，逐波长复算"},
+  {"id":"LIA-8.21","family":"endoscope 内窥镜","scope":"三片远心物镜","strategy":"核对物距、远心方向及后端中继瞳匹配","risk":"物镜单独表现良好仍可能在中继口径处失光"},
+  {"id":"A-IR-001","family":"infrared 红外三片式","scope":"8–14 µm Ge/ZnSe/Ge","strategy":"按温度与材料实际色散优化离焦补偿","risk":"可见光玻璃模型不可外推，注意吸收和热漂移"},
+  {"id":"LAI-7-2","family":"telephoto 长焦","scope":"180 mm f/2.8","strategy":"正前组与负后组平衡远摄比、后焦和横向色差","risk":"后组偏心与前组净口径限制"},
+  {"id":"LAI-13-4","family":"telescope 望远镜","scope":"4× 无焦","strategy":"用角放大率、出瞳和残余屈光度约束","risk":"不可用有限焦距或平面点列直接排优"}
+]

@@ -1,0 +1,34 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "experience",
+ "experience_id": "exp_micro100x_merit_not_comparable",
+ "baseline_model_hash": "",
+ "problem": "优化分 5 阶段进行，各阶段评价函数权重与包含的约束不同",
+ "evidence": {
+  "file": "local-research/microscope_100x/reports/report_data.json",
+  "type": "结构化课程报告数据（真实设计过程记录）",
+  "field": "optimization_strategy",
+  "quote": "评价函数的权重在不同阶段有调整，因此不同阶段的 Merit 数值不能直接横向比较"
+ },
+ "change": "跨阶段评价统一改用波前 RMS、点列图、MTF 作为共同指标；Merit 仅记录原始值",
+ "outcome_metrics": {
+  "adopted_common_metrics": [
+   "wavefront_rms_lambda",
+   "spot_rms_um",
+   "mtf"
+  ]
+ },
+ "tradeoffs": "以额外记录三类指标为代价，换取跨阶段可比性",
+ "conditions": {
+  "optimization": "分阶段 DLS + 约束逐步加入"
+ },
+ "failed_reason": "无（方法论修正）",
+ "evidence_level": "documented",
+ "case_ref": "",
+ "scope_note": "对任何分阶段优化都成立的度量纪律提醒，但实例来自本项目",
+ "related_files": [],
+ "created_at": "2026-11-07T19:39:54+08:00",
+ "evidence_hashes": {
+  "local-research/microscope_100x/reports/report_data.json": "66430d3b818f1072c3f8f0af29e0fcdf046b525579dcdf7a0f0de4a4e2499109"
+ }
+}

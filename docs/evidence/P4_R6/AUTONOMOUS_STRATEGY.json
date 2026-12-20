@@ -1,0 +1,18 @@
+{
+ "schema": "oda.optimization_strategy/2",
+ "strategy_type": "local_optimization",
+ "objective": "mtf_worst_field",
+ "merit_profile": "balance",
+ "variable_set": [
+  "S1_R",
+  "S2_R",
+  "S3_R",
+  "S4_R",
+  "S5_R",
+  "S6_R",
+  "S6_T"
+ ],
+ "reason": "当前最值得改善的是 MTF@50lp/mm worst T=0.0977，它是唯一仍处于低水平的指标：RMS 15.36 µm 已接近该构型下限，畸变 0.014% 与 OPD 0.90 波已无实质余量，继续压 RMS 收益递减。iter3 成功的关键在于：以 mtf_seed_c 为起点（而非 Seed），用 balance 兼顾 RMS 与 MTF，并在优化后把 EFL/F# 拉回契约，即先放开再校正、约束缩放到位。失败教训：从 Seed 出发的纯 mtf_priority 必然牺牲边厚或 RMS（第1、2、4次），不缩放约束则 EFL/F# 漂移（第5次），因此不得再回到 Seed 起点，也不得用未缩放的强约束。机会判断：MTF 最差点通常落在最大视场，主因是 S1/S2 前组球差与 S3/S4 双胶合面残余像差；S1_R、S3_R、S4_R 对前组光焦度与彗差最敏感，S6_R/S6_T 用于后截距与场曲微调，全部 7 个变量都在白名单内且 iter3 已证明该邻域可微。以 balance 在 iter3 邻域做小步长局部搜索，同时把 EFL 50±0.5、F# 5±0.1、边厚≥0.5 作为缩放后的硬约束，有望在 RMS 增幅 ≤5%、畸变不劣化的前提下把 MTF 提升 10% 以上。",
+ "expected_tradeoff": "MTF@50lp/mm worst T 预计提升 10%~25%（0.098→0.11~0.12），代价是 RMS worst 可能上升 3%~8%（15.36→15.8~16.6 µm），畸变与 OPD 基本持平；若 MTF 增益不足 5% 而 RMS 上升超 5%，视为无效改进。",
+ "stop_condition": "达到以下任一即停：(1) MTF worst T ≥0.115 且 RMS worst ≤16.2 µm、畸变 ≤0.05%、EFL 与 F# 在契约内；(2) 连续 3 次迭代 MTF 增益 <2% 且 RMS 恶化；(3) 出现边厚 <0.5 mm、EFL 超 ±0.5、F# 超 ±0.1 或畸变 >1% 的硬约束违反则回滚并终止本轮。"
+}

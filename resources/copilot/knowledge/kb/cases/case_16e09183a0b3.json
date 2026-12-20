@@ -1,0 +1,47 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_16e09183a0b3",
+ "title": "microscope_100x / versions / 20261104_214656_stage5_final / model.zmx",
+ "system_class": "microscope_objective",
+ "optical_conditions": {
+  "efl_mm": 2.232947492446681,
+  "working_fno": 55.14710547717267,
+  "na": 0.9,
+  "n_elements": 9,
+  "n_surfaces": 24,
+  "total_track_mm": 222.650219,
+  "wavelengths_nm": [
+   486.1327,
+   546.074,
+   587.5618,
+   656.2725
+  ],
+  "field_heights": [
+   0.0,
+   0.0,
+   0.055,
+   0.11
+  ],
+  "spot_worst_rms_um": 53.3081,
+  "max_distortion_pct": 0.0536
+ },
+ "prescription_ref": "local-research/optical_design_copilot/data/projects/microscope_100x/versions/20261104_214656_stage5_final/model.zmx",
+ "source_uri": "local-research/optical_design_copilot/data/projects/microscope_100x/versions/20261104_214656_stage5_final/model.zmx",
+ "rights": "内部课程数据 · 仅用于本项目",
+ "validation": "真实采集 metrics.json（metrics.json）· 哈希记录于资产清单",
+ "verification": "traced",
+ "model_hash": "16e09183a0b39ab9675639e1ad8ecdb84693287b9d7248204a7c123961dc9659",
+ "source_ref": "",
+ "scope_note": "K1 种子：资产清单自动生成；traced = 同目录存在真实 metrics.json+osd.json",
+ "notes": "",
+ "evidence_refs": [
+  "local-research/optical_design_copilot/data/projects/microscope_100x/versions/20261104_214656_stage5_final/metrics.json",
+  "local-research/optical_design_copilot/data/projects/microscope_100x/versions/20261104_214656_stage5_final/osd.json"
+ ],
+ "created_at": "2026-11-07T19:38:37+08:00",
+ "evidence_hashes": {
+  "local-research/optical_design_copilot/data/projects/microscope_100x/versions/20261104_214656_stage5_final/metrics.json": "237f17d7a7a90fe304c86ae4104008e841639fc010b405f93782ab3e4825671d",
+  "local-research/optical_design_copilot/data/projects/microscope_100x/versions/20261104_214656_stage5_final/osd.json": "704f2f2e49987802df9276114c8ec9f521458dbc64d873fbd2798ff628c53841"
+ }
+}

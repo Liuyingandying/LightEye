@@ -1,0 +1,33 @@
+{
+ "schema": "oda.knowledge/1",
+ "kind": "case",
+ "case_id": "case_zebase_0257",
+ "title": "zebase #257 DOUBLE GAUSS f/2.5",
+ "system_class": "imaging_objective",
+ "optical_conditions": {
+  "efl_mm": 35.01666102198978,
+  "working_fno": 2.495873861533645,
+  "n_elements": 6.0,
+  "n_surfaces": 12.0,
+  "n_wavelengths": 3.0,
+  "wavelength_min_nm": 0.4861327,
+  "wavelength_max_nm": 0.6562725,
+  "library_reported": {
+   "rms_axis_mm": 0.3125427639606192,
+   "rms_field_mm": 0.1741734621362839,
+   "mtf50": 0.38566271684764636
+  },
+  "structure_name": "DOUBLE GAUSS LENS  f/2.5"
+ },
+ "prescription_ref": "local-research/microscope_100x/research/zebase_zmx/0257_DOUBLE_GAUSS_LENS_f_2_5.zmx",
+ "source_uri": "local-research/microscope_100x/research/zebase_zmx/0257_DOUBLE_GAUSS_LENS_f_2_5.zmx",
+ "rights": "zebase 社区镜头库：条目级来源标注完整（Laikin/Kingslake/USP 专利/ZEMAX Development Corporation），但未随库提供正式许可证文本 → 仅本地参考研究引用，不再分发；不入默认推荐",
+ "validation": "zebase 元数据（Source: Laikin, Fig 6-1）；本方未独立追迹",
+ "verification": "source_only",
+ "model_hash": "a0030ad874d4345e47cb0d87cc46a7f3170b780657267e9b67980b8c5f4202b7",
+ "source_ref": "",
+ "scope_note": "经典结构出处明确（书籍图号/专利号），按计划书 §6.1 属'仅来源记录'；追迹与玻璃核验在后续里程碑按需进行",
+ "notes": "library note: Source: Laikin, Fig 6-1",
+ "evidence_refs": [],
+ "created_at": "2026-11-07T19:39:54+08:00"
+}

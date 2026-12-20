@@ -1,0 +1,605 @@
+{
+ "schema_version": "oda.osd/1",
+ "generated_at": "2026-12-20T22:34:54+08:00",
+ "source": {
+  "file": "model.zmx",
+  "sha256": "db005428675699d0de89b8df81ab7cca2076f1ca9ac5afeea28fd6c80d667fe6",
+  "title": "",
+  "zemax_version": "",
+  "api_version": ""
+ },
+ "system": {
+  "aperture": {
+   "type": "EPD",
+   "value": 10.0,
+   "apodization": "Uniform"
+  },
+  "fields": [
+   {
+    "index": 1,
+    "x": 0.0,
+    "y": 0,
+    "weight": 1.0,
+    "type": "Angle",
+    "normalized_y": 0.0
+   },
+   {
+    "index": 2,
+    "x": 0.0,
+    "y": 14,
+    "weight": 1.0,
+    "type": "Angle",
+    "normalized_y": 0.7
+   },
+   {
+    "index": 3,
+    "x": 0.0,
+    "y": 20,
+    "weight": 1.0,
+    "type": "Angle",
+    "normalized_y": 1.0
+   }
+  ],
+  "wavelengths": [
+   {
+    "index": 1,
+    "nm": 480.0,
+    "weight": 1.0,
+    "primary": false
+   },
+   {
+    "index": 2,
+    "nm": 550.0,
+    "weight": 1.0,
+    "primary": true
+   },
+   {
+    "index": 3,
+    "nm": 650.0,
+    "weight": 1.0,
+    "primary": false
+   }
+  ],
+  "stop_surface": 3,
+  "units": {
+   "length": "mm",
+   "wavelength": "nm",
+   "system": "Optiland"
+  },
+  "field_type": "angle",
+  "first_order": {
+   "efl_mm": 49.99999999999998,
+   "working_fno": 4.999999999999998,
+   "magnification": -0.0,
+   "image_height_mm": 18.27393617298382
+  },
+  "conjugate": "infinite"
+ },
+ "surfaces": [
+  {
+   "index": 0,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": null,
+   "is_plane": true,
+   "thickness": null,
+   "material": "",
+   "semi_diameter": null,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "global": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "asphere": null,
+   "paraxial": null,
+   "aperture": {
+    "type": "None",
+    "value": 0.0
+   },
+   "glass": null
+  },
+  {
+   "index": 1,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 23.185698991426882,
+   "is_plane": false,
+   "thickness": 3.8306807029313976,
+   "material": "N-BK7",
+   "semi_diameter": 7.577426559141749,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "global": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "asphere": null,
+   "paraxial": null,
+   "aperture": {
+    "type": "None",
+    "value": 0.0
+   },
+   "glass": {
+    "name": "N-BK7",
+    "catalog": ""
+   }
+  },
+  {
+   "index": 2,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": -60.48443215154839,
+   "is_plane": false,
+   "thickness": 3.8306807029313976,
+   "material": "",
+   "semi_diameter": 7.577426559141749,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "global": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     3.8306807029313976
+    ]
+   },
+   "asphere": null,
+   "paraxial": null,
+   "aperture": {
+    "type": "None",
+    "value": 0.0
+   },
+   "glass": null
+  },
+  {
+   "index": 3,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": true,
+   "radius": -28.226068337389247,
+   "is_plane": false,
+   "thickness": 1.612918190707957,
+   "material": "F2",
+   "semi_diameter": 4.7189440414808015,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "global": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     7.661361405862795
+    ]
+   },
+   "asphere": null,
+   "paraxial": null,
+   "aperture": {
+    "type": "None",
+    "value": 0.0
+   },
+   "glass": {
+    "name": "F2",
+    "catalog": ""
+   }
+  },
+  {
+   "index": 4,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 28.226068337389247,
+   "is_plane": false,
+   "thickness": 3.8306807029313976,
+   "material": "",
+   "semi_diameter": 4.7189440414808015,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "global": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     9.274279596570752
+    ]
+   },
+   "asphere": null,
+   "paraxial": null,
+   "aperture": {
+    "type": "None",
+    "value": 0.0
+   },
+   "glass": null
+  },
+  {
+   "index": 5,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": 60.48443215154839,
+   "is_plane": false,
+   "thickness": 3.8306807029313976,
+   "material": "N-BK7",
+   "semi_diameter": 7.349537687358916,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "global": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     13.10496029950215
+    ]
+   },
+   "asphere": null,
+   "paraxial": null,
+   "aperture": {
+    "type": "None",
+    "value": 0.0
+   },
+   "glass": {
+    "name": "N-BK7",
+    "catalog": ""
+   }
+  },
+  {
+   "index": 6,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": -23.185698991426882,
+   "is_plane": false,
+   "thickness": 41.685429625917386,
+   "material": "",
+   "semi_diameter": 7.349537687358916,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "global": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     16.93564100243355
+    ]
+   },
+   "asphere": null,
+   "paraxial": null,
+   "aperture": {
+    "type": "None",
+    "value": 0.0
+   },
+   "glass": null
+  },
+  {
+   "index": 7,
+   "type": "Standard",
+   "comment": "",
+   "is_stop": false,
+   "radius": null,
+   "is_plane": true,
+   "thickness": 0.0,
+   "material": "",
+   "semi_diameter": null,
+   "conic": 0.0,
+   "solve": {
+    "radius": "Fixed",
+    "thickness": "Fixed",
+    "semi_diameter": "Fixed"
+   },
+   "global": {
+    "R": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "offset": [
+     0.0,
+     0.0,
+     58.621070628350935
+    ]
+   },
+   "asphere": null,
+   "paraxial": null,
+   "aperture": {
+    "type": "None",
+    "value": 0.0
+   },
+   "glass": null
+  }
+ ],
+ "elements": [
+  {
+   "segment_index": 0,
+   "first_surface": 1,
+   "last_surface": 2,
+   "material": "N-BK7",
+   "thickness": 3.8306807029313976,
+   "semi_diameter": 7.577426559141749,
+   "comment": "",
+   "cemented_before": false,
+   "cemented_after": false,
+   "cement_group": 0
+  },
+  {
+   "segment_index": 1,
+   "first_surface": 3,
+   "last_surface": 4,
+   "material": "F2",
+   "thickness": 1.612918190707957,
+   "semi_diameter": 4.7189440414808015,
+   "comment": "",
+   "cemented_before": false,
+   "cemented_after": false,
+   "cement_group": 1
+  },
+  {
+   "segment_index": 2,
+   "first_surface": 5,
+   "last_surface": 6,
+   "material": "N-BK7",
+   "thickness": 3.8306807029313976,
+   "semi_diameter": 7.349537687358916,
+   "comment": "",
+   "cemented_before": false,
+   "cemented_after": false,
+   "cement_group": 2
+  }
+ ],
+ "cemented_groups": [
+  {
+   "group_index": 0,
+   "segment_indices": [
+    0
+   ],
+   "first_surface": 1,
+   "last_surface": 2,
+   "materials": [
+    "N-BK7"
+   ],
+   "segment_count": 1,
+   "is_cemented": false
+  },
+  {
+   "group_index": 1,
+   "segment_indices": [
+    1
+   ],
+   "first_surface": 3,
+   "last_surface": 4,
+   "materials": [
+    "F2"
+   ],
+   "segment_count": 1,
+   "is_cemented": false
+  },
+  {
+   "group_index": 2,
+   "segment_indices": [
+    2
+   ],
+   "first_surface": 5,
+   "last_surface": 6,
+   "materials": [
+    "N-BK7"
+   ],
+   "segment_count": 1,
+   "is_cemented": false
+  }
+ ],
+ "geometry": {
+  "total_track_mm": 58.621070628350935,
+  "z_positions": [
+   0,
+   0,
+   3.8306807029313976,
+   7.661361405862795,
+   9.274279596570752,
+   13.10496029950215,
+   16.93564100243355,
+   58.621070628350935
+  ],
+  "max_semi_diameter": 7.577426559141749
+ },
+ "diagnostics": {
+  "engine": {
+   "schema": "oda.optical_engine/1",
+   "id": "optiland",
+   "name": "Optiland",
+   "version": "0.6.3",
+   "license": "MIT",
+   "kind": "open_source",
+   "commercial_license_required": false,
+   "capabilities": [
+    "structure_create_edit",
+    "ray_tracing",
+    "spot_diagram",
+    "fft_mtf",
+    "geometric_mtf",
+    "distortion",
+    "wavefront_opd",
+    "psf_strehl",
+    "local_optimization",
+    "zmx_import",
+    "zmx_export",
+    "json_import_export"
+   ],
+   "limitations": [
+    "Optiland 0.6.3 is an independent open-source engine; values are not Zemax/OpticStudio verification.",
+    "FFT MTF at extreme off-axis fields or invalid rays may fail; such items are reported as errors/UNVERIFIED, never fabricated.",
+    "Tolerance, thermal and stray-light analysis are not implemented by this backend."
+   ],
+   "provenance": "optiland_backend.py real Optiland 0.6.3 computation"
+  },
+  "provenance": {
+   "computed_by": "Optiland (open-source)",
+   "commercial_license_required": false,
+   "zemax_verified": false,
+   "note": "Real Optiland computation; not a Zemax/OpticStudio result."
+  },
+  "note": "Generated by Optiland open-source backend; not Zemax ingest.",
+  "normalization": "Object at infinity. Positions from front vertex. Physical fields and clear semi-diameters from model.zmx."
+ }
+}

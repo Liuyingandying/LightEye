@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.zmx -text
+*.png binary
+*.gif binary
+*.ico binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
+*.docx binary
+*.zip binary
